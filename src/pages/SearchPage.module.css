@@ -3,11 +3,16 @@
 }
 
 .toolbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
   display: flex;
   align-items: center;
   gap: var(--space-24);
   padding: var(--space-12) var(--page-gutter);
   margin-bottom: var(--space-16);
+  background: var(--color-page);
+  box-shadow: 0 0.5rem 0.75rem var(--color-page);
 }
 
 .searchBar {
