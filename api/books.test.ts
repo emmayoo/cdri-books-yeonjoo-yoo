@@ -62,4 +62,19 @@ describe('GET /api/books', () => {
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({ code: -10 })
   })
+
+  test('카카오에 연결하지 못하면 502를 보내고 API 키 없이 원인만 기록한다', async () => {
+    const logSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    mockKakao(Response.json({})).mockRejectedValue(
+      new TypeError(`fetch failed ${API_KEY}`),
+    )
+
+    const response = await requestBooks('query=sea')
+
+    expect(response.status).toBe(502)
+    expect(logSpy).toHaveBeenCalledWith(
+      'Kakao book search failed:',
+      'TypeError',
+    )
+  })
 })

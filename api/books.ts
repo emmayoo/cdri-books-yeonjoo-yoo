@@ -70,7 +70,12 @@ export async function GET(request: Request): Promise<Response> {
     return Response.json(await response.json(), {
       headers: { 'Cache-Control': 'public, max-age=0, s-maxage=300' },
     })
-  } catch {
+  } catch (error) {
+    console.error(
+      'Kakao book search failed:',
+      error instanceof Error ? error.name : 'UnknownError',
+    )
+
     return createErrorResponse(502)
   }
 }
