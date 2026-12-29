@@ -38,6 +38,7 @@
   background: var(--color-border);
 }
 
+/* iOS는 키보드가 올라올 때 커서 위치를 갱신하지 않아, 잠시 숨겼다가 다시 계산하게 함 */
 @supports (-webkit-touch-callout: none) {
   .input:focus {
     animation: sync-caret 0.3s step-end;
