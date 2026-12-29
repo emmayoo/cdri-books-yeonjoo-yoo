@@ -8,6 +8,10 @@
   margin: 0;
 }
 
+:lang(en) {
+  word-spacing: 0.055em;
+}
+
 @media (width >= 48rem) {
   html {
     font-size: clamp(87.5%, 62.5% + 0.3125vw, 100%);
