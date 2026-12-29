@@ -1,0 +1,25 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  flex: 1;
+  outline: 0;
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 50;
+  top: var(--space-16);
+  left: var(--space-16);
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-full);
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+}
+
+.skipLink:not(:focus) {
+  transform: translateY(-200%);
+}

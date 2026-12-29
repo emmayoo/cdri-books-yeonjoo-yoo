@@ -1,0 +1,43 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: var(--space-48) var(--page-gutter);
+  background: var(--color-surface);
+}
+
+.logo {
+  color: var(--color-title);
+  font: var(--font-title-3);
+}
+
+.description {
+  margin-top: var(--space-8);
+  font: var(--font-body-2);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-32);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  font: var(--font-body-2-bold);
+}
+
+@media (width < 48rem) {
+  .footer {
+    flex-direction: column;
+    padding-top: 2.5rem;
+    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom));
+  }
+
+  .nav {
+    gap: 1.25rem;
+  }
+}

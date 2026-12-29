@@ -1,0 +1,22 @@
+import { Outlet, ScrollRestoration } from 'react-router'
+import { Footer } from './Footer'
+import { Header } from './Header'
+import styles from './Layout.module.css'
+
+const MAIN_ID = 'main'
+
+export function Layout() {
+  return (
+    <div className={styles.layout}>
+      <a href={`#${MAIN_ID}`} className={styles.skipLink}>
+        본문으로 바로가기
+      </a>
+      <Header />
+      <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
+        <Outlet />
+      </main>
+      <Footer />
+      <ScrollRestoration />
+    </div>
+  )
+}

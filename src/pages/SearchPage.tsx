@@ -1,7 +1,10 @@
+import styles from './SearchPage.module.css'
+
 export function SearchPage() {
   return (
-    <main>
-      <h1>CDRI Books</h1>
-    </main>
+    <>
+      <title>도서 검색 | CERTICOS BOOKS</title>
+      <h1 className={styles.title}>도서 검색</h1>
+    </>
   )
 }
