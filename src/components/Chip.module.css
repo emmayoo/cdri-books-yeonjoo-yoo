@@ -33,8 +33,7 @@
 }
 
 .surface {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  background: var(--color-subtle);
 }
 
 .control {

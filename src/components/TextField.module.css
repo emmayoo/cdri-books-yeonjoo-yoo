@@ -17,7 +17,7 @@
 }
 
 .input::placeholder {
-  color: var(--color-text-secondary);
+  color: var(--color-placeholder);
   opacity: 1;
 }
 

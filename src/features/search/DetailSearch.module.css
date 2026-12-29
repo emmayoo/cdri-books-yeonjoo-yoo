@@ -7,8 +7,7 @@
   height: 3.75rem;
   padding: 0 var(--space-24);
   border-radius: var(--radius-full);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  background: var(--color-field);
   font: var(--font-body-2);
   white-space: nowrap;
   transition:
@@ -72,8 +71,7 @@
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    background: var(--color-control);
-    box-shadow: none;
+    background: var(--color-header);
   }
 
   .label {

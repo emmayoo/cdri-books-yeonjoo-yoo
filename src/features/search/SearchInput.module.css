@@ -11,9 +11,10 @@
   height: 3.75rem;
   padding: 0 var(--space-8) 0 var(--space-24);
   border-radius: var(--radius-full);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.3s;
+  background: var(--color-field);
+  transition:
+    background 0.25s,
+    box-shadow 0.3s;
 }
 
 .form:has(input:focus) {

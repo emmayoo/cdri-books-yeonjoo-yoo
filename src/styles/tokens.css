@@ -10,9 +10,12 @@
   --color-title: light-dark(#1a1e27, #f2f4f6);
   --color-text: light-dark(#353c49, #e3e7ed);
   --color-text-secondary: light-dark(#6d7582, #b6bdc9);
+  --color-placeholder: light-dark(#5b6370, #b6bdc9);
   --color-link: light-dark(#4880ee, #9dbdff);
 
-  --color-page: light-dark(#f2f4f6, #20242c);
+  --color-page: light-dark(#ffffff, #20242c);
+  --color-subtle: light-dark(#f2f4f6, #2e343f);
+  --color-footer: light-dark(#dadada, #181b21);
   --color-surface: light-dark(#ffffff, #2e343f);
   --color-control: light-dark(#f2f4f6, #414957);
   --color-tint: light-dark(#eaf3fe, #33466f);
@@ -21,8 +24,13 @@
   --color-border: light-dark(#dadada, #434b59);
   --color-shelf: light-dark(#dadada, #363c48);
   --color-skeleton: light-dark(#dadada, #3a414e);
-  --color-toggle-track: light-dark(#dadada, #2e343f);
+  --color-toggle-track: light-dark(#dadada, #14171c);
   --color-toggle-thumb: light-dark(#ffffff, #566072);
+
+  --color-header: var(--color-page);
+  --color-header-scrolled: var(--color-subtle);
+  --color-field: var(--color-subtle);
+  --color-field-scrolled: light-dark(#ffffff, #414957);
 
   --font-family: 'Noto Sans KR Variable', 'Noto Sans KR', sans-serif;
   --font-title-1: 700 1.5rem / 1.5 var(--font-family);
@@ -33,6 +41,7 @@
   --font-body-2: 500 max(0.875rem, 13px) / 1.5 var(--font-family);
   --font-body-2-bold: 700 max(0.875rem, 13px) / 1.5 var(--font-family);
 
+  --header-height: 4.25rem;
   --page-gutter: max(4rem, calc((100% - 82rem) / 2));
   --space-4: 0.25rem;
   --space-8: 0.5rem;
@@ -47,7 +56,6 @@
   --radius-large: 24px;
   --radius-full: 999px;
 
-  --shadow-card: 0 4px 18px rgb(26 30 39 / 0.08);
   --shadow-popup:
     0 0 0 1px light-dark(transparent, #434b59), 0 12px 36px rgb(26 30 39 / 0.24);
 }

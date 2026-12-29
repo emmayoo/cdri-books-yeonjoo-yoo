@@ -32,7 +32,7 @@
 }
 
 .surface {
-  background: var(--color-surface);
+  background: var(--color-subtle);
   color: var(--color-text);
 }
 

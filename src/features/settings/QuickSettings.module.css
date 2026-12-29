@@ -9,8 +9,9 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: var(--radius-full);
-  background: var(--color-surface);
+  background: var(--color-field);
   font: var(--font-body-2-bold);
+  transition: background 0.25s;
 }
 
 @media (hover: hover) {

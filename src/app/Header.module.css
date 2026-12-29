@@ -1,8 +1,14 @@
 .header {
+  position: sticky;
+  z-index: 25;
+  top: 0;
   display: flex;
   align-items: center;
   gap: var(--space-32);
-  padding: var(--space-24) var(--page-gutter) var(--space-12);
+  height: var(--header-height);
+  padding: var(--space-8) var(--page-gutter) 0;
+  background: var(--color-header);
+  transition: background 0.25s;
 }
 
 .logo {
@@ -17,8 +23,10 @@
 
 @media (width < 48rem) {
   .header {
+    position: static;
     gap: 0;
     justify-content: center;
+    height: auto;
     padding: var(--space-32) var(--page-gutter) var(--space-16);
   }
 
