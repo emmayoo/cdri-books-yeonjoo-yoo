@@ -3,6 +3,7 @@ import { Button } from '@/components/Button'
 import { ButtonLink } from '@/components/ButtonLink'
 import { ChevronDownIcon } from '@/components/icons'
 import { useLanguage } from '@/i18n/useLanguage'
+import { EMPTY_TEXT } from '@/utils/emptyText'
 import { formatYearMonth } from '@/utils/formatYearMonth'
 import { BookCover } from './BookCover'
 import styles from './BookListItem.module.css'
@@ -32,11 +33,6 @@ export function BookListItem({
   )
   const toggleBook = useExpandedBookStore((state) => state.toggleBook)
   const detailId = useId()
-  const metaItems = [
-    book.authors.join(', '),
-    book.publisher,
-    book.publishedDate && formatYearMonth(book.publishedDate, language),
-  ].filter(Boolean)
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLLIElement>) => {
     if (event.target === event.currentTarget) onLeave?.(event.currentTarget)
@@ -56,9 +52,9 @@ export function BookListItem({
       <div className={styles.info}>
         <h3 className={styles.title}>{book.title}</h3>
         <ul className={styles.meta}>
-          {metaItems.map((metaItem) => (
-            <li key={metaItem}>{metaItem}</li>
-          ))}
+          <li>{book.authors.join(', ') || EMPTY_TEXT}</li>
+          <li>{book.publisher || EMPTY_TEXT}</li>
+          <li>{formatYearMonth(book.publishedDate, language)}</li>
         </ul>
         <div
           id={detailId}

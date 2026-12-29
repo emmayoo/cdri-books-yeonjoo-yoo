@@ -3,7 +3,7 @@ import { formatPrice } from '@/utils/formatPrice'
 import styles from './BookPrice.module.css'
 
 interface BookPriceProps {
-  price: number
+  price: number | null
   salePrice: number | null
   isDetailed: boolean
 }

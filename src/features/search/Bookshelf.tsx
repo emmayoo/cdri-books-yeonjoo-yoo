@@ -9,6 +9,7 @@ import {
 import { BookCover } from '@/features/book/BookCover'
 import type { Book } from '@/features/book/types'
 import { useLanguage } from '@/i18n/useLanguage'
+import { EMPTY_TEXT } from '@/utils/emptyText'
 import { formatPrice } from '@/utils/formatPrice'
 import styles from './Bookshelf.module.css'
 import { getShelfOffset, getShelfPosition } from './getShelfPosition'
@@ -162,7 +163,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
                 >
                   <strong className={styles.title}>{book.title}</strong>
                   <p className={styles.authors}>
-                    {book.authors.join(', ') || book.publisher}
+                    {book.authors.join(', ') || book.publisher || EMPTY_TEXT}
                   </p>
                   <p className={styles.contents}>{book.contents}</p>
                   <p className={styles.price}>

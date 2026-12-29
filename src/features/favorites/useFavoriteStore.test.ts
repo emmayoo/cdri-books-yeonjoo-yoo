@@ -46,7 +46,16 @@ describe('useFavoriteStore', () => {
   test('저장된 값이 깨져 있으면 읽을 수 있는 책만 불러온다', async () => {
     localStorage.setItem(
       'cdri-books-favorites',
-      JSON.stringify({ state: { books: [firstBook, { id: '2' }, null] } }),
+      JSON.stringify({
+        state: {
+          books: [
+            firstBook,
+            { id: '2' },
+            { ...thirdBook, publishedDate: 'unknown' },
+            null,
+          ],
+        },
+      }),
     )
     await useFavoriteStore.persist.rehydrate()
 

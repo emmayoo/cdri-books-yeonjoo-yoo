@@ -10,7 +10,7 @@ export interface Book {
   translators: string[]
   publisher: string
   publishedDate: string | null
-  price: number
+  price: number | null
   salePrice: number | null
   thumbnailUrl: string | null
   coverUrl: string | null
