@@ -1,12 +1,5 @@
 .summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-12);
   padding: var(--space-8) var(--page-gutter);
-}
-
-.title {
   color: var(--color-text);
   font: var(--font-caption);
 }

@@ -47,4 +47,8 @@
   .control::before {
     width: 4.875rem;
   }
+
+  .option {
+    height: 2.25rem;
+  }
 }

@@ -11,7 +11,7 @@ import type { Book } from '@/features/book/types'
 import { formatPrice } from '@/utils/formatPrice'
 import styles from './Bookshelf.module.css'
 import { getShelfOffset, getShelfPosition } from './getShelfPosition'
-import { useBookshelf } from './useBookshelf'
+import { ROTATION_INTERVAL, useBookshelf } from './useBookshelf'
 
 const SWIPE_DISTANCE = 40
 
@@ -70,14 +70,6 @@ export function Bookshelf({ books }: BookshelfProps) {
             <div className={styles.controls}>
               <button
                 type="button"
-                className={`${styles.control} ${styles.playing}`}
-                aria-label={isPlaying ? '자동 넘김 멈추기' : '자동 넘김 시작'}
-                onClick={togglePlaying}
-              >
-                {isPlaying ? <PauseIcon size={18} /> : <PlayIcon size={18} />}
-              </button>
-              <button
-                type="button"
                 className={`${styles.control} ${styles.previous}`}
                 aria-label="이전 책"
                 onClick={() => selectBook(currentIndex - 1)}
@@ -125,31 +117,61 @@ export function Bookshelf({ books }: BookshelfProps) {
             })}
           </div>
         </div>
-        <div
-          className={styles.captions}
-          aria-live={isRotating ? 'off' : 'polite'}
-        >
-          {books.map((book, index) => {
-            const offset = getShelfOffset(index, currentIndex, books.length)
-
-            return (
-              <div
-                key={book.id}
-                className={styles.caption}
-                aria-hidden={offset !== 0}
-                style={getShelfPosition(offset)}
+        <div className={styles.info}>
+          {books.length > 1 && (
+            <button
+              type="button"
+              className={styles.rotation}
+              aria-label={isPlaying ? '자동 넘김 멈추기' : '자동 넘김 시작'}
+              onClick={togglePlaying}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 36 36"
+                className={styles.ring}
               >
-                <strong className={styles.title}>{book.title}</strong>
-                <p className={styles.authors}>
-                  {book.authors.join(', ') || book.publisher}
-                </p>
-                <p className={styles.contents}>{book.contents}</p>
-                <p className={styles.price}>
-                  {formatPrice(book.salePrice ?? book.price)}
-                </p>
-              </div>
-            )
-          })}
+                <circle cx="18" cy="18" r="16.5" />
+                {isRotating && (
+                  <circle
+                    key={currentIndex}
+                    cx="18"
+                    cy="18"
+                    r="16.5"
+                    pathLength="1"
+                    className={styles.progress}
+                    style={{ animationDuration: `${ROTATION_INTERVAL}ms` }}
+                  />
+                )}
+              </svg>
+              {isPlaying ? <PauseIcon size={14} /> : <PlayIcon size={14} />}
+            </button>
+          )}
+          <div
+            className={styles.captions}
+            aria-live={isRotating ? 'off' : 'polite'}
+          >
+            {books.map((book, index) => {
+              const offset = getShelfOffset(index, currentIndex, books.length)
+
+              return (
+                <div
+                  key={book.id}
+                  className={styles.caption}
+                  aria-hidden={offset !== 0}
+                  style={getShelfPosition(offset)}
+                >
+                  <strong className={styles.title}>{book.title}</strong>
+                  <p className={styles.authors}>
+                    {book.authors.join(', ') || book.publisher}
+                  </p>
+                  <p className={styles.contents}>{book.contents}</p>
+                  <p className={styles.price}>
+                    {formatPrice(book.salePrice ?? book.price)}
+                  </p>
+                </div>
+              )
+            })}
+          </div>
         </div>
         <div className={styles.actions}>
           <ButtonLink

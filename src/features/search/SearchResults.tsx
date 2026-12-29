@@ -1,11 +1,10 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { Button } from '@/components/Button'
-import { SegmentedControl } from '@/components/SegmentedControl'
 import { StateMessage } from '@/components/StateMessage'
 import { BookListItem } from '@/features/book/BookListItem'
 import { BookListSkeleton } from '@/features/book/BookListSkeleton'
 import { bookQueries } from '@/features/book/bookQueries'
-import type { BookSearchCondition, BookSort } from '@/features/book/types'
+import type { BookSearchCondition } from '@/features/book/types'
 import { Bookshelf } from './Bookshelf'
 import { BookshelfSkeleton } from './BookshelfSkeleton'
 import { getErrorMessage } from './errorMessages'
@@ -15,22 +14,13 @@ import { SearchSummary } from './SearchSummary'
 
 const SHELF_SIZE = 10
 const PAGE_SIZE = 10
-const SORT_OPTIONS = [
-  { value: 'accuracy', label: '정확도순' },
-  { value: 'latest', label: '최신순' },
-] as const
 
 interface SearchResultsProps {
   condition: BookSearchCondition
-  onSortChange: (sort: BookSort) => void
   onReset: () => void
 }
 
-export function SearchResults({
-  condition,
-  onSortChange,
-  onReset,
-}: SearchResultsProps) {
+export function SearchResults({ condition, onReset }: SearchResultsProps) {
   const {
     data,
     error,
@@ -83,14 +73,7 @@ export function SearchResults({
           books={data.books.slice(0, SHELF_SIZE)}
         />
         <section aria-label="검색 결과">
-          <SearchSummary totalCount={data.totalCount}>
-            <SegmentedControl
-              label="정렬"
-              value={condition.sort ?? 'accuracy'}
-              options={SORT_OPTIONS}
-              onValueChange={onSortChange}
-            />
-          </SearchSummary>
+          <SearchSummary totalCount={data.totalCount} />
           <div className={styles.list}>
             <ul>
               {data.books.map((book) => (

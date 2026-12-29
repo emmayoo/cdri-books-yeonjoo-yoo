@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const ROTATION_INTERVAL = 4500
+export const ROTATION_INTERVAL = 3000
 
 function isReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches

@@ -176,12 +176,37 @@
   right: var(--page-gutter);
 }
 
-.playing {
+.info {
+  position: relative;
+}
+
+.rotation {
+  position: absolute;
+  z-index: 1;
+  top: -3.25rem;
   right: var(--page-gutter);
-  bottom: var(--space-12);
+  display: grid;
+  place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  box-shadow: none;
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+}
+
+.ring {
+  position: absolute;
+  inset: var(--space-4);
+  fill: none;
+  stroke: rgb(from currentcolor r g b / 0.2);
+  stroke-width: 2.5;
+  rotate: -90deg;
+}
+
+.progress {
+  stroke: var(--color-primary);
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  animation: fill linear both;
 }
 
 .captions {
@@ -259,6 +284,16 @@
   }
 }
 
+@media (width < 75rem) {
+  .rotation {
+    top: var(--space-12);
+  }
+
+  .title {
+    max-width: calc(100% - 6.5rem);
+  }
+}
+
 @media (width < 48rem) {
   .stage {
     --book-height: clamp(11rem, 32dvh, 16.5rem);
@@ -285,6 +320,12 @@
 @keyframes rise {
   from {
     transform: translateY(2.5rem);
+  }
+}
+
+@keyframes fill {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 

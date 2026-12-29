@@ -3,6 +3,7 @@ import { StateMessage } from '@/components/StateMessage'
 import type { BookSearchCondition, BookSort } from '@/features/book/types'
 import { SearchBar } from '@/features/search/SearchBar'
 import { SearchResults } from '@/features/search/SearchResults'
+import { SearchSort } from '@/features/search/SearchSort'
 import { SearchStatus } from '@/features/search/SearchStatus'
 import styles from './SearchPage.module.css'
 
@@ -15,7 +16,9 @@ export function SearchPage() {
   }
 
   const handleSearch = (nextQuery: string) => {
-    if (nextQuery !== query) setSearchParams({ query: nextQuery })
+    if (nextQuery === query) return
+
+    setSearchParams({ ...Object.fromEntries(searchParams), query: nextQuery })
   }
 
   const handleSortChange = (sort: BookSort) => {
@@ -29,14 +32,20 @@ export function SearchPage() {
     <>
       <title>{`${query ? `${query} 검색 결과` : '도서 검색'} | CERTICOS BOOKS`}</title>
       <h1 className={styles.title}>도서 검색</h1>
-      <div className={styles.searchBar}>
-        <SearchBar query={query} onSearch={handleSearch} />
+      <div className={styles.toolbar}>
+        <div className={styles.searchBar}>
+          <SearchBar query={query} onSearch={handleSearch} />
+        </div>
+        {query && (
+          <div className={styles.sort}>
+            <SearchSort condition={condition} onSortChange={handleSortChange} />
+          </div>
+        )}
       </div>
       <SearchStatus condition={condition} />
       {query ? (
         <SearchResults
           condition={condition}
-          onSortChange={handleSortChange}
           onReset={() => setSearchParams({})}
         />
       ) : (
