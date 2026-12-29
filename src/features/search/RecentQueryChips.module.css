@@ -1,0 +1,12 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+  max-width: 40rem;
+}
+
+.item {
+  display: flex;
+  max-width: 100%;
+}

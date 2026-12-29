@@ -57,6 +57,16 @@ export function CloseIcon({ size }: IconProps) {
   )
 }
 
+export function SlidersIcon({ size }: IconProps) {
+  return (
+    <StrokeIcon size={size}>
+      <path d="M4 8h9M19 8h1M4 16h1M11 16h9" />
+      <circle cx="16" cy="8" r="2.5" />
+      <circle cx="8" cy="16" r="2.5" />
+    </StrokeIcon>
+  )
+}
+
 export function ChevronDownIcon({ size }: IconProps) {
   return (
     <StrokeIcon size={size}>

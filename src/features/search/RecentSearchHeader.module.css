@@ -1,0 +1,16 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  color: var(--color-text-secondary);
+  font: var(--font-body-2-bold);
+}
+
+.clear {
+  height: 2.75rem;
+  color: var(--color-text-secondary);
+  font: var(--font-body-2);
+}
