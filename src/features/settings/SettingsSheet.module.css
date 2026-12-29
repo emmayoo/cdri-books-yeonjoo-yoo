@@ -23,6 +23,24 @@
   animation: rise 0.35s cubic-bezier(0.2, 0.85, 0.2, 1);
 }
 
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border);
+  font: var(--font-body-2);
+}
+
+.repository {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 2.75rem;
+  font: var(--font-body-2-bold);
+}
+
 :global(body):has(.sheet) {
   overflow: hidden;
 }

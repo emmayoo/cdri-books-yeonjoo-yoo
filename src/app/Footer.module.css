@@ -32,12 +32,6 @@
 
 @media (width < 48rem) {
   .footer {
-    flex-direction: column;
-    padding-top: 2.5rem;
-    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom));
-  }
-
-  .nav {
-    gap: 1.25rem;
+    display: none;
   }
 }

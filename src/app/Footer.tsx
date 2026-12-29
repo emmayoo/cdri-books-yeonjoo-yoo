@@ -1,10 +1,9 @@
 import { Link } from 'react-router'
+import { RepositoryLink } from '@/components/RepositoryLink'
 import { useLanguage } from '@/i18n/useLanguage'
 import styles from './Footer.module.css'
 import { NAV_ITEMS } from './navItems'
 import { useLastSearch } from './useLastSearch'
-
-const REPOSITORY_URL = 'https://github.com/emmayoo/cdri-books-yeonjoo-yoo'
 
 export function Footer() {
   const { messages } = useLanguage()
@@ -26,15 +25,7 @@ export function Footer() {
             {messages.navigation[id].label}
           </Link>
         ))}
-        <a
-          href={REPOSITORY_URL}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.link}
-        >
-          GitHub
-          <span className="visually-hidden"> {messages.common.newWindow}</span>
-        </a>
+        <RepositoryLink className={styles.link} />
       </nav>
     </footer>
   )

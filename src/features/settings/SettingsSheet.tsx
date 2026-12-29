@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { RepositoryLink } from '@/components/RepositoryLink'
 import { SegmentedControl } from '@/components/SegmentedControl'
 import { useLanguage } from '@/i18n/useLanguage'
 import styles from './SettingsSheet.module.css'
@@ -57,6 +58,10 @@ export function SettingsSheet({ onClose }: SettingsSheetProps) {
           options={LANGUAGE_OPTIONS}
           onValueChange={setLanguage}
         />
+        <div className={styles.about}>
+          <p>{messages.navigation.dataSource}</p>
+          <RepositoryLink className={styles.repository} />
+        </div>
       </dialog>
     </>
   )
