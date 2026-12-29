@@ -46,6 +46,7 @@ export function FavoriteList({ books }: FavoriteListProps) {
         {displayedBooks.slice(0, displayedCount).map((book) => (
           <BookListItem
             key={book.id}
+            listId="favorites"
             book={book}
             favoriteButton={<FavoriteButton book={book} />}
             isLeaving={!hasBook(books, book.id)}

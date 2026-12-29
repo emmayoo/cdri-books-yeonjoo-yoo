@@ -55,10 +55,17 @@ test('검색 메뉴를 다시 누르거나 찜 화면에 다녀와도 검색 결
   await user.click(
     await screen.findByRole('button', { name: '조용한 등대지기 상세보기' }),
   )
+  await user.click(
+    screen.getAllByRole('button', { name: '조용한 등대지기 찜하기' })[0],
+  )
   await user.click(menu.getByRole('link', { name: /도서 검색/ }))
   expect(router.state.location.search).toContain('query=')
 
   await user.click(menu.getByRole('link', { name: /내가 찜한 책/ }))
+  expect(
+    screen.getByRole('button', { name: '조용한 등대지기 상세보기' }),
+  ).toHaveAttribute('aria-expanded', 'false')
+
   await user.click(menu.getByRole('link', { name: /도서 검색/ }))
 
   expect(

@@ -11,6 +11,7 @@ import type { Book } from './types'
 import { useExpandedBookStore } from './useExpandedBookStore'
 
 interface BookListItemProps {
+  listId: 'search' | 'favorites'
   book: Book
   favoriteButton: ReactNode
   isLeaving?: boolean
@@ -18,14 +19,16 @@ interface BookListItemProps {
 }
 
 export function BookListItem({
+  listId,
   book,
   favoriteButton,
   isLeaving = false,
   onLeave,
 }: BookListItemProps) {
   const { language, messages } = useLanguage()
+  const expandedId = `${listId}-${book.id}`
   const isExpanded = useExpandedBookStore(({ bookIds }) =>
-    bookIds.includes(book.id),
+    bookIds.includes(expandedId),
   )
   const toggleBook = useExpandedBookStore((state) => state.toggleBook)
   const detailId = useId()
@@ -88,7 +91,7 @@ export function BookListItem({
             aria-expanded={isExpanded}
             aria-controls={detailId}
             className={styles.toggle}
-            onClick={() => toggleBook(book.id)}
+            onClick={() => toggleBook(expandedId)}
           >
             {messages.book.detail}
             <ChevronDownIcon size={16} />

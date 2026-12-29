@@ -93,6 +93,7 @@ export function SearchResults({
               {data.books.map((book) => (
                 <BookListItem
                   key={book.id}
+                  listId="search"
                   book={book}
                   favoriteButton={renderFavoriteButton(book, 'small')}
                 />
