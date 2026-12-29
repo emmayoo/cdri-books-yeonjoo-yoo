@@ -13,18 +13,25 @@ export function useDismiss(
     const controller = new AbortController()
     const { signal } = controller
 
-    const handleOutside = ({ target }: Event) => {
-      if (target instanceof Node && ref.current?.contains(target)) return
+    const isInside = (target: Node) => Boolean(ref.current?.contains(target))
 
-      dismiss(false)
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!isInside(event.target as Node)) dismiss(false)
+    }
+
+    const handleFocusIn = (event: FocusEvent) => {
+      const target = event.target as Node
+      const isAncestor = target.contains(ref.current)
+
+      if (!isInside(target) && !isAncestor) dismiss(false)
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !event.isComposing) dismiss(true)
     }
 
-    document.addEventListener('pointerdown', handleOutside, { signal })
-    document.addEventListener('focusin', handleOutside, { signal })
+    document.addEventListener('pointerdown', handlePointerDown, { signal })
+    document.addEventListener('focusin', handleFocusIn, { signal })
     document.addEventListener('keydown', handleKeyDown, { signal })
 
     return () => controller.abort()
