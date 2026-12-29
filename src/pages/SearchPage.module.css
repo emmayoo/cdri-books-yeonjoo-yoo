@@ -33,7 +33,7 @@
   .searchBar {
     position: sticky;
     z-index: 20;
-    top: 0;
+    top: var(--viewport-top, 0px);
     padding: var(--space-8) var(--page-gutter);
     background: var(--color-header);
     transition: background 0.25s;

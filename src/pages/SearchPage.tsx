@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { StateMessage } from '@/components/StateMessage'
 import type { BookSearchCondition, BookSort } from '@/features/book/types'
@@ -13,6 +13,7 @@ import {
   type SearchTerm,
 } from '@/features/search/searchTargets'
 import { useRecentSearchStore } from '@/features/search/useRecentSearchStore'
+import { useVisualViewportTop } from '@/hooks/useVisualViewportTop'
 import { useLanguage } from '@/i18n/useLanguage'
 import styles from './SearchPage.module.css'
 
@@ -20,7 +21,10 @@ export function SearchPage() {
   const { messages } = useLanguage()
   const [searchParams, setSearchParams] = useSearchParams()
   const [isDetailOpen, setIsDetailOpen] = useState(false)
+  const searchBarRef = useRef<HTMLDivElement>(null)
   const saveSearch = useRecentSearchStore((state) => state.saveSearch)
+
+  useVisualViewportTop(searchBarRef)
 
   const query = searchParams.get('query')?.trim() ?? ''
   const target = findSearchTarget(searchParams.get('target'))
@@ -59,7 +63,7 @@ export function SearchPage() {
       <title>{`${query ? messages.search.pageTitle(query) : messages.search.title} | CERTICOS BOOKS`}</title>
       <div className={styles.toolbar}>
         <h1 className={styles.title}>{messages.search.title}</h1>
-        <div className={styles.searchBar}>
+        <div ref={searchBarRef} className={styles.searchBar}>
           <SearchBar
             term={{ query, target }}
             isDetailOpen={isDetailOpen}
