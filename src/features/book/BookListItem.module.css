@@ -45,7 +45,7 @@
   overflow: hidden;
   font: var(--font-body-2);
   line-height: 1.75;
-  transition: max-height 0.4s ease;
+  transition: max-height 0.18s ease-out;
 }
 
 .detail.expanded {
@@ -62,7 +62,7 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  transition: -webkit-line-clamp 0s 0.4s;
+  transition: -webkit-line-clamp 0.18s step-end allow-discrete;
 }
 
 .expanded .contents {
@@ -94,7 +94,7 @@
 }
 
 .toggle svg {
-  transition: rotate 0.35s;
+  transition: rotate 0.18s;
 }
 
 .toggle[aria-expanded='true'] svg {
@@ -141,9 +141,9 @@
     margin-top: 0;
     visibility: hidden;
     transition:
-      max-height 0.4s ease,
-      margin-top 0.4s ease,
-      visibility 0.4s;
+      max-height 0.18s ease-out,
+      margin-top 0.18s ease-out,
+      visibility 0.18s;
   }
 
   .detail.expanded {
