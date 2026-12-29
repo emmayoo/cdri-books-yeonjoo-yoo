@@ -59,7 +59,7 @@
     transform: translateX(100%);
   }
 
-  .nav:has([aria-expanded='true'])::before {
+  .nav:has(.link:nth-child(3)[aria-expanded='true'])::before {
     transform: translateX(200%);
   }
 
