@@ -5,18 +5,23 @@ import styles from './BookPrice.module.css'
 interface BookPriceProps {
   price: number
   salePrice: number | null
+  isDetailed: boolean
 }
 
-export function BookPrice({ price, salePrice }: BookPriceProps) {
+export function BookPrice({ price, salePrice, isDetailed }: BookPriceProps) {
   const { language, messages } = useLanguage()
 
-  if (salePrice === null) {
-    return <p className={styles.price}>{formatPrice(price, language)}</p>
+  if (salePrice === null || !isDetailed) {
+    return (
+      <p className={styles.price}>
+        {formatPrice(salePrice ?? price, language)}
+      </p>
+    )
   }
 
   return (
     <dl className={styles.prices}>
-      <div className={styles.row}>
+      <div className={`${styles.row} ${styles.originalRow}`}>
         <dt className={styles.label}>{messages.book.originalPrice}</dt>
         <dd className={styles.original}>
           <s>{formatPrice(price, language)}</s>

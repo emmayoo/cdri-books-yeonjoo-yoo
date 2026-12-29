@@ -65,14 +65,16 @@ export function BookListItem({
           className={`${styles.detail} ${isExpanded ? styles.expanded : ''}`}
         >
           <h4 className={styles.detailTitle}>{messages.book.introduction}</h4>
-          <p className={styles.contents}>
-            {book.contents || messages.book.noIntroduction}
-          </p>
+          <p>{book.contents || messages.book.noIntroduction}</p>
         </div>
       </div>
       <div className={styles.side}>
         <div className={styles.price}>
-          <BookPrice price={book.price} salePrice={book.salePrice} />
+          <BookPrice
+            price={book.price}
+            salePrice={book.salePrice}
+            isDetailed={isExpanded}
+          />
         </div>
         <div className={styles.actions}>
           {book.detailUrl && (

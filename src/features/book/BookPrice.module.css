@@ -9,6 +9,11 @@
   gap: var(--space-8);
 }
 
+.originalRow {
+  interpolate-size: allow-keywords;
+  animation: reveal 0.18s ease-out;
+}
+
 .label {
   font: var(--font-body-2);
 }
@@ -25,6 +30,13 @@
 
 .price {
   color: var(--color-title);
+}
+
+@keyframes reveal {
+  from {
+    height: 0;
+    opacity: 0;
+  }
 }
 
 @media (width < 48rem) {

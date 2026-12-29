@@ -145,7 +145,7 @@ describe('SearchPage', () => {
     ).not.toBeInTheDocument()
   })
 
-  test('목록에 할인가를 보여주고 상세보기로 책 소개를 펼친다', async () => {
+  test('목록에는 할인가만 보여주고 상세보기를 펼치면 원가도 보여준다', async () => {
     const user = userEvent.setup()
     mockBooks(['조용한 등대지기'])
     renderSearchPage('/?query=바다')
@@ -158,12 +158,14 @@ describe('SearchPage', () => {
       expanded: false,
     })
 
-    expect(results.getByText('14,900원')).toBeInTheDocument()
+    expect(results.queryByText('14,900원')).not.toBeInTheDocument()
     expect(results.getByText('13,410원')).toBeInTheDocument()
 
     await user.click(toggle)
 
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(results.getByText('14,900원')).toBeInTheDocument()
+    expect(results.getByText('13,410원')).toBeInTheDocument()
   })
 
   test('책장에서 다음 책을 고르면 그 책을 구매할 수 있다', async () => {

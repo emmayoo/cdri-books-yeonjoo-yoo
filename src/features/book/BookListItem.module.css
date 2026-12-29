@@ -57,34 +57,25 @@
 .detail {
   interpolate-size: allow-keywords;
   max-width: 45rem;
-  max-height: 3.5em;
-  margin-top: 0.875rem;
+  max-height: 0;
   overflow: hidden;
   font: var(--font-body-2);
   line-height: 1.75;
-  transition: max-height 0.18s ease-out;
+  visibility: hidden;
+  transition:
+    max-height 0.18s ease-out,
+    margin-top 0.18s ease-out,
+    visibility 0.18s;
 }
 
 .detail.expanded {
   max-height: 30em;
+  margin-top: var(--space-16);
+  visibility: visible;
 }
 
 .detailTitle {
-  display: none;
   font: var(--font-body-2-bold);
-}
-
-.contents {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  transition: -webkit-line-clamp 0.18s step-end allow-discrete;
-}
-
-.expanded .contents {
-  -webkit-line-clamp: 100;
-  transition: none;
 }
 
 @supports (interpolate-size: allow-keywords) {
@@ -163,27 +154,6 @@
   .detail {
     grid-column: 1 / -1;
     grid-row: 5;
-    max-height: 0;
-    margin-top: 0;
-    visibility: hidden;
-    transition:
-      max-height 0.18s ease-out,
-      margin-top 0.18s ease-out,
-      visibility 0.18s;
-  }
-
-  .detail.expanded {
-    margin-top: var(--space-16);
-    visibility: visible;
-  }
-
-  .detailTitle {
-    display: block;
-  }
-
-  .contents {
-    -webkit-line-clamp: none;
-    transition: none;
   }
 
   .actions {
