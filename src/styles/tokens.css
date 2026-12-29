@@ -17,6 +17,7 @@
   --color-inverse: light-dark(#222222, #566072);
   --color-on-inverse: #ffffff;
   --color-border: light-dark(#dadada, #434b59);
+  --color-shelf: light-dark(#dadada, #363c48);
   --color-skeleton: light-dark(#dadada, #3a414e);
   --color-toggle-track: light-dark(#dadada, #2e343f);
   --color-toggle-thumb: light-dark(#ffffff, #566072);

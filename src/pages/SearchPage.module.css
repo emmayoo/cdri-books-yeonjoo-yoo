@@ -1,3 +1,27 @@
 .title {
-  padding: var(--space-16) var(--page-gutter);
+  padding: var(--space-16) var(--page-gutter) 0;
+}
+
+.searchBar {
+  padding: var(--space-12) var(--page-gutter);
+  margin-bottom: var(--space-32);
+}
+
+@media (width < 48rem) {
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .searchBar {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    padding: var(--space-8) var(--page-gutter);
+    background: var(--color-page);
+  }
 }

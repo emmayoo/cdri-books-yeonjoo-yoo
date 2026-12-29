@@ -1,0 +1,27 @@
+.summary {
+  padding: var(--space-8) var(--page-gutter);
+}
+
+.list {
+  padding: 0 var(--page-gutter) 5rem;
+}
+
+.count {
+  margin-left: var(--space-8);
+}
+
+.number,
+.query {
+  color: var(--color-link);
+}
+
+.query {
+  display: block;
+}
+
+.loading {
+  padding: var(--space-8) 0;
+  color: var(--color-title);
+  font: var(--font-title-3);
+  text-align: center;
+}
