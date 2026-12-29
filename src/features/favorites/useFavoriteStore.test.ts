@@ -61,4 +61,22 @@ describe('useFavoriteStore', () => {
 
     expect(getBookIds()).toEqual(['1'])
   })
+
+  test('다른 탭에서 찜한 책을 덮어쓰지 않는다', () => {
+    const { toggleFavorite } = useFavoriteStore.getState()
+    const newValue = JSON.stringify({
+      state: { books: [secondBook, firstBook] },
+      version: 0,
+    })
+
+    toggleFavorite(firstBook)
+    localStorage.setItem('cdri-books-favorites', newValue)
+    window.dispatchEvent(
+      new StorageEvent('storage', { key: 'cdri-books-favorites', newValue }),
+    )
+    expect(useFavoriteStore.getState().lastChange).toBeNull()
+
+    toggleFavorite(thirdBook)
+    expect(getBookIds()).toEqual(['3', '2', '1'])
+  })
 })

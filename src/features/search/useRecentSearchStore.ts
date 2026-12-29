@@ -1,7 +1,9 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { createSafeStorage } from '@/utils/createSafeStorage'
 import { getValidItems } from '@/utils/getValidItems'
 import { isString } from '@/utils/isString'
+import { syncStoreAcrossTabs } from '@/utils/syncStoreAcrossTabs'
 import {
   isDetailSearchTerm,
   type DetailSearchTerm,
@@ -67,6 +69,7 @@ export const useRecentSearchStore = create<RecentSearchState>()(
     }),
     {
       name: 'cdri-books-recent-searches',
+      storage: createSafeStorage(() => localStorage),
       partialize: ({ queries, details }) => ({ queries, details }),
       merge: (savedState, state) => ({
         ...state,
@@ -76,3 +79,5 @@ export const useRecentSearchStore = create<RecentSearchState>()(
     },
   ),
 )
+
+syncStoreAcrossTabs(useRecentSearchStore)

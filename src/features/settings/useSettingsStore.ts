@@ -5,7 +5,9 @@ import {
   LANGUAGES,
   type Language,
 } from '@/i18n/LanguageContext'
+import { createSafeStorage } from '@/utils/createSafeStorage'
 import { getProperty } from '@/utils/getProperty'
+import { syncStoreAcrossTabs } from '@/utils/syncStoreAcrossTabs'
 
 export const THEMES = ['system', 'light', 'dark'] as const
 
@@ -36,6 +38,7 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: 'cdri-books-settings',
+      storage: createSafeStorage(() => localStorage),
       merge: (savedState, state) => ({
         ...state,
         theme: findOption(THEMES, savedState, 'theme') ?? state.theme,
@@ -45,3 +48,5 @@ export const useSettingsStore = create<SettingsState>()(
     },
   ),
 )
+
+syncStoreAcrossTabs(useSettingsStore)

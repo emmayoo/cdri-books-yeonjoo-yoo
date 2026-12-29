@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { createJSONStorage, persist } from 'zustand/middleware'
+import { persist } from 'zustand/middleware'
+import { createSafeStorage } from '@/utils/createSafeStorage'
 import { getValidItems } from '@/utils/getValidItems'
 import { isString } from '@/utils/isString'
 
@@ -21,7 +22,7 @@ export const useExpandedBookStore = create<ExpandedBookState>()(
     }),
     {
       name: 'cdri-books-expanded-books',
-      storage: createJSONStorage(() => sessionStorage),
+      storage: createSafeStorage(() => sessionStorage),
       merge: (savedState, state) => ({
         ...state,
         bookIds: getValidItems(savedState, 'bookIds', isString),
