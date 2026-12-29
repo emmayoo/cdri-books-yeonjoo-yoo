@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from 'react'
 import styles from './Select.module.css'
 
 interface SelectOption<T extends string> {
@@ -24,12 +25,18 @@ export function Select<T extends string>({
     if (option) onValueChange(option.value)
   }
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLSelectElement>) => {
+    if (event.key !== 'Escape' || !CSS.supports('selector(:open)')) return
+    if (event.currentTarget.matches(':open')) event.stopPropagation()
+  }
+
   return (
     <select
       className={styles.select}
       aria-label={label}
       value={value}
       onChange={(event) => handleChange(event.target.value)}
+      onKeyDown={handleKeyDown}
     >
       {options.map((option) => (
         <option key={option.value} value={option.value}>

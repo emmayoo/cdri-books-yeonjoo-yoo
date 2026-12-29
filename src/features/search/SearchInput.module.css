@@ -1,0 +1,68 @@
+.container {
+  position: relative;
+  width: 38.75rem;
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 3.75rem;
+  padding: 0 var(--space-8) 0 var(--space-24);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s;
+}
+
+.form:has(input:focus) {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.badge {
+  display: flex;
+  max-width: 65%;
+}
+
+.panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--space-12));
+  right: 0;
+  left: 0;
+  max-height: 60dvh;
+  padding: var(--space-16);
+  overflow-y: auto;
+  border-radius: 1.75rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popup);
+  animation: drop 0.2s ease-out;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+@media (width < 48rem) {
+  .container {
+    width: 100%;
+  }
+
+  .form {
+    height: 3.5rem;
+    padding-right: 3.5rem;
+    padding-left: 1.25rem;
+  }
+
+  .panel {
+    top: calc(100% + var(--space-8));
+  }
+}

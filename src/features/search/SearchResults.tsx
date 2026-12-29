@@ -17,10 +17,15 @@ const PAGE_SIZE = 10
 
 interface SearchResultsProps {
   condition: BookSearchCondition
+  onDetailOpen: () => void
   onReset: () => void
 }
 
-export function SearchResults({ condition, onReset }: SearchResultsProps) {
+export function SearchResults({
+  condition,
+  onDetailOpen,
+  onReset,
+}: SearchResultsProps) {
   const {
     data,
     error,
@@ -57,6 +62,9 @@ export function SearchResults({ condition, onReset }: SearchResultsProps) {
             </>
           }
         >
+          <Button size="large" onClick={onDetailOpen}>
+            상세검색으로 찾기
+          </Button>
           <Button size="large" variant="surface" onClick={onReset}>
             검색어 지우기
           </Button>

@@ -1,48 +1,32 @@
-import { useState, type SubmitEvent } from 'react'
-import { SearchIcon } from '@/components/icons'
-import { TextField } from '@/components/TextField'
+import { DetailSearch } from './DetailSearch'
 import styles from './SearchBar.module.css'
-
-const MAX_QUERY_LENGTH = 100
+import { SearchInput } from './SearchInput'
+import type { SearchTerm } from './searchTargets'
 
 interface SearchBarProps {
-  query: string
-  onSearch: (query: string) => void
+  term: SearchTerm
+  isDetailOpen: boolean
+  onDetailOpenChange: (isOpen: boolean) => void
+  onSearch: (term: SearchTerm) => void
+  onReset: () => void
 }
 
-export function SearchBar({ query, onSearch }: SearchBarProps) {
-  const [value, setValue] = useState(query)
-  const [previousQuery, setPreviousQuery] = useState(query)
-
-  if (query !== previousQuery) {
-    setPreviousQuery(query)
-    setValue(query)
-  }
-
-  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault()
-
-    const nextQuery = value.trim()
-
-    if (nextQuery) onSearch(nextQuery)
-  }
-
+export function SearchBar({
+  term,
+  isDetailOpen,
+  onDetailOpenChange,
+  onSearch,
+  onReset,
+}: SearchBarProps) {
   return (
-    <search>
-      <form className={styles.form} onSubmit={handleSubmit}>
-        <span className={styles.icon}>
-          <SearchIcon />
-        </span>
-        <TextField
-          label="도서 검색어"
-          placeholder="검색어를 입력하세요"
-          value={value}
-          onValueChange={setValue}
-          maxLength={MAX_QUERY_LENGTH}
-          enterKeyHint="search"
-          autoComplete="off"
-        />
-      </form>
+    <search className={styles.bar}>
+      <SearchInput term={term} onSearch={onSearch} onReset={onReset} />
+      <DetailSearch
+        term={term}
+        isOpen={isDetailOpen}
+        onOpenChange={onDetailOpenChange}
+        onSearch={onSearch}
+      />
     </search>
   )
 }

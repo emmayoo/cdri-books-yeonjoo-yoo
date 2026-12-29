@@ -3,7 +3,8 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, test, vi } from 'vitest'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { useRecentSearchStore } from '@/features/search/useRecentSearchStore'
 import { createKakaoBook } from '@/test/createKakaoBook'
 import { server } from '@/test/server'
 import { SearchPage } from './SearchPage'
@@ -40,6 +41,10 @@ function renderSearchPage(path = '/') {
 }
 
 describe('SearchPage', () => {
+  beforeEach(() => {
+    useRecentSearchStore.setState(useRecentSearchStore.getInitialState())
+  })
+
   test('검색어를 입력하고 Enter를 누르면 결과를 보여준다', async () => {
     const user = userEvent.setup()
     mockBooks(['조용한 등대지기', '해녀의 달력'])
@@ -48,7 +53,7 @@ describe('SearchPage', () => {
     expect(screen.getByText('어떤 책을 찾으세요?')).toBeInTheDocument()
 
     await user.type(
-      screen.getByRole('textbox', { name: '도서 검색어' }),
+      screen.getByRole('combobox', { name: '도서 검색어' }),
       '바다{Enter}',
     )
 
@@ -74,7 +79,9 @@ describe('SearchPage', () => {
     await user.click(screen.getByRole('button', { name: '검색어 지우기' }))
 
     expect(screen.getByText('어떤 책을 찾으세요?')).toBeInTheDocument()
-    expect(screen.getByRole('textbox', { name: '도서 검색어' })).toHaveValue('')
+    expect(screen.getByRole('combobox', { name: '도서 검색어' })).toHaveValue(
+      '',
+    )
   })
 
   test('요청이 실패하면 원인을 알리고 다시 시도할 수 있다', async () => {
@@ -179,5 +186,97 @@ describe('SearchPage', () => {
         'latest 2',
       ]),
     )
+  })
+
+  test('상세검색은 조건을 배지로 보여주고 배지를 지우면 검색 전으로 돌아간다', async () => {
+    const user = userEvent.setup()
+    const requests: string[] = []
+
+    server.use(
+      http.get('/api/books', ({ request }) => {
+        const { searchParams } = new URL(request.url)
+
+        requests.push(
+          `${searchParams.get('target')} ${searchParams.get('query')}`,
+        )
+
+        return HttpResponse.json({
+          meta: { total_count: 1, pageable_count: 1, is_end: true },
+          documents: [createKakaoBook({ title: '조용한 등대지기' })],
+        })
+      }),
+    )
+    renderSearchPage()
+
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: '검색 조건' }),
+      '저자명',
+    )
+    await user.type(
+      screen.getByRole('textbox', { name: '상세검색어' }),
+      '문해린{Enter}',
+    )
+
+    expect(
+      await screen.findByRole('heading', { name: '조용한 등대지기' }),
+    ).toBeInTheDocument()
+    expect(requests).toEqual(['person 문해린'])
+    expect(
+      screen.queryByRole('dialog', { name: '상세검색' }),
+    ).not.toBeInTheDocument()
+
+    await user.click(
+      screen.getByRole('button', { name: '저자명 문해린 조건 해제' }),
+    )
+
+    expect(screen.getByText('어떤 책을 찾으세요?')).toBeInTheDocument()
+  })
+
+  test('최근 검색어로 다시 검색하고 기록을 지울 수 있다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['조용한 등대지기'])
+    useRecentSearchStore.setState({ queries: ['바다', '고래'] })
+    renderSearchPage()
+
+    const input = screen.getByRole('combobox', { name: '도서 검색어' })
+
+    await user.click(input)
+    await user.click(
+      screen.getByRole('button', { name: '고래 검색 기록 삭제' }),
+    )
+    await user.click(
+      within(screen.getByRole('region', { name: '최근 검색어' })).getByRole(
+        'button',
+        { name: '바다' },
+      ),
+    )
+
+    expect(input).toHaveValue('바다')
+    expect(
+      await screen.findByRole('heading', { name: '조용한 등대지기' }),
+    ).toBeInTheDocument()
+    expect(useRecentSearchStore.getState().queries).toEqual(['바다'])
+  })
+
+  test('추천 도서를 방향키로 골라 Enter로 검색한다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['바다의 문법', '바다 우체국'])
+    renderSearchPage()
+
+    const input = screen.getByRole('combobox', { name: '도서 검색어' })
+
+    await user.type(input, '바다')
+    await screen.findByRole('option', { name: /바다 우체국/ })
+    await user.keyboard('{ArrowDown}{ArrowDown}')
+
+    expect(screen.getByRole('option', { selected: true })).toHaveTextContent(
+      '바다 우체국',
+    )
+
+    await user.keyboard('{Enter}')
+
+    expect(input).toHaveValue('바다 우체국')
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 })

@@ -11,7 +11,7 @@
 }
 
 .searchBar {
-  flex: 0 1 38.75rem;
+  min-width: 0;
 }
 
 .sort {

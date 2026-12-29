@@ -1,4 +1,4 @@
-import { useRef, type ComponentProps } from 'react'
+import { useRef, type ComponentProps, type RefObject } from 'react'
 import { CloseIcon } from './icons'
 import styles from './TextField.module.css'
 
@@ -8,16 +8,19 @@ interface TextFieldProps extends Omit<
 > {
   label: string
   value: string
+  ref?: RefObject<HTMLInputElement | null>
   onValueChange: (value: string) => void
 }
 
 export function TextField({
   label,
   value,
+  ref,
   onValueChange,
   ...props
 }: TextFieldProps) {
-  const inputRef = useRef<HTMLInputElement>(null)
+  const fallbackRef = useRef<HTMLInputElement>(null)
+  const inputRef = ref ?? fallbackRef
 
   const handleClear = () => {
     onValueChange('')
