@@ -37,3 +37,16 @@
   border-radius: var(--radius-full);
   background: var(--color-border);
 }
+
+@supports (-webkit-touch-callout: none) {
+  .input:focus {
+    animation: sync-caret 0.3s step-end;
+  }
+}
+
+@keyframes sync-caret {
+  from {
+    padding-left: 0.5px;
+    caret-color: transparent;
+  }
+}
