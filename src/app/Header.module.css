@@ -12,6 +12,9 @@
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-size);
   color: var(--color-text);
   font: var(--font-title-1);
   white-space: nowrap;
@@ -27,7 +30,7 @@
     gap: 0;
     justify-content: center;
     height: auto;
-    padding: var(--space-32) var(--page-gutter) var(--space-16);
+    padding: 1.75rem var(--page-gutter) var(--space-12);
   }
 
   .settings {

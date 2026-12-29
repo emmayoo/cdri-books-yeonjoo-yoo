@@ -10,7 +10,7 @@
 }
 
 .clear {
-  height: 2.75rem;
+  height: var(--touch-size);
   color: var(--color-text-secondary);
   font: var(--font-body-2);
 }

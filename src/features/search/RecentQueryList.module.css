@@ -21,8 +21,8 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--touch-size);
+  height: var(--touch-size);
   margin-right: calc(var(--space-12) * -1);
   color: var(--color-text-secondary);
 }

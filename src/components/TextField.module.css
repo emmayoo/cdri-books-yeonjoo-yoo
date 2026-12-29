@@ -8,7 +8,7 @@
 .input {
   flex: 1;
   min-width: 0;
-  height: 2.75rem;
+  height: var(--touch-size);
   padding: 0;
   border: 0;
   outline: 0;
@@ -25,8 +25,8 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--touch-size);
+  height: var(--touch-size);
 }
 
 .clearIcon {

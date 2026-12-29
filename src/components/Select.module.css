@@ -24,6 +24,12 @@
   cursor: pointer;
 }
 
+@media (pointer: coarse) {
+  .select {
+    height: var(--touch-size);
+  }
+}
+
 .select:open + .icon {
   rotate: 180deg;
 }
@@ -58,7 +64,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 2.75rem;
+    min-height: var(--touch-size);
     padding: 0 0.875rem;
     border-radius: var(--radius-medium);
   }

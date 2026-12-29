@@ -21,7 +21,7 @@
 
 .small::after {
   position: absolute;
-  inset: -0.25rem;
+  inset: min(-0.25rem, calc((100% - var(--touch-size)) / 2));
   content: '';
 }
 

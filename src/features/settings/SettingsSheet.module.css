@@ -37,7 +37,7 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  height: 2.75rem;
+  height: var(--touch-size);
   font: var(--font-body-2-bold);
 }
 

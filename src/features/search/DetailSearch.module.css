@@ -68,8 +68,8 @@
     right: 0.375rem;
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--touch-size);
+    height: var(--touch-size);
     padding: 0;
     background: var(--color-header);
   }

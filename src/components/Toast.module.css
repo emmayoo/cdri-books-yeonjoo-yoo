@@ -41,7 +41,7 @@
 }
 
 .action {
-  height: 2.75rem;
+  height: var(--touch-size);
   padding: 0 var(--space-16);
   font: var(--font-body-2);
 }
@@ -50,8 +50,8 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--touch-size);
+  height: var(--touch-size);
   margin-left: -0.625rem;
   border-radius: var(--radius-full);
 }

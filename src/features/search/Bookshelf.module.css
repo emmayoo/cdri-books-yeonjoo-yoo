@@ -191,8 +191,8 @@
   right: var(--page-gutter);
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--touch-size);
+  height: var(--touch-size);
   border-radius: var(--radius-full);
   color: var(--color-text);
 }

@@ -26,7 +26,7 @@
 .link {
   display: flex;
   align-items: center;
-  height: 2.75rem;
+  height: var(--touch-size);
   font: var(--font-body-2-bold);
 }
 

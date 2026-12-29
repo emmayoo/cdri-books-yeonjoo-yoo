@@ -17,7 +17,7 @@
 }
 
 .medium {
-  height: 3rem;
+  height: max(3rem, var(--touch-size));
   padding: 0 var(--space-24);
 }
 
