@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useIsVisible } from '@/hooks/useIsVisible'
 
 export const ROTATION_INTERVAL = 3000
 
@@ -10,7 +11,9 @@ export function useBookshelf(count: number) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isPlaying, setIsPlaying] = useState(() => !isReducedMotion())
   const [isHeld, setIsHeld] = useState(false)
-  const isRotating = isPlaying && !isHeld && count > 1
+  const shelfRef = useRef<HTMLDivElement>(null)
+  const isVisible = useIsVisible(shelfRef)
+  const isRotating = isPlaying && !isHeld && isVisible && count > 1
 
   useEffect(() => {
     if (!isRotating) return
@@ -34,6 +37,7 @@ export function useBookshelf(count: number) {
   }
 
   return {
+    shelfRef,
     currentIndex,
     isPlaying,
     isRotating,

@@ -36,6 +36,7 @@ function getCoverStyle(coverUrl: string | null) {
 export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
   const { language, messages } = useLanguage()
   const {
+    shelfRef,
     currentIndex,
     isPlaying,
     isRotating,
@@ -74,6 +75,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
         onBlur={releaseRotation}
       >
         <div
+          ref={shelfRef}
           className={styles.stage}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
@@ -188,15 +190,17 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
           </div>
         </div>
         <div className={styles.actions}>
-          <ButtonLink
-            to={currentBook.detailUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={messages.book.purchaseLabel(currentBook.title)}
-            className={styles.purchase}
-          >
-            {messages.book.purchase}
-          </ButtonLink>
+          {currentBook.detailUrl && (
+            <ButtonLink
+              to={currentBook.detailUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={messages.book.purchaseLabel(currentBook.title)}
+              className={styles.purchase}
+            >
+              {messages.book.purchase}
+            </ButtonLink>
+          )}
           <Fragment key={currentBook.id}>
             {renderFavoriteButton(currentBook)}
           </Fragment>
