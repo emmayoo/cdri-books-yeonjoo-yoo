@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties, type ReactNode } from 'react'
+import type { CSSProperties, PointerEvent, ReactNode } from 'react'
 import { ButtonLink } from '@/components/ButtonLink'
 import {
   ChevronLeftIcon,
@@ -51,6 +51,10 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
     selectBook(index)
   }
 
+  const handlePointerLeave = ({ currentTarget }: PointerEvent) => {
+    if (!currentTarget.querySelector(':focus-visible')) releaseRotation()
+  }
+
   if (!currentBook) return null
 
   return (
@@ -60,7 +64,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
     >
       <div
         onPointerEnter={holdRotation}
-        onPointerLeave={releaseRotation}
+        onPointerLeave={handlePointerLeave}
         onFocus={holdRotation}
         onBlur={releaseRotation}
       >
@@ -186,9 +190,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
               {messages.book.purchase}
             </ButtonLink>
           )}
-          <Fragment key={currentBook.id}>
-            {renderFavoriteButton(currentBook)}
-          </Fragment>
+          {renderFavoriteButton(currentBook)}
         </div>
       </div>
     </section>

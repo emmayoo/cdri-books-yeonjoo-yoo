@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -9,8 +10,9 @@ import {
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router'
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { useExpandedBookStore } from '@/features/book/useExpandedBookStore'
+import { ROTATION_INTERVAL } from '@/features/search/useBookshelf'
 import { useRecentSearchStore } from '@/features/search/useRecentSearchStore'
 import { createKakaoBook } from '@/test/createKakaoBook'
 import { server } from '@/test/server'
@@ -74,6 +76,11 @@ describe('SearchPage', () => {
     useExpandedBookStore.setState(useExpandedBookStore.getInitialState())
   })
 
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+  })
+
   test('검색어를 입력하고 Enter를 누르면 결과를 보여준다', async () => {
     const user = userEvent.setup()
     mockBooks(['조용한 등대지기', '해녀의 달력'])
@@ -126,6 +133,29 @@ describe('SearchPage', () => {
 
     await user.keyboard('{Enter}')
     expect(useRecentSearchStore.getState().queries).toEqual(['바다'])
+  })
+
+  test('브라우저에 저장할 수 없어도 검색할 수 있다', async () => {
+    const user = userEvent.setup()
+    const setItem = vi
+      .spyOn(Storage.prototype, 'setItem')
+      .mockImplementation(() => {
+        throw new DOMException('', 'QuotaExceededError')
+      })
+
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    mockBooks(['조용한 등대지기'])
+    renderSearchPage()
+
+    await user.type(
+      screen.getByRole('combobox', { name: '도서 검색어' }),
+      '바다{Enter}',
+    )
+
+    expect(
+      await screen.findByRole('heading', { name: '조용한 등대지기' }),
+    ).toBeInTheDocument()
+    expect(setItem).toHaveBeenCalled()
   })
 
   test('검색어를 비우고 Enter를 누르면 검색 전으로 돌아간다', async () => {
@@ -236,6 +266,29 @@ describe('SearchPage', () => {
     expect(
       bookshelf.getByRole('link', { name: /해녀의 달력 구매하기/ }),
     ).toBeInTheDocument()
+  })
+
+  test('하트에 포커스가 있으면 책장이 넘어가도 포커스를 잃지 않는다', async () => {
+    mockBooks(['조용한 등대지기', '해녀의 달력'])
+    renderSearchPage('/?query=바다')
+
+    const bookshelf = within(
+      await screen.findByRole('region', { name: '책장' }),
+    )
+
+    vi.useFakeTimers()
+    fireEvent.click(bookshelf.getByRole('button', { name: '자동 넘김 시작' }))
+
+    const favoriteButton = bookshelf.getByRole('button', { name: /찜하기/ })
+
+    act(() => favoriteButton.focus())
+    fireEvent.pointerLeave(favoriteButton)
+    act(() => vi.advanceTimersByTime(ROTATION_INTERVAL))
+    expect(favoriteButton).toHaveAccessibleName('조용한 등대지기 찜하기')
+
+    fireEvent.click(bookshelf.getByRole('button', { name: '다음 책' }))
+    expect(favoriteButton).toHaveAccessibleName('해녀의 달력 찜하기')
+    expect(favoriteButton).toHaveFocus()
   })
 
   test('정렬을 바꾸고 목록 끝에 닿으면 같은 정렬로 다음 책을 불러온다', async () => {

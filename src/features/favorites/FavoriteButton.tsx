@@ -33,6 +33,7 @@ export function FavoriteButton({ book, size = 'small' }: FavoriteButtonProps) {
       <span
         key={String(isFavorite)}
         className={hasToggled ? styles.popping : undefined}
+        onAnimationEnd={() => setHasToggled(false)}
       >
         <Icon size={size === 'large' ? 24 : 20} />
       </span>
