@@ -1,9 +1,7 @@
-function App() {
+export function SearchPage() {
   return (
     <main>
       <h1>CDRI Books</h1>
     </main>
   )
 }
-
-export default App

@@ -7,6 +7,165 @@
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["../**"],
+            "message": "다른 폴더의 파일은 @/ 경로로 가져옵니다."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/components/**", "src/hooks/**", "src/utils/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../**"],
+                "message": "다른 폴더의 파일은 @/ 경로로 가져옵니다."
+              },
+              {
+                "group": ["@/features/**", "@/pages/**", "@/app/**"],
+                "message": "공통 코드는 features, pages, app을 가져올 수 없습니다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/book/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../**"],
+                "message": "다른 폴더의 파일은 @/ 경로로 가져옵니다."
+              },
+              {
+                "group": [
+                  "@/features/search/**",
+                  "@/features/favorites/**",
+                  "@/features/settings/**",
+                  "@/pages/**",
+                  "@/app/**"
+                ],
+                "message": "book은 다른 기능과 pages, app을 가져올 수 없습니다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/search/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../**"],
+                "message": "다른 폴더의 파일은 @/ 경로로 가져옵니다."
+              },
+              {
+                "group": [
+                  "@/features/favorites/**",
+                  "@/features/settings/**",
+                  "@/pages/**",
+                  "@/app/**"
+                ],
+                "message": "기능 폴더는 book만 함께 쓰고, 기능 조합은 pages에서 합니다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/favorites/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../**"],
+                "message": "다른 폴더의 파일은 @/ 경로로 가져옵니다."
+              },
+              {
+                "group": [
+                  "@/features/search/**",
+                  "@/features/settings/**",
+                  "@/pages/**",
+                  "@/app/**"
+                ],
+                "message": "기능 폴더는 book만 함께 쓰고, 기능 조합은 pages에서 합니다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/settings/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../**"],
+                "message": "다른 폴더의 파일은 @/ 경로로 가져옵니다."
+              },
+              {
+                "group": [
+                  "@/features/search/**",
+                  "@/features/favorites/**",
+                  "@/pages/**",
+                  "@/app/**"
+                ],
+                "message": "기능 폴더는 book만 함께 쓰고, 기능 조합은 pages에서 합니다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/pages/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../**"],
+                "message": "다른 폴더의 파일은 @/ 경로로 가져옵니다."
+              },
+              {
+                "group": ["@/app/**"],
+                "message": "pages는 app을 가져올 수 없습니다."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }
