@@ -57,8 +57,8 @@ export function SearchPage() {
   return (
     <>
       <title>{`${query ? messages.search.pageTitle(query) : messages.search.title} | CERTICOS BOOKS`}</title>
-      <h1 className={styles.title}>{messages.search.title}</h1>
       <div className={styles.toolbar}>
+        <h1 className={styles.title}>{messages.search.title}</h1>
         <div className={styles.searchBar}>
           <SearchBar
             term={{ query, target }}

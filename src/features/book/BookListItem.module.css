@@ -7,7 +7,7 @@
 }
 
 .item :is(a, button) {
-  scroll-margin-top: 9.5rem;
+  scroll-margin-top: 12.75rem;
 }
 
 .leaving {
