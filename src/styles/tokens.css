@@ -4,6 +4,7 @@
   --color-primary: #4880ee;
   --color-on-primary: #ffffff;
   --color-danger: #e84118;
+  --color-heart: #dadada;
 
   --color-title: light-dark(#1a1e27, #f2f4f6);
   --color-text: light-dark(#353c49, #e3e7ed);

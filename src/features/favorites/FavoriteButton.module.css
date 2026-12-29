@@ -1,0 +1,47 @@
+.button {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-heart);
+  box-shadow: 0 4px 12px rgb(26 30 39 / 0.16);
+  transition: color 0.2s;
+}
+
+.button[aria-pressed='true'] {
+  color: var(--color-danger);
+}
+
+.small {
+  width: 2.375rem;
+  height: 2.375rem;
+}
+
+.small::after {
+  position: absolute;
+  inset: -0.25rem;
+  content: '';
+}
+
+.large {
+  width: 3.375rem;
+  height: 3.375rem;
+}
+
+.popping {
+  animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--color-danger);
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.6;
+  }
+}
