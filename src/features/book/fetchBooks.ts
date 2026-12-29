@@ -1,0 +1,70 @@
+import { BookApiError, getErrorReason } from './BookApiError'
+import type { KakaoBookDocument, KakaoSearchResponse } from './kakaoTypes'
+import { toBook } from './toBook'
+import type { BookSearchCondition, BookSearchPage } from './types'
+
+const PAGE_SIZE = 10
+
+interface FetchBooksParams extends BookSearchCondition {
+  page: number
+}
+
+function isKakaoBookResponse(
+  data: unknown,
+): data is KakaoSearchResponse<KakaoBookDocument> {
+  return (
+    typeof data === 'object' &&
+    data !== null &&
+    'meta' in data &&
+    'documents' in data &&
+    Array.isArray(data.documents)
+  )
+}
+
+function getErrorCode(data: unknown): number | undefined {
+  if (typeof data !== 'object' || data === null || !('code' in data)) return
+
+  return typeof data.code === 'number' ? data.code : undefined
+}
+
+async function requestBooks(
+  params: URLSearchParams,
+  signal: AbortSignal,
+): Promise<Response> {
+  try {
+    return await fetch(`/api/books?${params}`, { signal })
+  } catch (error) {
+    if (signal.aborted) throw error
+
+    throw new BookApiError('network')
+  }
+}
+
+export async function fetchBooks(
+  { query, sort, target, page }: FetchBooksParams,
+  signal: AbortSignal,
+): Promise<BookSearchPage> {
+  const params = new URLSearchParams({
+    query,
+    page: String(page),
+    size: String(PAGE_SIZE),
+  })
+
+  if (sort) params.set('sort', sort)
+  if (target) params.set('target', target)
+
+  const response = await requestBooks(params, signal)
+  const data: unknown = await response.json().catch(() => null)
+
+  if (!response.ok) {
+    throw new BookApiError(getErrorReason(response.status, getErrorCode(data)))
+  }
+
+  if (!isKakaoBookResponse(data)) throw new BookApiError('unknown')
+
+  return {
+    books: data.documents.map(toBook),
+    totalCount: data.meta.total_count,
+    isLastPage: data.meta.is_end,
+  }
+}

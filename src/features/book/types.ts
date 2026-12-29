@@ -1,3 +1,5 @@
+import type { KakaoBookSort, KakaoBookTarget } from './kakaoTypes'
+
 export interface Book {
   id: string
   title: string
@@ -12,4 +14,16 @@ export interface Book {
   coverUrl: string | null
   detailUrl: string
   status: string
+}
+
+export interface BookSearchCondition {
+  query: string
+  sort?: KakaoBookSort
+  target?: KakaoBookTarget
+}
+
+export interface BookSearchPage {
+  books: Book[]
+  totalCount: number
+  isLastPage: boolean
 }
