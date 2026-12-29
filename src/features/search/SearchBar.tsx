@@ -35,7 +35,7 @@ export function SearchBar({ query, onSearch }: SearchBarProps) {
         </span>
         <TextField
           label="도서 검색어"
-          placeholder="검색어 입력"
+          placeholder="검색어를 입력하세요"
           value={value}
           onValueChange={setValue}
           maxLength={MAX_QUERY_LENGTH}

@@ -4,7 +4,7 @@
 
 .searchBar {
   padding: var(--space-12) var(--page-gutter);
-  margin-bottom: var(--space-32);
+  margin-bottom: var(--space-16);
 }
 
 @media (width < 48rem) {

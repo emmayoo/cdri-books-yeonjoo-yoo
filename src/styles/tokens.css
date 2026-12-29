@@ -28,8 +28,8 @@
   --font-title-3: 700 1.125rem / 1.5 var(--font-family);
   --font-body-1: 500 1.25rem / 1.5 var(--font-family);
   --font-caption: 500 1rem / 1.5 var(--font-family);
-  --font-body-2: 500 0.875rem / 1.5 var(--font-family);
-  --font-body-2-bold: 700 0.875rem / 1.5 var(--font-family);
+  --font-body-2: 500 max(0.875rem, 13px) / 1.5 var(--font-family);
+  --font-body-2-bold: 700 max(0.875rem, 13px) / 1.5 var(--font-family);
 
   --page-gutter: max(4rem, calc((100% - 82rem) / 2));
   --space-4: 0.25rem;

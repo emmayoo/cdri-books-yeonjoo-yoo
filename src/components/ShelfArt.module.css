@@ -1,21 +1,21 @@
 .shelf {
-  --book-width: 3.875rem;
-  --book-height: 16.5rem;
+  --book-height: clamp(8.5rem, 24dvh, 16.5rem);
+  --book-width: calc(var(--book-height) * 0.235);
   --book-gap: 0.625rem;
 
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: 23.25rem;
-  padding-bottom: 2.75rem;
+  height: calc(var(--book-height) * 1.35);
+  padding-bottom: calc(var(--book-height) * 0.165);
   overflow: hidden;
 }
 
 .shelf::before {
   position: absolute;
   inset: auto 0 0;
-  height: 6rem;
+  height: 27%;
   background: var(--color-shelf);
   content: '';
 }
@@ -100,7 +100,7 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 11rem;
+  width: calc(var(--book-height) * 0.65);
   height: var(--book-height);
   margin: 0 calc(var(--book-gap) * 2) 0 var(--book-gap);
   border: 3px dashed var(--color-text-secondary);
@@ -188,7 +188,7 @@
   }
 
   .shelf::before {
-    height: 4.75rem;
+    height: 33%;
   }
 
   .slot {
