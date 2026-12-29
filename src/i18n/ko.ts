@@ -60,6 +60,7 @@ export const ko = {
     targets: { title: '제목', person: '저자명', publisher: '출판사' },
     inputLabel: '상세검색어',
     placeholder: '검색어 입력',
+    required: '검색어를 입력해 주세요.',
     reset: '초기화',
     submit: '검색하기',
     removeCondition: (condition: string) => `${condition} 조건 해제`,
@@ -114,9 +115,11 @@ export const ko = {
       network: '인터넷 연결을 확인한 뒤 다시 시도해 주세요.',
       quota:
         '지금은 검색 요청이 많아 이용할 수 없어요. 나중에 다시 시도해 주세요.',
+      invalid: '검색어를 확인해 주세요.',
       unauthorized: '검색 서비스 설정에 문제가 있어 책을 찾을 수 없어요.',
       maintenance:
         '책 검색 서비스가 점검 중이에요. 잠시 후 다시 시도해 주세요.',
+      server: '검색 서비스에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.',
       unknown: '잠시 후 다시 시도해 주세요.',
     },
   },

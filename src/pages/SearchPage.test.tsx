@@ -1,5 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router'
@@ -107,6 +113,20 @@ describe('SearchPage', () => {
     ).toBeInTheDocument()
   })
 
+  test('다시 시도해도 풀리지 않는 오류에는 다시 시도 버튼을 보여주지 않는다', async () => {
+    server.use(
+      http.get('/api/books', () => HttpResponse.json({}, { status: 401 })),
+    )
+    renderSearchPage('/?query=바다')
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '검색 서비스 설정에 문제',
+    )
+    expect(
+      screen.queryByRole('button', { name: '다시 시도' }),
+    ).not.toBeInTheDocument()
+  })
+
   test('목록에 할인가를 보여주고 상세보기로 책 소개를 펼친다', async () => {
     const user = userEvent.setup()
     mockBooks(['조용한 등대지기'])
@@ -211,6 +231,12 @@ describe('SearchPage', () => {
     renderSearchPage()
 
     await user.click(screen.getByRole('button', { name: '상세검색' }))
+    await user.click(screen.getByRole('button', { name: '검색하기' }))
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      '검색어를 입력해 주세요.',
+    )
+
     await user.selectOptions(
       screen.getByRole('combobox', { name: '검색 조건' }),
       '저자명',
@@ -280,5 +306,35 @@ describe('SearchPage', () => {
 
     expect(input).toHaveValue('바다 우체국')
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+  })
+
+  test('추천은 입력이 멈춘 뒤 한 번만 요청하고, 한글 조합 중 방향키는 무시한다', async () => {
+    const user = userEvent.setup()
+    const requests: (string | null)[] = []
+
+    server.use(
+      http.get('/api/books', ({ request }) => {
+        requests.push(new URL(request.url).searchParams.get('query'))
+
+        return HttpResponse.json({
+          meta: { total_count: 1, pageable_count: 1, is_end: true },
+          documents: [createKakaoBook({ title: '바다의 문법' })],
+        })
+      }),
+    )
+    renderSearchPage()
+
+    const input = screen.getByRole('combobox', { name: '도서 검색어' })
+
+    await user.type(input, '바다의 문')
+    const option = await screen.findByRole('option', { name: /바다의 문법/ })
+
+    expect(requests).toEqual(['바다의 문'])
+
+    fireEvent.keyDown(input, { key: 'ArrowDown', isComposing: true })
+    expect(option).toHaveAttribute('aria-selected', 'false')
+
+    fireEvent.keyDown(input, { key: 'ArrowDown' })
+    expect(option).toHaveAttribute('aria-selected', 'true')
   })
 })

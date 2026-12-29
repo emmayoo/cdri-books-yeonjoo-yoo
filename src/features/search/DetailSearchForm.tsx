@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type SubmitEvent } from 'react'
+import { useEffect, useId, useRef, useState, type SubmitEvent } from 'react'
 import { Button } from '@/components/Button'
 import { Chip } from '@/components/Chip'
 import { CloseIcon } from '@/components/icons'
@@ -32,6 +32,8 @@ export function DetailSearchForm({
   const { messages } = useLanguage()
   const [target, setTarget] = useState(term.target ?? DEFAULT_TARGET)
   const [value, setValue] = useState(term.target ? term.query : '')
+  const [hasError, setHasError] = useState(false)
+  const errorId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
 
   const recentDetails = useRecentSearchStore((state) => state.details)
@@ -47,13 +49,23 @@ export function DetailSearchForm({
 
     const query = value.trim()
 
-    if (query) onSearch({ query, target })
-    else inputRef.current?.focus()
+    if (query) {
+      onSearch({ query, target })
+      return
+    }
+
+    setHasError(true)
+    inputRef.current?.focus()
+  }
+
+  const handleValueChange = (nextValue: string) => {
+    setValue(nextValue)
+    setHasError(false)
   }
 
   const handleReset = () => {
     setTarget(DEFAULT_TARGET)
-    setValue('')
+    handleValueChange('')
     inputRef.current?.focus()
   }
 
@@ -85,13 +97,20 @@ export function DetailSearchForm({
             label={messages.detailSearch.inputLabel}
             placeholder={messages.detailSearch.placeholder}
             value={value}
-            onValueChange={setValue}
+            onValueChange={handleValueChange}
             maxLength={MAX_QUERY_LENGTH}
             enterKeyHint="search"
             autoComplete="off"
+            aria-invalid={hasError}
+            aria-describedby={hasError ? errorId : undefined}
           />
         </div>
       </div>
+      {hasError && (
+        <p id={errorId} role="alert" className={styles.error}>
+          {messages.detailSearch.required}
+        </p>
+      )}
       {recentDetails.length > 0 && (
         <div className={styles.recent}>
           <RecentSearchHeader

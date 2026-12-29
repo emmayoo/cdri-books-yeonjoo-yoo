@@ -62,6 +62,7 @@ export const en: Messages = {
     targets: { title: 'Title', person: 'Author', publisher: 'Publisher' },
     inputLabel: 'Advanced search term',
     placeholder: 'Enter a term',
+    required: 'Please enter a search term.',
     reset: 'Reset',
     submit: 'Search',
     removeCondition: (condition) => `Remove condition ${condition}`,
@@ -115,8 +116,10 @@ export const en: Messages = {
     reasons: {
       network: 'Check your internet connection and try again.',
       quota: 'There are too many search requests now. Please try again later.',
+      invalid: 'Check your search term.',
       unauthorized: 'Books cannot be found because of a service setup problem.',
       maintenance: 'Book search is under maintenance. Please try again soon.',
+      server: 'The search service has a problem. Please try again soon.',
       unknown: 'Please try again in a moment.',
     },
   },

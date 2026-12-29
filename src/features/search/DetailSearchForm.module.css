@@ -16,6 +16,12 @@
   border-bottom: 2px solid var(--color-primary);
 }
 
+.error {
+  margin-top: var(--space-8);
+  color: var(--color-error);
+  font: var(--font-body-2);
+}
+
 .recent {
   margin-top: var(--space-16);
 }

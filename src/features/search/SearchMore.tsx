@@ -2,7 +2,7 @@ import { Button } from '@/components/Button'
 import { InfiniteScrollTrigger } from '@/components/InfiniteScrollTrigger'
 import { BookListSkeleton } from '@/features/book/BookListSkeleton'
 import { useLanguage } from '@/i18n/useLanguage'
-import { getSearchErrorReason } from './getSearchErrorReason'
+import { getSearchErrorReason, isRetryable } from './getSearchErrorReason'
 import styles from './SearchMore.module.css'
 
 interface SearchMoreProps {
@@ -13,6 +13,7 @@ interface SearchMoreProps {
 
 export function SearchMore({ status, error, onLoadMore }: SearchMoreProps) {
   const { messages } = useLanguage()
+  const reason = error && getSearchErrorReason(error)
 
   switch (status) {
     case 'ready':
@@ -26,9 +27,11 @@ export function SearchMore({ status, error, onLoadMore }: SearchMoreProps) {
             <strong className={styles.title}>
               {messages.search.moreErrorTitle}
             </strong>{' '}
-            {error && messages.error.reasons[getSearchErrorReason(error)]}
+            {reason && messages.error.reasons[reason]}
           </p>
-          <Button onClick={onLoadMore}>{messages.search.retry}</Button>
+          {reason && isRetryable(reason) && (
+            <Button onClick={onLoadMore}>{messages.search.retry}</Button>
+          )}
         </div>
       )
     case 'complete':

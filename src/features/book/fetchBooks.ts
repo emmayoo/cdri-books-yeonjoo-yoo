@@ -4,6 +4,7 @@ import { toBook } from './toBook'
 import type { BookSearchCondition, BookSearchPage } from './types'
 
 const DEFAULT_SIZE = 10
+const TIMEOUT = 10_000
 
 interface FetchBooksParams extends BookSearchCondition {
   page: number
@@ -33,7 +34,9 @@ async function requestBooks(
   signal: AbortSignal,
 ): Promise<Response> {
   try {
-    return await fetch(`/api/books?${params}`, { signal })
+    return await fetch(`/api/books?${params}`, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT)]),
+    })
   } catch (error) {
     if (signal.aborted) throw error
 

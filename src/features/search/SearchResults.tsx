@@ -9,7 +9,7 @@ import type { Book, BookSearchCondition } from '@/features/book/types'
 import { useLanguage } from '@/i18n/useLanguage'
 import { Bookshelf } from './Bookshelf'
 import { BookshelfSkeleton } from './BookshelfSkeleton'
-import { getSearchErrorReason } from './getSearchErrorReason'
+import { getSearchErrorReason, isRetryable } from './getSearchErrorReason'
 import { SearchMore } from './SearchMore'
 import styles from './SearchResults.module.css'
 import { SearchSummary } from './SearchSummary'
@@ -110,15 +110,19 @@ export function SearchResults({
   }
 
   if (error && !isFetching) {
+    const reason = getSearchErrorReason(error)
+
     return (
       <StateMessage
         kind="error"
         title={messages.search.errorTitle}
-        description={messages.error.reasons[getSearchErrorReason(error)]}
+        description={messages.error.reasons[reason]}
       >
-        <Button size="large" onClick={() => refetch()}>
-          {messages.search.retry}
-        </Button>
+        {isRetryable(reason) && (
+          <Button size="large" onClick={() => refetch()}>
+            {messages.search.retry}
+          </Button>
+        )}
       </StateMessage>
     )
   }
