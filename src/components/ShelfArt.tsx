@@ -6,8 +6,14 @@ type ShelfItem =
   'waving' | 'dropping' | 'standing' | 'leaning' | 'fallen' | 'slot'
 
 interface ShelfArtProps {
-  kind: 'idle' | 'empty' | 'error'
+  kind: 'idle' | 'empty' | 'error' | 'notFound'
 }
+
+const COLLAPSED_ITEMS: ShelfItem[] = [
+  ...Array<ShelfItem>(4).fill('standing'),
+  ...Array<ShelfItem>(3).fill('leaning'),
+  'fallen',
+]
 
 const SHELF_ITEMS: Record<ShelfArtProps['kind'], ShelfItem[]> = {
   idle: Array<ShelfItem>(9).fill('waving'),
@@ -16,11 +22,8 @@ const SHELF_ITEMS: Record<ShelfArtProps['kind'], ShelfItem[]> = {
     'slot',
     ...Array<ShelfItem>(4).fill('dropping'),
   ],
-  error: [
-    ...Array<ShelfItem>(4).fill('standing'),
-    ...Array<ShelfItem>(3).fill('leaning'),
-    'fallen',
-  ],
+  error: COLLAPSED_ITEMS,
+  notFound: COLLAPSED_ITEMS,
 }
 
 export function ShelfArt({ kind }: ShelfArtProps) {
