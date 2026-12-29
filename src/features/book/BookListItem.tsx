@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useState, type AnimationEvent, type ReactNode } from 'react'
 import { Button } from '@/components/Button'
 import { ButtonLink } from '@/components/ButtonLink'
 import { ChevronDownIcon } from '@/components/icons'
@@ -10,9 +10,17 @@ import type { Book } from './types'
 
 interface BookListItemProps {
   book: Book
+  favoriteButton: ReactNode
+  isLeaving?: boolean
+  onLeave?: (item: HTMLLIElement) => void
 }
 
-export function BookListItem({ book }: BookListItemProps) {
+export function BookListItem({
+  book,
+  favoriteButton,
+  isLeaving = false,
+  onLeave,
+}: BookListItemProps) {
   const [isExpanded, setIsExpanded] = useState(false)
   const detailId = useId()
   const metaItems = [
@@ -21,10 +29,20 @@ export function BookListItem({ book }: BookListItemProps) {
     book.publishedDate && formatYearMonth(book.publishedDate),
   ].filter(Boolean)
 
+  const handleAnimationEnd = (event: AnimationEvent<HTMLLIElement>) => {
+    if (event.target === event.currentTarget) onLeave?.(event.currentTarget)
+  }
+
   return (
-    <li className={styles.item}>
-      <div className={styles.cover}>
-        <BookCover title={book.title} url={book.thumbnailUrl} />
+    <li
+      className={`${styles.item} ${isLeaving ? styles.leaving : ''}`}
+      onAnimationEnd={handleAnimationEnd}
+    >
+      <div className={styles.media}>
+        <div className={styles.cover}>
+          <BookCover title={book.title} url={book.thumbnailUrl} />
+        </div>
+        <div className={styles.favorite}>{favoriteButton}</div>
       </div>
       <div className={styles.info}>
         <h3 className={styles.title}>{book.title}</h3>

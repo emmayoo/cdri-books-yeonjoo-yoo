@@ -1,10 +1,11 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
+import type { ReactNode } from 'react'
 import { Button } from '@/components/Button'
 import { StateMessage } from '@/components/StateMessage'
 import { BookListItem } from '@/features/book/BookListItem'
 import { BookListSkeleton } from '@/features/book/BookListSkeleton'
 import { bookQueries } from '@/features/book/bookQueries'
-import type { BookSearchCondition } from '@/features/book/types'
+import type { Book, BookSearchCondition } from '@/features/book/types'
 import { Bookshelf } from './Bookshelf'
 import { BookshelfSkeleton } from './BookshelfSkeleton'
 import { getErrorMessage } from './errorMessages'
@@ -17,12 +18,14 @@ const PAGE_SIZE = 10
 
 interface SearchResultsProps {
   condition: BookSearchCondition
+  renderFavoriteButton: (book: Book, size: 'small' | 'large') => ReactNode
   onDetailOpen: () => void
   onReset: () => void
 }
 
 export function SearchResults({
   condition,
+  renderFavoriteButton,
   onDetailOpen,
   onReset,
 }: SearchResultsProps) {
@@ -79,13 +82,18 @@ export function SearchResults({
         <Bookshelf
           key={data.books[0]?.id}
           books={data.books.slice(0, SHELF_SIZE)}
+          renderFavoriteButton={(book) => renderFavoriteButton(book, 'large')}
         />
         <section aria-label="검색 결과">
           <SearchSummary totalCount={data.totalCount} />
           <div className={styles.list}>
             <ul>
               {data.books.map((book) => (
-                <BookListItem key={book.id} book={book} />
+                <BookListItem
+                  key={book.id}
+                  book={book}
+                  favoriteButton={renderFavoriteButton(book, 'small')}
+                />
               ))}
             </ul>
             <SearchMore

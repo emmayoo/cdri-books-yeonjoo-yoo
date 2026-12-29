@@ -1,4 +1,10 @@
-import { useRef, type CSSProperties, type TouchEvent } from 'react'
+import {
+  Fragment,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+  type TouchEvent,
+} from 'react'
 import { ButtonLink } from '@/components/ButtonLink'
 import {
   ChevronLeftIcon,
@@ -17,6 +23,7 @@ const SWIPE_DISTANCE = 40
 
 interface BookshelfProps {
   books: Book[]
+  renderFavoriteButton: (book: Book) => ReactNode
 }
 
 function getCoverStyle(coverUrl: string | null) {
@@ -25,7 +32,7 @@ function getCoverStyle(coverUrl: string | null) {
   return { '--cover': `url(${JSON.stringify(coverUrl)})` } as CSSProperties
 }
 
-export function Bookshelf({ books }: BookshelfProps) {
+export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
   const {
     currentIndex,
     isPlaying,
@@ -183,6 +190,9 @@ export function Bookshelf({ books }: BookshelfProps) {
           >
             구매하기
           </ButtonLink>
+          <Fragment key={currentBook.id}>
+            {renderFavoriteButton(currentBook)}
+          </Fragment>
         </div>
       </div>
     </section>

@@ -269,7 +269,9 @@
 
 .actions {
   display: flex;
+  align-items: center;
   justify-content: center;
+  gap: var(--space-12);
   padding: var(--space-12) var(--page-gutter) var(--space-32);
 }
 

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { StateMessage } from '@/components/StateMessage'
 import type { BookSearchCondition, BookSort } from '@/features/book/types'
+import { FavoriteButton } from '@/features/favorites/FavoriteButton'
 import { RecentQueryChips } from '@/features/search/RecentQueryChips'
 import { SearchBar } from '@/features/search/SearchBar'
 import { SearchResults } from '@/features/search/SearchResults'
@@ -75,6 +76,9 @@ export function SearchPage() {
       {query ? (
         <SearchResults
           condition={condition}
+          renderFavoriteButton={(book, size) => (
+            <FavoriteButton book={book} size={size} />
+          )}
           onDetailOpen={() => setIsDetailOpen(true)}
           onReset={handleReset}
         />
