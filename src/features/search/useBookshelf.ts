@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useIsVisible } from '@/hooks/useIsVisible'
+import { isReducedMotion } from '@/utils/isReducedMotion'
 
 export const ROTATION_INTERVAL = 3000
-
-function isReducedMotion(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
 
 export function useBookshelf(count: number) {
   const [currentIndex, setCurrentIndex] = useState(0)

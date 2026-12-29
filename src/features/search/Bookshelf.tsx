@@ -1,10 +1,4 @@
-import {
-  Fragment,
-  useRef,
-  type CSSProperties,
-  type ReactNode,
-  type TouchEvent,
-} from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { ButtonLink } from '@/components/ButtonLink'
 import {
   ChevronLeftIcon,
@@ -19,8 +13,7 @@ import { formatPrice } from '@/utils/formatPrice'
 import styles from './Bookshelf.module.css'
 import { getShelfOffset, getShelfPosition } from './getShelfPosition'
 import { ROTATION_INTERVAL, useBookshelf } from './useBookshelf'
-
-const SWIPE_DISTANCE = 40
+import { useShelfSwipe } from './useShelfSwipe'
 
 interface BookshelfProps {
   books: Book[]
@@ -45,20 +38,16 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
     holdRotation,
     releaseRotation,
   } = useBookshelf(books.length)
-  const touchStartX = useRef(0)
+  const { booksRef, settleBooks, swipeHandlers } = useShelfSwipe({
+    count: books.length,
+    currentIndex,
+    onSwipe: selectBook,
+  })
   const currentBook = books[currentIndex]
 
-  const handleTouchStart = (event: TouchEvent) => {
-    touchStartX.current = event.changedTouches[0]?.clientX ?? 0
-  }
-
-  const handleTouchEnd = (event: TouchEvent) => {
-    const endX = event.changedTouches[0]?.clientX ?? 0
-    const distance = endX - touchStartX.current
-
-    if (books.length < 2 || Math.abs(distance) < SWIPE_DISTANCE) return
-
-    selectBook(distance > 0 ? currentIndex - 1 : currentIndex + 1)
+  const handleSelect = (index: number) => {
+    settleBooks()
+    selectBook(index)
   }
 
   if (!currentBook) return null
@@ -74,19 +63,14 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
         onFocus={holdRotation}
         onBlur={releaseRotation}
       >
-        <div
-          ref={shelfRef}
-          className={styles.stage}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
+        <div ref={shelfRef} className={styles.stage} {...swipeHandlers}>
           {books.length > 1 && (
             <div className={styles.controls}>
               <button
                 type="button"
                 className={`${styles.control} ${styles.previous}`}
                 aria-label={messages.bookshelf.previous}
-                onClick={() => selectBook(currentIndex - 1)}
+                onClick={() => handleSelect(currentIndex - 1)}
               >
                 <ChevronLeftIcon />
               </button>
@@ -94,13 +78,13 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
                 type="button"
                 className={`${styles.control} ${styles.next}`}
                 aria-label={messages.bookshelf.next}
-                onClick={() => selectBook(currentIndex + 1)}
+                onClick={() => handleSelect(currentIndex + 1)}
               >
                 <ChevronRightIcon />
               </button>
             </div>
           )}
-          <div className={styles.shelf}>
+          <div ref={booksRef} className={styles.shelf}>
             {books.map((book, index) => {
               const offset = getShelfOffset(index, currentIndex, books.length)
 
@@ -115,7 +99,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
                     ...getShelfPosition(offset),
                     ...getCoverStyle(book.coverUrl),
                   }}
-                  onClick={() => selectBook(index)}
+                  onClick={() => handleSelect(index)}
                 >
                   <span className={styles.front}>
                     <BookCover
