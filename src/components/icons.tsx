@@ -43,6 +43,46 @@ export function CloseIcon({ size }: IconProps) {
   )
 }
 
+export function ChevronDownIcon({ size }: IconProps) {
+  return (
+    <StrokeIcon size={size}>
+      <path d="m6 9 6 6 6-6" />
+    </StrokeIcon>
+  )
+}
+
+export function ChevronLeftIcon({ size }: IconProps) {
+  return (
+    <StrokeIcon size={size}>
+      <path d="m15 6-6 6 6 6" />
+    </StrokeIcon>
+  )
+}
+
+export function ChevronRightIcon({ size }: IconProps) {
+  return (
+    <StrokeIcon size={size}>
+      <path d="m9 6 6 6-6 6" />
+    </StrokeIcon>
+  )
+}
+
+export function PauseIcon({ size }: IconProps) {
+  return (
+    <StrokeIcon size={size}>
+      <path d="M9 6v12M15 6v12" />
+    </StrokeIcon>
+  )
+}
+
+export function PlayIcon({ size }: IconProps) {
+  return (
+    <StrokeIcon size={size}>
+      <path d="M8 5.5v13l10.5-6.5z" />
+    </StrokeIcon>
+  )
+}
+
 export function HeartIcon({ size = 22 }: IconProps) {
   return (
     <svg

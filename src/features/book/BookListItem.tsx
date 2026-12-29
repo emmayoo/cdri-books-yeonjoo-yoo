@@ -1,8 +1,11 @@
+import { useId, useState } from 'react'
+import { Button } from '@/components/Button'
 import { ButtonLink } from '@/components/ButtonLink'
-import { formatPrice } from '@/utils/formatPrice'
+import { ChevronDownIcon } from '@/components/icons'
 import { formatYearMonth } from '@/utils/formatYearMonth'
 import { BookCover } from './BookCover'
 import styles from './BookListItem.module.css'
+import { BookPrice } from './BookPrice'
 import type { Book } from './types'
 
 interface BookListItemProps {
@@ -10,6 +13,8 @@ interface BookListItemProps {
 }
 
 export function BookListItem({ book }: BookListItemProps) {
+  const [isExpanded, setIsExpanded] = useState(false)
+  const detailId = useId()
   const metaItems = [
     book.authors.join(', '),
     book.publisher,
@@ -28,21 +33,41 @@ export function BookListItem({ book }: BookListItemProps) {
             <li key={metaItem}>{metaItem}</li>
           ))}
         </ul>
-        <p className={styles.contents}>{book.contents}</p>
+        <div
+          id={detailId}
+          className={`${styles.detail} ${isExpanded ? styles.expanded : ''}`}
+        >
+          {isExpanded && <h4 className={styles.detailTitle}>책 소개</h4>}
+          <p className={styles.contents}>
+            {book.contents || '등록된 책 소개가 없어요.'}
+          </p>
+        </div>
       </div>
       <div className={styles.side}>
-        <p className={styles.price}>
-          {formatPrice(book.salePrice ?? book.price)}
-        </p>
-        <ButtonLink
-          to={book.detailUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${book.title} 구매하기 (새 창)`}
-          className={styles.purchase}
-        >
-          구매하기
-        </ButtonLink>
+        <div className={styles.price}>
+          <BookPrice book={book} isDetailed={isExpanded} />
+        </div>
+        <div className={styles.actions}>
+          <ButtonLink
+            to={book.detailUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${book.title} 구매하기 (새 창)`}
+          >
+            구매하기
+          </ButtonLink>
+          <Button
+            variant="surface"
+            aria-label={`${book.title} 상세보기`}
+            aria-expanded={isExpanded}
+            aria-controls={detailId}
+            className={styles.toggle}
+            onClick={() => setIsExpanded(!isExpanded)}
+          >
+            상세보기
+            <ChevronDownIcon size={16} />
+          </Button>
+        </div>
       </div>
     </li>
   )
