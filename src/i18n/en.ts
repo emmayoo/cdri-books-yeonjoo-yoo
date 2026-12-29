@@ -61,7 +61,7 @@ export const en: Messages = {
     target: 'Search field',
     targets: { title: 'Title', person: 'Author', publisher: 'Publisher' },
     inputLabel: 'Advanced search term',
-    placeholder: 'Enter a term',
+    placeholder: 'Enter a search term',
     required: 'Please enter a search term.',
     reset: 'Reset',
     submit: 'Search',

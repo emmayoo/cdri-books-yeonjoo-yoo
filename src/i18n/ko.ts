@@ -59,7 +59,7 @@ export const ko = {
     target: '검색 조건',
     targets: { title: '제목', person: '저자명', publisher: '출판사' },
     inputLabel: '상세검색어',
-    placeholder: '검색어 입력',
+    placeholder: '검색어를 입력하세요',
     required: '검색어를 입력해 주세요.',
     reset: '초기화',
     submit: '검색하기',
