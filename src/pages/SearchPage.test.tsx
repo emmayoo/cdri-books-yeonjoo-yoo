@@ -98,22 +98,25 @@ describe('SearchPage', () => {
     ).toBeInTheDocument()
   })
 
-  test('상세보기를 누르면 원가와 할인가를 함께 보여준다', async () => {
+  test('목록에 할인가를 보여주고 상세보기로 책 소개를 펼친다', async () => {
     const user = userEvent.setup()
     mockBooks(['조용한 등대지기'])
     renderSearchPage('/?query=바다')
 
-    const toggle = await screen.findByRole('button', {
+    const results = within(
+      await screen.findByRole('region', { name: '검색 결과' }),
+    )
+    const toggle = results.getByRole('button', {
       name: '조용한 등대지기 상세보기',
+      expanded: false,
     })
 
-    expect(screen.queryByText('14,900원')).not.toBeInTheDocument()
+    expect(results.getByText('14,900원')).toBeInTheDocument()
+    expect(results.getByText('13,410원')).toBeInTheDocument()
 
     await user.click(toggle)
 
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByText('14,900원')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: '책 소개' })).toBeInTheDocument()
   })
 
   test('책장에서 다음 책을 고르면 그 책을 구매할 수 있다', async () => {

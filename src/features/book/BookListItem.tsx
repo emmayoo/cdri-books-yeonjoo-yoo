@@ -37,7 +37,7 @@ export function BookListItem({ book }: BookListItemProps) {
           id={detailId}
           className={`${styles.detail} ${isExpanded ? styles.expanded : ''}`}
         >
-          {isExpanded && <h4 className={styles.detailTitle}>책 소개</h4>}
+          <h4 className={styles.detailTitle}>책 소개</h4>
           <p className={styles.contents}>
             {book.contents || '등록된 책 소개가 없어요.'}
           </p>
@@ -45,7 +45,7 @@ export function BookListItem({ book }: BookListItemProps) {
       </div>
       <div className={styles.side}>
         <div className={styles.price}>
-          <BookPrice book={book} isDetailed={isExpanded} />
+          <BookPrice price={book.price} salePrice={book.salePrice} />
         </div>
         <div className={styles.actions}>
           <ButtonLink
