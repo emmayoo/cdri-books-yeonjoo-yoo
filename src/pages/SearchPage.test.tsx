@@ -92,6 +92,21 @@ describe('SearchPage', () => {
     )
   })
 
+  test('한글을 조합하는 중에 누른 Enter로는 검색하지 않는다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['바다의 문법'])
+    renderSearchPage()
+
+    const input = screen.getByRole('combobox', { name: '도서 검색어' })
+
+    await user.type(input, '바다')
+    fireEvent.keyDown(input, { key: 'Enter', isComposing: true })
+    expect(useRecentSearchStore.getState().queries).toEqual([])
+
+    await user.keyboard('{Enter}')
+    expect(useRecentSearchStore.getState().queries).toEqual(['바다'])
+  })
+
   test('검색어를 비우고 Enter를 누르면 검색 전으로 돌아간다', async () => {
     const user = userEvent.setup()
     mockBooks(['조용한 등대지기'])
