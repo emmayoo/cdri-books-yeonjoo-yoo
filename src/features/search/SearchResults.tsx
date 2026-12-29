@@ -1,37 +1,57 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { Button } from '@/components/Button'
+import { SegmentedControl } from '@/components/SegmentedControl'
 import { StateMessage } from '@/components/StateMessage'
 import { BookListItem } from '@/features/book/BookListItem'
 import { BookListSkeleton } from '@/features/book/BookListSkeleton'
 import { bookQueries } from '@/features/book/bookQueries'
-import { formatCount } from '@/utils/formatCount'
+import type { BookSearchCondition, BookSort } from '@/features/book/types'
+import { Bookshelf } from './Bookshelf'
+import { BookshelfSkeleton } from './BookshelfSkeleton'
 import { getErrorMessage } from './errorMessages'
+import { SearchMore } from './SearchMore'
 import styles from './SearchResults.module.css'
+import { SearchSummary } from './SearchSummary'
+
+const SHELF_SIZE = 10
+const PAGE_SIZE = 10
+const SORT_OPTIONS = [
+  { value: 'accuracy', label: '정확도순' },
+  { value: 'latest', label: '최신순' },
+] as const
 
 interface SearchResultsProps {
-  query: string
+  condition: BookSearchCondition
+  onSortChange: (sort: BookSort) => void
   onReset: () => void
 }
 
-interface SearchSummaryProps {
-  totalCount: number
-}
+export function SearchResults({
+  condition,
+  onSortChange,
+  onReset,
+}: SearchResultsProps) {
+  const {
+    data,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetching,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    isPlaceholderData,
+    refetch,
+  } = useInfiniteQuery(bookQueries.search(condition))
 
-function SearchSummary({ totalCount }: SearchSummaryProps) {
-  return (
-    <p className={styles.summary}>
-      도서 검색 결과
-      <span className={styles.count}>
-        총 <span className={styles.number}>{formatCount(totalCount)}</span>건
-      </span>
-    </p>
-  )
-}
+  const getMoreStatus = () => {
+    if (!data || isPlaceholderData) return 'none'
+    if (isFetchingNextPage) return 'loading'
+    if (isFetchNextPageError) return 'error'
+    if (hasNextPage) return isFetching ? 'none' : 'ready'
+    if (data.hasUnloadedBooks) return 'limited'
 
-export function SearchResults({ query, onReset }: SearchResultsProps) {
-  const { data, error, isFetching, refetch } = useInfiniteQuery(
-    bookQueries.search({ query }),
-  )
+    return data.books.length > PAGE_SIZE ? 'complete' : 'none'
+  }
 
   if (data?.books.length === 0) {
     return (
@@ -42,7 +62,7 @@ export function SearchResults({ query, onReset }: SearchResultsProps) {
           title="검색된 결과가 없습니다."
           description={
             <>
-              <strong className={styles.query}>{query}</strong>
+              <strong className={styles.query}>{condition.query}</strong>
               단어를 줄이거나 띄어쓰기를 바꿔서 다시 찾아 보세요.
             </>
           }
@@ -57,14 +77,34 @@ export function SearchResults({ query, onReset }: SearchResultsProps) {
 
   if (data) {
     return (
-      <section aria-label="검색 결과">
-        <SearchSummary totalCount={data.totalCount} />
-        <ul className={styles.list}>
-          {data.books.map((book) => (
-            <BookListItem key={book.id} book={book} />
-          ))}
-        </ul>
-      </section>
+      <div className={styles.results} aria-busy={isPlaceholderData}>
+        <Bookshelf
+          key={data.books[0]?.id}
+          books={data.books.slice(0, SHELF_SIZE)}
+        />
+        <section aria-label="검색 결과">
+          <SearchSummary totalCount={data.totalCount}>
+            <SegmentedControl
+              label="정렬"
+              value={condition.sort ?? 'accuracy'}
+              options={SORT_OPTIONS}
+              onValueChange={onSortChange}
+            />
+          </SearchSummary>
+          <div className={styles.list}>
+            <ul>
+              {data.books.map((book) => (
+                <BookListItem key={book.id} book={book} />
+              ))}
+            </ul>
+            <SearchMore
+              status={getMoreStatus()}
+              error={error}
+              onLoadMore={() => fetchNextPage()}
+            />
+          </div>
+        </section>
+      </div>
     )
   }
 
@@ -83,9 +123,12 @@ export function SearchResults({ query, onReset }: SearchResultsProps) {
   }
 
   return (
-    <div className={styles.list}>
+    <>
+      <BookshelfSkeleton />
       <p className={styles.loading}>책을 찾고 있어요</p>
-      <BookListSkeleton />
-    </div>
+      <div className={styles.list}>
+        <BookListSkeleton />
+      </div>
+    </>
   )
 }

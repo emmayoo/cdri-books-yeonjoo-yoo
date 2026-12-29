@@ -1,0 +1,50 @@
+.control {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(var(--count), 5.5rem);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-toggle-track);
+}
+
+.control::before {
+  position: absolute;
+  inset: var(--space-4) auto var(--space-4) var(--space-4);
+  width: 5.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-toggle-thumb);
+  content: '';
+  translate: calc(var(--index) * 100%);
+  transition: translate 0.4s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  font: var(--font-body-2);
+  cursor: pointer;
+}
+
+.option:has(:checked) {
+  color: var(--color-title);
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--color-link);
+}
+
+@media (width < 48rem) {
+  .control {
+    grid-template-columns: repeat(var(--count), 4.875rem);
+  }
+
+  .control::before {
+    width: 4.875rem;
+  }
+}

@@ -1,9 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { createKakaoBook } from '@/test/createKakaoBook'
 import { server } from '@/test/server'
 import { SearchPage } from './SearchPage'
@@ -96,5 +96,85 @@ describe('SearchPage', () => {
     expect(
       await screen.findByRole('heading', { name: '조용한 등대지기' }),
     ).toBeInTheDocument()
+  })
+
+  test('상세보기를 누르면 원가와 할인가를 함께 보여준다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['조용한 등대지기'])
+    renderSearchPage('/?query=바다')
+
+    const toggle = await screen.findByRole('button', {
+      name: '조용한 등대지기 상세보기',
+    })
+
+    expect(screen.queryByText('14,900원')).not.toBeInTheDocument()
+
+    await user.click(toggle)
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('14,900원')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '책 소개' })).toBeInTheDocument()
+  })
+
+  test('책장에서 다음 책을 고르면 그 책을 구매할 수 있다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['조용한 등대지기', '해녀의 달력'])
+    renderSearchPage('/?query=바다')
+
+    const bookshelf = within(
+      await screen.findByRole('region', { name: '책장' }),
+    )
+
+    await user.click(bookshelf.getByRole('button', { name: '다음 책' }))
+
+    expect(
+      bookshelf.getByRole('link', { name: /해녀의 달력 구매하기/ }),
+    ).toBeInTheDocument()
+  })
+
+  test('정렬을 바꾸고 목록 끝에 닿으면 같은 정렬로 다음 책을 불러온다', async () => {
+    const user = userEvent.setup()
+    const requests: string[] = []
+
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: (entries: object[]) => void) {
+          this.observe = () => callback([{ isIntersecting: true }])
+        }
+        observe: () => void
+        disconnect() {}
+      },
+    )
+    server.use(
+      http.get('/api/books', ({ request }) => {
+        const { searchParams } = new URL(request.url)
+        const page = Number(searchParams.get('page'))
+
+        requests.push(`${searchParams.get('sort')} ${page}`)
+
+        return HttpResponse.json({
+          meta: { total_count: 2, pageable_count: 2, is_end: page === 2 },
+          documents: [
+            createKakaoBook({ title: `${page}번째 책`, isbn: String(page) }),
+          ],
+        })
+      }),
+    )
+    renderSearchPage('/?query=바다')
+
+    expect(
+      await screen.findByRole('heading', { name: '2번째 책' }),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('radio', { name: '최신순' }))
+    await waitFor(() =>
+      expect(requests).toEqual([
+        'accuracy 1',
+        'accuracy 2',
+        'latest 1',
+        'latest 2',
+      ]),
+    )
   })
 })

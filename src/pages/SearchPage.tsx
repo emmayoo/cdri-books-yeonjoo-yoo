@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router'
 import { StateMessage } from '@/components/StateMessage'
+import type { BookSearchCondition, BookSort } from '@/features/book/types'
 import { SearchBar } from '@/features/search/SearchBar'
 import { SearchResults } from '@/features/search/SearchResults'
 import { SearchStatus } from '@/features/search/SearchStatus'
@@ -8,9 +9,20 @@ import styles from './SearchPage.module.css'
 export function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('query')?.trim() ?? ''
+  const condition: BookSearchCondition = {
+    query,
+    sort: searchParams.get('sort') === 'latest' ? 'latest' : 'accuracy',
+  }
 
   const handleSearch = (nextQuery: string) => {
     if (nextQuery !== query) setSearchParams({ query: nextQuery })
+  }
+
+  const handleSortChange = (sort: BookSort) => {
+    setSearchParams(
+      { query, sort },
+      { replace: true, preventScrollReset: true },
+    )
   }
 
   return (
@@ -20,9 +32,13 @@ export function SearchPage() {
       <div className={styles.searchBar}>
         <SearchBar query={query} onSearch={handleSearch} />
       </div>
-      <SearchStatus query={query} />
+      <SearchStatus condition={condition} />
       {query ? (
-        <SearchResults query={query} onReset={() => setSearchParams({})} />
+        <SearchResults
+          condition={condition}
+          onSortChange={handleSortChange}
+          onReset={() => setSearchParams({})}
+        />
       ) : (
         <StateMessage
           kind="idle"

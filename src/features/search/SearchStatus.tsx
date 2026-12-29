@@ -1,20 +1,22 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { bookQueries } from '@/features/book/bookQueries'
+import type { BookSearchCondition } from '@/features/book/types'
 import { formatCount } from '@/utils/formatCount'
 
 interface SearchStatusProps {
-  query: string
+  condition: BookSearchCondition
 }
 
-export function SearchStatus({ query }: SearchStatusProps) {
+export function SearchStatus({ condition }: SearchStatusProps) {
   const { data, isFetching } = useInfiniteQuery({
-    ...bookQueries.search({ query }),
-    enabled: query !== '',
+    ...bookQueries.search(condition),
+    enabled: condition.query !== '',
   })
 
   return (
     <output className="visually-hidden">
       {data && `검색 결과 총 ${formatCount(data.totalCount)}건`}
+      {data && data.books.length > 0 && ` 중 ${data.books.length}권 표시`}
       {!data && isFetching && '책을 찾고 있어요'}
     </output>
   )

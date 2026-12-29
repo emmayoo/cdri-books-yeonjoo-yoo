@@ -1,26 +1,22 @@
-.summary {
-  padding: var(--space-8) var(--page-gutter);
+.results {
+  transition: opacity 0.25s;
+}
+
+.results[aria-busy='true'] {
+  opacity: 0.5;
 }
 
 .list {
   padding: 0 var(--page-gutter) 5rem;
 }
 
-.count {
-  margin-left: var(--space-8);
-}
-
-.number,
 .query {
+  display: block;
   color: var(--color-link);
 }
 
-.query {
-  display: block;
-}
-
 .loading {
-  padding: var(--space-8) 0;
+  padding: var(--space-24) var(--page-gutter);
   color: var(--color-title);
   font: var(--font-title-3);
   text-align: center;

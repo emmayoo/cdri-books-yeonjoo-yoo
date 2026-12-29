@@ -13,16 +13,20 @@ function mergePages({ pages }: InfiniteData<BookSearchPage, number>) {
     if (!booksById.has(book.id)) booksById.set(book.id, book)
   }
 
+  const totalCount = pages[0]?.totalCount ?? 0
+  const loadedCount = pages.reduce((sum, page) => sum + page.books.length, 0)
+
   return {
     books: [...booksById.values()],
-    totalCount: pages[0]?.totalCount ?? 0,
+    totalCount,
+    hasUnloadedBooks: loadedCount < totalCount,
   }
 }
 
 export const bookQueries = {
   search: (condition: BookSearchCondition) =>
     infiniteQueryOptions({
-      queryKey: ['books', 'search', condition],
+      queryKey: ['books', 'search', condition] as const,
       queryFn: ({ pageParam, signal }) =>
         fetchBooks({ ...condition, page: pageParam }, signal),
       initialPageParam: FIRST_PAGE,
@@ -30,5 +34,9 @@ export const bookQueries = {
         isLastPage || page >= LAST_PAGE ? null : page + 1,
       select: mergePages,
       staleTime: STALE_TIME,
+      placeholderData: (previousData, previousQuery) =>
+        previousQuery?.queryKey[2].query === condition.query
+          ? previousData
+          : undefined,
     }),
 }

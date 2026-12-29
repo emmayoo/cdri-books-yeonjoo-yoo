@@ -1,5 +1,7 @@
 import type { KakaoBookSort, KakaoBookTarget } from './kakaoTypes'
 
+export type BookSort = KakaoBookSort
+
 export interface Book {
   id: string
   title: string
@@ -18,7 +20,7 @@ export interface Book {
 
 export interface BookSearchCondition {
   query: string
-  sort?: KakaoBookSort
+  sort?: BookSort
   target?: KakaoBookTarget
 }
 
