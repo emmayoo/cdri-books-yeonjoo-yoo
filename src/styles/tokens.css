@@ -1,26 +1,25 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   --color-primary: #4880ee;
   --color-on-primary: #ffffff;
   --color-danger: #e84118;
 
-  --color-title: #1a1e27;
-  --color-text: #353c49;
-  --color-text-secondary: #6d7582;
-  --color-text-subtle: #8d94a0;
-  --color-link: #4880ee;
+  --color-title: light-dark(#1a1e27, #f2f4f6);
+  --color-text: light-dark(#353c49, #e3e7ed);
+  --color-text-secondary: light-dark(#6d7582, #b6bdc9);
+  --color-link: light-dark(#4880ee, #9dbdff);
 
-  --color-page: #f2f4f6;
-  --color-surface: #ffffff;
-  --color-control: #f2f4f6;
-  --color-tint: #eaf3fe;
-  --color-inverse: #222222;
+  --color-page: light-dark(#f2f4f6, #20242c);
+  --color-surface: light-dark(#ffffff, #2e343f);
+  --color-control: light-dark(#f2f4f6, #414957);
+  --color-tint: light-dark(#eaf3fe, #33466f);
+  --color-inverse: light-dark(#222222, #566072);
   --color-on-inverse: #ffffff;
-  --color-border: #dadada;
-  --color-skeleton: #dadada;
-  --color-toggle-track: #dadada;
-  --color-toggle-thumb: #ffffff;
+  --color-border: light-dark(#dadada, #434b59);
+  --color-skeleton: light-dark(#dadada, #3a414e);
+  --color-toggle-track: light-dark(#dadada, #2e343f);
+  --color-toggle-thumb: light-dark(#ffffff, #566072);
 
   --font-family: 'Noto Sans KR Variable', 'Noto Sans KR', sans-serif;
   --font-title-1: 700 1.5rem / 1.5 var(--font-family);
@@ -31,6 +30,7 @@
   --font-body-2: 500 0.875rem / 1.5 var(--font-family);
   --font-body-2-bold: 700 0.875rem / 1.5 var(--font-family);
 
+  --page-gutter: max(4rem, calc((100% - 82rem) / 2));
   --space-4: 0.25rem;
   --space-8: 0.5rem;
   --space-12: 0.75rem;
@@ -45,25 +45,26 @@
   --radius-full: 999px;
 
   --shadow-card: 0 4px 18px rgb(26 30 39 / 0.08);
-  --shadow-popup: 0 12px 36px rgb(26 30 39 / 0.24);
+  --shadow-popup:
+    0 0 0 1px light-dark(transparent, #434b59), 0 12px 36px rgb(26 30 39 / 0.24);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
 
-  --color-title: #f2f4f6;
-  --color-text: #e3e7ed;
-  --color-text-secondary: #b6bdc9;
-  --color-text-subtle: #a0a8b5;
-  --color-link: #9dbdff;
+@media (width < 75rem) {
+  :root {
+    --page-gutter: var(--space-32);
+  }
+}
 
-  --color-page: #20242c;
-  --color-surface: #2e343f;
-  --color-control: #414957;
-  --color-tint: #33466f;
-  --color-inverse: #566072;
-  --color-border: #434b59;
-  --color-skeleton: #3a414e;
-  --color-toggle-track: #2e343f;
-  --color-toggle-thumb: #566072;
+@media (width < 48rem) {
+  :root {
+    --page-gutter: 1.25rem;
+  }
 }
