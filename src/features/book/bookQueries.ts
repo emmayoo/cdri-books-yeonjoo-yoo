@@ -1,9 +1,15 @@
-import { infiniteQueryOptions, type InfiniteData } from '@tanstack/react-query'
+import {
+  infiniteQueryOptions,
+  keepPreviousData,
+  queryOptions,
+  type InfiniteData,
+} from '@tanstack/react-query'
 import { fetchBooks } from './fetchBooks'
 import type { Book, BookSearchCondition, BookSearchPage } from './types'
 
 const FIRST_PAGE = 1
 const LAST_PAGE = 50
+const SUGGESTION_SIZE = 5
 const STALE_TIME = 5 * 60 * 1000
 
 function mergePages({ pages }: InfiniteData<BookSearchPage, number>) {
@@ -23,6 +29,13 @@ function mergePages({ pages }: InfiniteData<BookSearchPage, number>) {
   }
 }
 
+function pickUniqueTitles({ books }: BookSearchPage) {
+  return books.filter(
+    ({ title }, index) =>
+      books.findIndex((book) => book.title === title) === index,
+  )
+}
+
 export const bookQueries = {
   search: (condition: BookSearchCondition) =>
     infiniteQueryOptions({
@@ -35,8 +48,22 @@ export const bookQueries = {
       select: mergePages,
       staleTime: STALE_TIME,
       placeholderData: (previousData, previousQuery) =>
-        previousQuery?.queryKey[2].query === condition.query
+        previousQuery?.queryKey[2].query === condition.query &&
+        previousQuery.queryKey[2].target === condition.target
           ? previousData
           : undefined,
+    }),
+  suggestions: (query: string) =>
+    queryOptions({
+      queryKey: ['books', 'suggestions', query] as const,
+      queryFn: ({ signal }) =>
+        fetchBooks(
+          { query, target: 'title', page: FIRST_PAGE, size: SUGGESTION_SIZE },
+          signal,
+        ),
+      select: pickUniqueTitles,
+      staleTime: STALE_TIME,
+      placeholderData: keepPreviousData,
+      retry: false,
     }),
 }

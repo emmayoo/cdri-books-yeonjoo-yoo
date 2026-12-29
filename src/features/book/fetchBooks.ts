@@ -3,10 +3,11 @@ import type { KakaoBookDocument, KakaoSearchResponse } from './kakaoTypes'
 import { toBook } from './toBook'
 import type { BookSearchCondition, BookSearchPage } from './types'
 
-const PAGE_SIZE = 10
+const DEFAULT_SIZE = 10
 
 interface FetchBooksParams extends BookSearchCondition {
   page: number
+  size?: number
 }
 
 function isKakaoBookResponse(
@@ -41,13 +42,13 @@ async function requestBooks(
 }
 
 export async function fetchBooks(
-  { query, sort, target, page }: FetchBooksParams,
+  { query, sort, target, page, size = DEFAULT_SIZE }: FetchBooksParams,
   signal: AbortSignal,
 ): Promise<BookSearchPage> {
   const params = new URLSearchParams({
     query,
     page: String(page),
-    size: String(PAGE_SIZE),
+    size: String(size),
   })
 
   if (sort) params.set('sort', sort)

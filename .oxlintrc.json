@@ -98,6 +98,15 @@
       }
     },
     {
+      "files": [
+        "src/features/search/SearchInput.tsx",
+        "src/features/search/SuggestionList.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    },
+    {
       "files": ["src/features/favorites/**"],
       "rules": {
         "no-restricted-imports": [
