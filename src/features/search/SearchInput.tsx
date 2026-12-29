@@ -64,14 +64,16 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
 
   useDismiss(containerRef, isOpen, close)
 
-  const search = (nextQuery: string) => {
-    if (!nextQuery) return
-
+  const finishInput = () => {
     if (window.matchMedia('(pointer: coarse)').matches) inputRef.current?.blur()
     else inputRef.current?.focus()
 
-    setValue(nextQuery)
     close()
+  }
+
+  const search = (nextQuery: string) => {
+    setValue(nextQuery)
+    finishInput()
     onSearch({ query: nextQuery.slice(0, MAX_QUERY_LENGTH) })
   }
 
@@ -83,7 +85,15 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
-    search(activeBook?.title ?? query)
+
+    const nextQuery = activeBook?.title ?? query
+
+    if (nextQuery) {
+      search(nextQuery)
+    } else if (appliedQuery) {
+      finishInput()
+      onReset()
+    }
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

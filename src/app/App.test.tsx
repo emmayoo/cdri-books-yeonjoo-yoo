@@ -33,7 +33,7 @@ test('주 메뉴로 도서 검색과 내가 찜한 책 화면을 오간다', asy
   expect(searchLink).toHaveAttribute('aria-current', 'page')
 })
 
-test('찜 화면에 다녀와도 검색 결과와 펼친 책이 남아 있다', async () => {
+test('검색 메뉴를 다시 누르거나 찜 화면에 다녀와도 검색 결과와 펼친 책이 남아 있다', async () => {
   const user = userEvent.setup()
   let requestCount = 0
 
@@ -55,6 +55,9 @@ test('찜 화면에 다녀와도 검색 결과와 펼친 책이 남아 있다', 
   await user.click(
     await screen.findByRole('button', { name: '조용한 등대지기 상세보기' }),
   )
+  await user.click(menu.getByRole('link', { name: /도서 검색/ }))
+  expect(router.state.location.search).toContain('query=')
+
   await user.click(menu.getByRole('link', { name: /내가 찜한 책/ }))
   await user.click(menu.getByRole('link', { name: /도서 검색/ }))
 

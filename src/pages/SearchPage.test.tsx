@@ -92,6 +92,24 @@ describe('SearchPage', () => {
     )
   })
 
+  test('검색어를 비우고 Enter를 누르면 검색 전으로 돌아간다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['조용한 등대지기'])
+    renderSearchPage('/?query=바다')
+
+    await screen.findByRole('heading', { name: '조용한 등대지기' })
+
+    const input = screen.getByRole('combobox', { name: '도서 검색어' })
+
+    await user.clear(input)
+    expect(
+      screen.getByRole('heading', { name: '조용한 등대지기' }),
+    ).toBeInTheDocument()
+
+    await user.type(input, '{Enter}')
+    expect(screen.getByText('어떤 책을 찾으세요?')).toBeInTheDocument()
+  })
+
   test('요청이 실패하면 원인을 알리고 다시 시도할 수 있다', async () => {
     const user = userEvent.setup()
     server.use(

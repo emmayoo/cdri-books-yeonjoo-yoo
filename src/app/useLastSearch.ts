@@ -15,10 +15,7 @@ export function useLastSearch() {
   }
 
   return {
-    to: {
-      pathname: SEARCH_PATH,
-      search: isSearchPage ? '' : lastSearch.search,
-    },
-    state: isSearchPage ? null : { scrollKey: lastSearch.scrollKey },
+    to: { pathname: SEARCH_PATH, search: lastSearch.search },
+    state: { scrollKey: lastSearch.scrollKey },
   }
 }
