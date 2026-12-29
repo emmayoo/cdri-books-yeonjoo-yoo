@@ -145,6 +145,24 @@ describe('SearchPage', () => {
     ).not.toBeInTheDocument()
   })
 
+  test('정렬을 바꾼 요청이 실패하면 이전 정렬로 돌아갈 수 있다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['조용한 등대지기'])
+    renderSearchPage('/?query=바다')
+    await screen.findByRole('heading', { name: '조용한 등대지기' })
+
+    server.use(
+      http.get('/api/books', () => HttpResponse.json({}, { status: 429 })),
+    )
+    await user.click(screen.getByRole('radio', { name: '최신순' }))
+    await screen.findByRole('alert')
+    await user.click(screen.getByRole('radio', { name: '정확도순' }))
+
+    expect(
+      await screen.findByRole('heading', { name: '조용한 등대지기' }),
+    ).toBeInTheDocument()
+  })
+
   test('목록에는 할인가만 보여주고 상세보기를 펼치면 원가도 보여준다', async () => {
     const user = userEvent.setup()
     mockBooks(['조용한 등대지기'])

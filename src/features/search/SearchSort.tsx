@@ -13,11 +13,9 @@ interface SearchSortProps {
 
 export function SearchSort({ condition, onSortChange }: SearchSortProps) {
   const { messages } = useLanguage()
-  const { data, isLoadingError } = useInfiniteQuery(
-    bookQueries.search(condition),
-  )
+  const { data } = useInfiniteQuery(bookQueries.search(condition))
 
-  if (isLoadingError || data?.books.length === 0) return null
+  if (data?.books.length === 0) return null
 
   return (
     <SegmentedControl
