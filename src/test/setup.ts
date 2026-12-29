@@ -4,6 +4,10 @@ import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { server } from './server'
 
 vi.stubGlobal('scrollTo', vi.fn())
+vi.stubGlobal(
+  'matchMedia',
+  vi.fn(() => ({ matches: true })),
+)
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 
