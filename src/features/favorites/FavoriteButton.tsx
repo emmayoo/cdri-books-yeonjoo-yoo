@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { HeartFilledIcon, HeartIcon } from '@/components/icons'
 import type { Book } from '@/features/book/types'
+import { useLanguage } from '@/i18n/useLanguage'
 import styles from './FavoriteButton.module.css'
 import { hasBook, useFavoriteStore } from './useFavoriteStore'
 
@@ -10,6 +11,7 @@ interface FavoriteButtonProps {
 }
 
 export function FavoriteButton({ book, size = 'small' }: FavoriteButtonProps) {
+  const { messages } = useLanguage()
   const [hasToggled, setHasToggled] = useState(false)
   const isFavorite = useFavoriteStore(({ books }) => hasBook(books, book.id))
   const toggleFavorite = useFavoriteStore((state) => state.toggleFavorite)
@@ -24,7 +26,7 @@ export function FavoriteButton({ book, size = 'small' }: FavoriteButtonProps) {
     <button
       type="button"
       className={`${styles.button} ${styles[size]}`}
-      aria-label={`${book.title} 찜하기`}
+      aria-label={messages.favorites.toggle(book.title)}
       aria-pressed={isFavorite}
       onClick={handleClick}
     >

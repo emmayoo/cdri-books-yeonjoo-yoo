@@ -4,10 +4,10 @@ import { Chip } from '@/components/Chip'
 import { CloseIcon } from '@/components/icons'
 import { Select } from '@/components/Select'
 import { TextField } from '@/components/TextField'
+import { useLanguage } from '@/i18n/useLanguage'
 import styles from './DetailSearchForm.module.css'
 import { RecentSearchHeader } from './RecentSearchHeader'
 import {
-  findSearchTarget,
   SEARCH_TARGETS,
   type DetailSearchTerm,
   type SearchTarget,
@@ -29,6 +29,7 @@ export function DetailSearchForm({
   onSearch,
   onClose,
 }: DetailSearchFormProps) {
+  const { messages } = useLanguage()
   const [target, setTarget] = useState(term.target ?? DEFAULT_TARGET)
   const [value, setValue] = useState(term.target ? term.query : '')
   const inputRef = useRef<HTMLInputElement>(null)
@@ -70,16 +71,19 @@ export function DetailSearchForm({
     <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.fields}>
         <Select
-          label="검색 조건"
+          label={messages.detailSearch.target}
           value={target}
-          options={SEARCH_TARGETS}
+          options={SEARCH_TARGETS.map((searchTarget) => ({
+            value: searchTarget,
+            label: messages.detailSearch.targets[searchTarget],
+          }))}
           onValueChange={setTarget}
         />
         <div className={styles.query}>
           <TextField
             ref={inputRef}
-            label="상세검색어"
-            placeholder="검색어 입력"
+            label={messages.detailSearch.inputLabel}
+            placeholder={messages.detailSearch.placeholder}
             value={value}
             onValueChange={setValue}
             maxLength={MAX_QUERY_LENGTH}
@@ -90,10 +94,13 @@ export function DetailSearchForm({
       </div>
       {recentDetails.length > 0 && (
         <div className={styles.recent}>
-          <RecentSearchHeader title="최근 상세검색" onClear={handleClear} />
+          <RecentSearchHeader
+            title={messages.recentSearch.details}
+            onClear={handleClear}
+          />
           <ul className={styles.chips}>
             {recentDetails.map((detail) => {
-              const targetLabel = findSearchTarget(detail.target)?.label
+              const targetLabel = messages.detailSearch.targets[detail.target]
 
               return (
                 <li
@@ -101,7 +108,9 @@ export function DetailSearchForm({
                   className={styles.chip}
                 >
                   <Chip
-                    removeLabel={`${targetLabel} ${detail.query} 기록 삭제`}
+                    removeLabel={messages.recentSearch.remove(
+                      `${targetLabel} ${detail.query}`,
+                    )}
                     onClick={() => onSearch(detail)}
                     onRemove={() => handleRemove(detail)}
                   >
@@ -116,16 +125,16 @@ export function DetailSearchForm({
       )}
       <div className={styles.actions}>
         <Button variant="control" onClick={handleReset}>
-          초기화
+          {messages.detailSearch.reset}
         </Button>
         <Button type="submit" className={styles.submit}>
-          검색하기
+          {messages.detailSearch.submit}
         </Button>
       </div>
       <button
         type="button"
         className={styles.close}
-        aria-label="상세검색 닫기"
+        aria-label={messages.detailSearch.close}
         onClick={onClose}
       >
         <CloseIcon size={20} />

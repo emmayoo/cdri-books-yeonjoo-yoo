@@ -13,15 +13,17 @@ import {
   type SearchTerm,
 } from '@/features/search/searchTargets'
 import { useRecentSearchStore } from '@/features/search/useRecentSearchStore'
+import { useLanguage } from '@/i18n/useLanguage'
 import styles from './SearchPage.module.css'
 
 export function SearchPage() {
+  const { messages } = useLanguage()
   const [searchParams, setSearchParams] = useSearchParams()
   const [isDetailOpen, setIsDetailOpen] = useState(false)
   const saveSearch = useRecentSearchStore((state) => state.saveSearch)
 
   const query = searchParams.get('query')?.trim() ?? ''
-  const target = findSearchTarget(searchParams.get('target'))?.value
+  const target = findSearchTarget(searchParams.get('target'))
   const condition: BookSearchCondition = {
     query,
     target,
@@ -54,8 +56,8 @@ export function SearchPage() {
 
   return (
     <>
-      <title>{`${query ? `${query} 검색 결과` : '도서 검색'} | CERTICOS BOOKS`}</title>
-      <h1 className={styles.title}>도서 검색</h1>
+      <title>{`${query ? messages.search.pageTitle(query) : messages.search.title} | CERTICOS BOOKS`}</title>
+      <h1 className={styles.title}>{messages.search.title}</h1>
       <div className={styles.toolbar}>
         <div className={styles.searchBar}>
           <SearchBar
@@ -85,8 +87,8 @@ export function SearchPage() {
       ) : (
         <StateMessage
           kind="idle"
-          title="어떤 책을 찾으세요?"
-          description="제목, 저자, 출판사로 검색할 수 있어요."
+          title={messages.search.idleTitle}
+          description={messages.search.idleDescription}
         >
           <RecentQueryChips
             onSelect={(recentQuery) => handleSearch({ query: recentQuery })}

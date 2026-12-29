@@ -9,9 +9,10 @@ import { Chip } from '@/components/Chip'
 import { SearchIcon } from '@/components/icons'
 import { TextField } from '@/components/TextField'
 import { useDismiss } from '@/hooks/useDismiss'
+import { useLanguage } from '@/i18n/useLanguage'
 import { RecentQueryList } from './RecentQueryList'
 import styles from './SearchInput.module.css'
-import { findSearchTarget, type SearchTerm } from './searchTargets'
+import type { SearchTerm } from './searchTargets'
 import { SuggestionList } from './SuggestionList'
 import { useRecentSearchStore } from './useRecentSearchStore'
 import { useSuggestions } from './useSuggestions'
@@ -25,7 +26,8 @@ interface SearchInputProps {
 }
 
 export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
-  const targetLabel = findSearchTarget(term.target ?? null)?.label
+  const { messages } = useLanguage()
+  const targetLabel = term.target && messages.detailSearch.targets[term.target]
   const appliedQuery = targetLabel ? '' : term.query
   const termKey = `${term.target} ${term.query}`
 
@@ -127,7 +129,9 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
           <span className={styles.badge}>
             <Chip
               variant="tint"
-              removeLabel={`${targetLabel} ${term.query} 조건 해제`}
+              removeLabel={messages.detailSearch.removeCondition(
+                `${targetLabel} ${term.query}`,
+              )}
               onRemove={handleReset}
             >
               {targetLabel}: {term.query}
@@ -137,8 +141,8 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
         <TextField
           ref={inputRef}
           role="combobox"
-          label="도서 검색어"
-          placeholder={targetLabel ? '' : '검색어를 입력하세요'}
+          label={messages.search.inputLabel}
+          placeholder={targetLabel ? '' : messages.search.placeholder}
           value={value}
           maxLength={MAX_QUERY_LENGTH}
           enterKeyHint="search"

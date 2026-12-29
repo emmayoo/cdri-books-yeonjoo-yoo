@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLanguage } from '@/i18n/useLanguage'
 import styles from './BookCover.module.css'
 
 interface BookCoverProps {
@@ -8,6 +9,7 @@ interface BookCoverProps {
 }
 
 export function BookCover({ title, url, isPriority = false }: BookCoverProps) {
+  const { messages } = useLanguage()
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
 
   if (!url || url === failedUrl) {
@@ -18,7 +20,7 @@ export function BookCover({ title, url, isPriority = false }: BookCoverProps) {
     <img
       className={styles.cover}
       src={url}
-      alt={`${title} 표지`}
+      alt={messages.book.cover(title)}
       width={120}
       height={174}
       loading={isPriority ? 'eager' : 'lazy'}

@@ -1,3 +1,4 @@
+import { useLanguage } from '@/i18n/useLanguage'
 import styles from './RecentSearchHeader.module.css'
 
 interface RecentSearchHeaderProps {
@@ -9,16 +10,18 @@ export function RecentSearchHeader({
   title,
   onClear,
 }: RecentSearchHeaderProps) {
+  const { messages } = useLanguage()
+
   return (
     <div className={styles.header}>
       <p className={styles.title}>{title}</p>
       <button
         type="button"
         className={styles.clear}
-        aria-label={`${title} 전체 지우기`}
+        aria-label={messages.recentSearch.clearLabel(title)}
         onClick={onClear}
       >
-        전체 지우기
+        {messages.recentSearch.clear}
       </button>
     </div>
   )

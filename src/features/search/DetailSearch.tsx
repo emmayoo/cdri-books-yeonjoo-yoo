@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { SlidersIcon } from '@/components/icons'
 import { useDismiss } from '@/hooks/useDismiss'
+import { useLanguage } from '@/i18n/useLanguage'
 import styles from './DetailSearch.module.css'
 import { DetailSearchForm } from './DetailSearchForm'
 import type { DetailSearchTerm, SearchTerm } from './searchTargets'
@@ -18,6 +19,7 @@ export function DetailSearch({
   onOpenChange,
   onSearch,
 }: DetailSearchProps) {
+  const { messages } = useLanguage()
   const containerRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
@@ -46,13 +48,17 @@ export function DetailSearch({
         aria-expanded={isOpen}
         onClick={() => onOpenChange(!isOpen)}
       >
-        <span className={styles.label}>상세검색</span>
+        <span className={styles.label}>{messages.detailSearch.title}</span>
         <span className={styles.icon}>
           <SlidersIcon />
         </span>
       </button>
       {isOpen && (
-        <dialog open className={styles.dialog} aria-label="상세검색">
+        <dialog
+          open
+          className={styles.dialog}
+          aria-label={messages.detailSearch.title}
+        >
           <DetailSearchForm
             term={term}
             onSearch={handleSearch}

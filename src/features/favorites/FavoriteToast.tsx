@@ -1,12 +1,9 @@
 import { Toast } from '@/components/Toast'
+import { useLanguage } from '@/i18n/useLanguage'
 import { useFavoriteStore } from './useFavoriteStore'
 
-const MESSAGES = {
-  added: '찜에 담았어요',
-  removed: '찜에서 뺐어요',
-}
-
 export function FavoriteToast() {
+  const { messages } = useLanguage()
   const lastChange = useFavoriteStore((state) => state.lastChange)
   const undoLastChange = useFavoriteStore((state) => state.undoLastChange)
   const clearLastChange = useFavoriteStore((state) => state.clearLastChange)
@@ -18,12 +15,12 @@ export function FavoriteToast() {
           key={`${lastChange.type} ${lastChange.count} ${lastChange.book.id}`}
           title={
             lastChange.count > 1
-              ? `책 ${lastChange.count}권`
+              ? messages.favorites.bookCount(lastChange.count)
               : lastChange.book.title
           }
-          message={MESSAGES[lastChange.type]}
+          message={messages.favorites[lastChange.type]}
           imageUrl={lastChange.book.thumbnailUrl}
-          actionLabel="실행 취소"
+          actionLabel={messages.common.undo}
           onAction={undoLastChange}
           onClose={clearLastChange}
         />

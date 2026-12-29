@@ -2,6 +2,7 @@ import { useId, type AnimationEvent, type ReactNode } from 'react'
 import { Button } from '@/components/Button'
 import { ButtonLink } from '@/components/ButtonLink'
 import { ChevronDownIcon } from '@/components/icons'
+import { useLanguage } from '@/i18n/useLanguage'
 import { formatYearMonth } from '@/utils/formatYearMonth'
 import { BookCover } from './BookCover'
 import styles from './BookListItem.module.css'
@@ -22,6 +23,7 @@ export function BookListItem({
   isLeaving = false,
   onLeave,
 }: BookListItemProps) {
+  const { language, messages } = useLanguage()
   const isExpanded = useExpandedBookStore(({ bookIds }) =>
     bookIds.includes(book.id),
   )
@@ -30,7 +32,7 @@ export function BookListItem({
   const metaItems = [
     book.authors.join(', '),
     book.publisher,
-    book.publishedDate && formatYearMonth(book.publishedDate),
+    book.publishedDate && formatYearMonth(book.publishedDate, language),
   ].filter(Boolean)
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLLIElement>) => {
@@ -59,9 +61,9 @@ export function BookListItem({
           id={detailId}
           className={`${styles.detail} ${isExpanded ? styles.expanded : ''}`}
         >
-          <h4 className={styles.detailTitle}>책 소개</h4>
+          <h4 className={styles.detailTitle}>{messages.book.introduction}</h4>
           <p className={styles.contents}>
-            {book.contents || '등록된 책 소개가 없어요.'}
+            {book.contents || messages.book.noIntroduction}
           </p>
         </div>
       </div>
@@ -74,19 +76,19 @@ export function BookListItem({
             to={book.detailUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label={`${book.title} 구매하기 (새 창)`}
+            aria-label={messages.book.purchaseLabel(book.title)}
           >
-            구매하기
+            {messages.book.purchase}
           </ButtonLink>
           <Button
             variant="surface"
-            aria-label={`${book.title} 상세보기`}
+            aria-label={messages.book.detailLabel(book.title)}
             aria-expanded={isExpanded}
             aria-controls={detailId}
             className={styles.toggle}
             onClick={() => toggleBook(book.id)}
           >
-            상세보기
+            {messages.book.detail}
             <ChevronDownIcon size={16} />
           </Button>
         </div>

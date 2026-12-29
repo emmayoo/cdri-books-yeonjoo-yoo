@@ -1,7 +1,8 @@
 import { Button } from '@/components/Button'
 import { InfiniteScrollTrigger } from '@/components/InfiniteScrollTrigger'
 import { BookListSkeleton } from '@/features/book/BookListSkeleton'
-import { getErrorMessage } from './errorMessages'
+import { useLanguage } from '@/i18n/useLanguage'
+import { getSearchErrorReason } from './getSearchErrorReason'
 import styles from './SearchMore.module.css'
 
 interface SearchMoreProps {
@@ -11,6 +12,8 @@ interface SearchMoreProps {
 }
 
 export function SearchMore({ status, error, onLoadMore }: SearchMoreProps) {
+  const { messages } = useLanguage()
+
   switch (status) {
     case 'ready':
       return <InfiniteScrollTrigger onReach={onLoadMore} />
@@ -21,21 +24,17 @@ export function SearchMore({ status, error, onLoadMore }: SearchMoreProps) {
         <div role="alert" className={styles.error}>
           <p>
             <strong className={styles.title}>
-              다음 책을 불러오지 못했어요.
+              {messages.search.moreErrorTitle}
             </strong>{' '}
-            {error && getErrorMessage(error)}
+            {error && messages.error.reasons[getSearchErrorReason(error)]}
           </p>
-          <Button onClick={onLoadMore}>다시 시도</Button>
+          <Button onClick={onLoadMore}>{messages.search.retry}</Button>
         </div>
       )
     case 'complete':
-      return <p className={styles.end}>마지막 책까지 모두 봤어요</p>
+      return <p className={styles.end}>{messages.search.complete}</p>
     case 'limited':
-      return (
-        <p className={styles.end}>
-          여기까지만 볼 수 있어요. 검색어를 더 자세히 입력해 보세요.
-        </p>
-      )
+      return <p className={styles.end}>{messages.search.limited}</p>
     case 'none':
       return null
   }

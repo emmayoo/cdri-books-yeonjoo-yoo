@@ -1,5 +1,9 @@
-export function formatYearMonth(date: string): string {
-  const [year, month] = date.split('-')
+import type { Language } from '@/i18n/LanguageContext'
 
-  return `${year}년 ${Number(month)}월`
+export function formatYearMonth(date: string, language: Language): string {
+  return new Intl.DateTimeFormat(language, {
+    year: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(date))
 }

@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
+import { useLanguage } from '@/i18n/useLanguage'
 import { Button } from './Button'
 import { CloseIcon } from './icons'
 import styles from './Toast.module.css'
@@ -22,6 +23,7 @@ export function Toast({
   onAction,
   onClose,
 }: ToastProps) {
+  const { messages } = useLanguage()
   const [isHovered, setIsHovered] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
   const isPaused = isHovered || isFocused
@@ -54,7 +56,7 @@ export function Toast({
       <button
         type="button"
         className={styles.close}
-        aria-label="알림 닫기"
+        aria-label={messages.common.closeNotification}
         onClick={onClose}
       >
         <CloseIcon size={18} />

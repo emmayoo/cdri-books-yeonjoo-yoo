@@ -1,4 +1,5 @@
 import { TotalCount } from '@/components/TotalCount'
+import { useLanguage } from '@/i18n/useLanguage'
 import styles from './SearchSummary.module.css'
 
 interface SearchSummaryProps {
@@ -6,9 +7,11 @@ interface SearchSummaryProps {
 }
 
 export function SearchSummary({ totalCount }: SearchSummaryProps) {
+  const { messages } = useLanguage()
+
   return (
     <h2 className={styles.summary}>
-      <TotalCount label="도서 검색 결과" count={totalCount} />
+      <TotalCount label={messages.search.summary} count={totalCount} />
     </h2>
   )
 }

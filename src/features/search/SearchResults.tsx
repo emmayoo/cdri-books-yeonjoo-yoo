@@ -6,9 +6,10 @@ import { BookListItem } from '@/features/book/BookListItem'
 import { BookListSkeleton } from '@/features/book/BookListSkeleton'
 import { bookQueries } from '@/features/book/bookQueries'
 import type { Book, BookSearchCondition } from '@/features/book/types'
+import { useLanguage } from '@/i18n/useLanguage'
 import { Bookshelf } from './Bookshelf'
 import { BookshelfSkeleton } from './BookshelfSkeleton'
-import { getErrorMessage } from './errorMessages'
+import { getSearchErrorReason } from './getSearchErrorReason'
 import { SearchMore } from './SearchMore'
 import styles from './SearchResults.module.css'
 import { SearchSummary } from './SearchSummary'
@@ -29,6 +30,7 @@ export function SearchResults({
   onDetailOpen,
   onReset,
 }: SearchResultsProps) {
+  const { messages } = useLanguage()
   const {
     data,
     error,
@@ -57,19 +59,19 @@ export function SearchResults({
         <SearchSummary totalCount={0} />
         <StateMessage
           kind="empty"
-          title="검색된 결과가 없습니다."
+          title={messages.search.emptyTitle}
           description={
             <>
               <strong className={styles.query}>{condition.query}</strong>
-              단어를 줄이거나 띄어쓰기를 바꿔서 다시 찾아 보세요.
+              {messages.search.emptyDescription}
             </>
           }
         >
           <Button size="large" onClick={onDetailOpen}>
-            상세검색으로 찾기
+            {messages.search.tryDetail}
           </Button>
           <Button size="large" variant="surface" onClick={onReset}>
-            검색어 지우기
+            {messages.search.clearQuery}
           </Button>
         </StateMessage>
       </>
@@ -84,7 +86,7 @@ export function SearchResults({
           books={data.books.slice(0, SHELF_SIZE)}
           renderFavoriteButton={(book) => renderFavoriteButton(book, 'large')}
         />
-        <section aria-label="검색 결과">
+        <section aria-label={messages.search.results}>
           <SearchSummary totalCount={data.totalCount} />
           <div className={styles.list}>
             <ul>
@@ -111,11 +113,11 @@ export function SearchResults({
     return (
       <StateMessage
         kind="error"
-        title="책을 불러오지 못했어요"
-        description={getErrorMessage(error)}
+        title={messages.search.errorTitle}
+        description={messages.error.reasons[getSearchErrorReason(error)]}
       >
         <Button size="large" onClick={() => refetch()}>
-          다시 시도
+          {messages.search.retry}
         </Button>
       </StateMessage>
     )
@@ -124,7 +126,7 @@ export function SearchResults({
   return (
     <>
       <BookshelfSkeleton />
-      <p className={styles.loading}>책을 찾고 있어요</p>
+      <p className={styles.loading}>{messages.search.loading}</p>
       <div className={styles.list}>
         <BookListSkeleton />
       </div>

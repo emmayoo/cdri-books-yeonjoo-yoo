@@ -1,5 +1,6 @@
 import { BookCover } from '@/features/book/BookCover'
 import type { Book } from '@/features/book/types'
+import { useLanguage } from '@/i18n/useLanguage'
 import styles from './SuggestionList.module.css'
 
 interface SuggestionListProps {
@@ -33,8 +34,10 @@ export function SuggestionList({
   activeId,
   onSelect,
 }: SuggestionListProps) {
+  const { messages } = useLanguage()
+
   return (
-    <div id={id} role="listbox" aria-label="추천 도서">
+    <div id={id} role="listbox" aria-label={messages.search.suggestions}>
       {suggestions.map((book) => (
         <button
           key={book.id}

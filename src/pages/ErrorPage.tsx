@@ -1,18 +1,21 @@
 import { Button } from '@/components/Button'
 import { StateMessage } from '@/components/StateMessage'
+import { useLanguage } from '@/i18n/useLanguage'
 
 export function ErrorPage() {
+  const { messages } = useLanguage()
+
   return (
     <>
-      <title>화면을 보여줄 수 없어요 | CERTICOS BOOKS</title>
+      <title>{`${messages.error.title} | CERTICOS BOOKS`}</title>
       <StateMessage
         kind="error"
         headingLevel={1}
-        title="화면을 보여줄 수 없어요"
-        description="예상하지 못한 문제가 생겼어요. 새로고침해 주세요."
+        title={messages.error.title}
+        description={messages.error.description}
       >
         <Button size="large" onClick={() => window.location.reload()}>
-          새로고침
+          {messages.error.action}
         </Button>
       </StateMessage>
     </>

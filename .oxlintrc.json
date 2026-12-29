@@ -27,7 +27,12 @@
   },
   "overrides": [
     {
-      "files": ["src/components/**", "src/hooks/**", "src/utils/**"],
+      "files": [
+        "src/components/**",
+        "src/hooks/**",
+        "src/utils/**",
+        "src/i18n/**"
+      ],
       "rules": {
         "no-restricted-imports": [
           "error",

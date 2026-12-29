@@ -1,10 +1,6 @@
-export const SEARCH_TARGETS = [
-  { value: 'title', label: '제목' },
-  { value: 'person', label: '저자명' },
-  { value: 'publisher', label: '출판사' },
-] as const
+export const SEARCH_TARGETS = ['title', 'person', 'publisher'] as const
 
-export type SearchTarget = (typeof SEARCH_TARGETS)[number]['value']
+export type SearchTarget = (typeof SEARCH_TARGETS)[number]
 
 export interface SearchTerm {
   query: string
@@ -15,6 +11,8 @@ export interface DetailSearchTerm extends SearchTerm {
   target: SearchTarget
 }
 
-export function findSearchTarget(value: string | null) {
-  return SEARCH_TARGETS.find((target) => target.value === value)
+export function findSearchTarget(
+  value: string | null,
+): SearchTarget | undefined {
+  return SEARCH_TARGETS.find((target) => target === value)
 }

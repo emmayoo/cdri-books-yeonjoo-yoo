@@ -1,4 +1,5 @@
 import { useRef, type ComponentProps, type RefObject } from 'react'
+import { useLanguage } from '@/i18n/useLanguage'
 import { CloseIcon } from './icons'
 import styles from './TextField.module.css'
 
@@ -19,6 +20,7 @@ export function TextField({
   onValueChange,
   ...props
 }: TextFieldProps) {
+  const { messages } = useLanguage()
   const fallbackRef = useRef<HTMLInputElement>(null)
   const inputRef = ref ?? fallbackRef
 
@@ -42,7 +44,7 @@ export function TextField({
         <button
           type="button"
           className={styles.clear}
-          aria-label={`${label} 지우기`}
+          aria-label={messages.common.clearInput(label)}
           onClick={handleClear}
         >
           <span className={styles.clearIcon}>

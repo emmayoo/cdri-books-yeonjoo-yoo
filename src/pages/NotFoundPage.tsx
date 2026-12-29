@@ -1,18 +1,21 @@
 import { ButtonLink } from '@/components/ButtonLink'
 import { StateMessage } from '@/components/StateMessage'
+import { useLanguage } from '@/i18n/useLanguage'
 
 export function NotFoundPage() {
+  const { messages } = useLanguage()
+
   return (
     <>
-      <title>찾는 페이지가 없어요 | CERTICOS BOOKS</title>
+      <title>{`${messages.notFound.title} | CERTICOS BOOKS`}</title>
       <StateMessage
         kind="notFound"
         headingLevel={1}
-        title="찾는 페이지가 없어요"
-        description="주소가 바뀌었거나 사라진 페이지예요."
+        title={messages.notFound.title}
+        description={messages.notFound.description}
       >
         <ButtonLink to="/" size="large">
-          도서 검색으로 가기
+          {messages.notFound.action}
         </ButtonLink>
       </StateMessage>
     </>

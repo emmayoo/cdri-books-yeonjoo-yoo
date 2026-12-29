@@ -1,4 +1,5 @@
 import { CloseIcon } from '@/components/icons'
+import { useLanguage } from '@/i18n/useLanguage'
 import { RecentSearchHeader } from './RecentSearchHeader'
 import styles from './RecentQueryList.module.css'
 
@@ -15,9 +16,17 @@ export function RecentQueryList({
   onRemove,
   onClear,
 }: RecentQueryListProps) {
+  const { messages } = useLanguage()
+
   return (
-    <section className={styles.recent} aria-label="최근 검색어">
-      <RecentSearchHeader title="최근 검색어" onClear={onClear} />
+    <section
+      className={styles.recent}
+      aria-label={messages.recentSearch.queries}
+    >
+      <RecentSearchHeader
+        title={messages.recentSearch.queries}
+        onClear={onClear}
+      />
       <ul>
         {queries.map((query) => (
           <li key={query} className={styles.item}>
@@ -31,7 +40,7 @@ export function RecentQueryList({
             <button
               type="button"
               className={styles.remove}
-              aria-label={`${query} 검색 기록 삭제`}
+              aria-label={messages.recentSearch.remove(query)}
               onClick={() => onRemove(query)}
             >
               <CloseIcon size={18} />

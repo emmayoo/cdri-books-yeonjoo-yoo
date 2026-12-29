@@ -2,11 +2,9 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { SegmentedControl } from '@/components/SegmentedControl'
 import { bookQueries } from '@/features/book/bookQueries'
 import type { BookSearchCondition, BookSort } from '@/features/book/types'
+import { useLanguage } from '@/i18n/useLanguage'
 
-const SORT_OPTIONS = [
-  { value: 'accuracy', label: '정확도순' },
-  { value: 'latest', label: '최신순' },
-] as const
+const SORTS = ['accuracy', 'latest'] as const
 
 interface SearchSortProps {
   condition: BookSearchCondition
@@ -14,6 +12,7 @@ interface SearchSortProps {
 }
 
 export function SearchSort({ condition, onSortChange }: SearchSortProps) {
+  const { messages } = useLanguage()
   const { data, isLoadingError } = useInfiniteQuery(
     bookQueries.search(condition),
   )
@@ -22,9 +21,12 @@ export function SearchSort({ condition, onSortChange }: SearchSortProps) {
 
   return (
     <SegmentedControl
-      label="정렬"
+      label={messages.search.sort}
       value={condition.sort ?? 'accuracy'}
-      options={SORT_OPTIONS}
+      options={SORTS.map((sort) => ({
+        value: sort,
+        label: messages.search.sorts[sort],
+      }))}
       onValueChange={onSortChange}
     />
   )

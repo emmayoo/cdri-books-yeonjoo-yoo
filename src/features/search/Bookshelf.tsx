@@ -14,6 +14,7 @@ import {
 } from '@/components/icons'
 import { BookCover } from '@/features/book/BookCover'
 import type { Book } from '@/features/book/types'
+import { useLanguage } from '@/i18n/useLanguage'
 import { formatPrice } from '@/utils/formatPrice'
 import styles from './Bookshelf.module.css'
 import { getShelfOffset, getShelfPosition } from './getShelfPosition'
@@ -33,6 +34,7 @@ function getCoverStyle(coverUrl: string | null) {
 }
 
 export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
+  const { language, messages } = useLanguage()
   const {
     currentIndex,
     isPlaying,
@@ -61,7 +63,10 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
   if (!currentBook) return null
 
   return (
-    <section aria-label="책장" aria-roledescription="캐러셀">
+    <section
+      aria-label={messages.bookshelf.title}
+      aria-roledescription={messages.bookshelf.role}
+    >
       <div
         onPointerEnter={holdRotation}
         onPointerLeave={releaseRotation}
@@ -78,7 +83,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
               <button
                 type="button"
                 className={`${styles.control} ${styles.previous}`}
-                aria-label="이전 책"
+                aria-label={messages.bookshelf.previous}
                 onClick={() => selectBook(currentIndex - 1)}
               >
                 <ChevronLeftIcon />
@@ -86,7 +91,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
               <button
                 type="button"
                 className={`${styles.control} ${styles.next}`}
-                aria-label="다음 책"
+                aria-label={messages.bookshelf.next}
                 onClick={() => selectBook(currentIndex + 1)}
               >
                 <ChevronRightIcon />
@@ -129,7 +134,9 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
             <button
               type="button"
               className={styles.rotation}
-              aria-label={isPlaying ? '자동 넘김 멈추기' : '자동 넘김 시작'}
+              aria-label={
+                isPlaying ? messages.bookshelf.pause : messages.bookshelf.play
+              }
               onClick={togglePlaying}
             >
               <svg
@@ -173,7 +180,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
                   </p>
                   <p className={styles.contents}>{book.contents}</p>
                   <p className={styles.price}>
-                    {formatPrice(book.salePrice ?? book.price)}
+                    {formatPrice(book.salePrice ?? book.price, language)}
                   </p>
                 </div>
               )
@@ -185,10 +192,10 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
             to={currentBook.detailUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label={`${currentBook.title} 구매하기 (새 창)`}
+            aria-label={messages.book.purchaseLabel(currentBook.title)}
             className={styles.purchase}
           >
-            구매하기
+            {messages.book.purchase}
           </ButtonLink>
           <Fragment key={currentBook.id}>
             {renderFavoriteButton(currentBook)}
