@@ -52,6 +52,26 @@ describe('toBook', () => {
     })
   })
 
+  test('책 소개의 HTML 문자를 원래 기호로 바꾼다', () => {
+    const contents = '&lt;리액트&gt; R&amp;D &amp;lt;'
+
+    expect(toBook(createKakaoBook({ contents })).contents).toBe(
+      '<리액트> R&D &lt;',
+    )
+  })
+
+  test('책 소개 끝에서 잘린 HTML 문자는 지운다', () => {
+    const contents = '인수합병(M&amp'
+
+    expect(toBook(createKakaoBook({ contents })).contents).toBe('인수합병(M')
+  })
+
+  test('http나 https가 아닌 상세 주소는 쓰지 않는다', () => {
+    const url = 'javascript:alert(1)'
+
+    expect(toBook(createKakaoBook({ url })).detailUrl).toBeNull()
+  })
+
   test('썸네일 주소에 원본 주소가 없으면 썸네일을 표지로 쓴다', () => {
     const thumbnail = 'https://example.com/cover.jpg'
 

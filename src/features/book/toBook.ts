@@ -1,3 +1,5 @@
+import { decodeHtmlEntities } from '@/utils/decodeHtmlEntities'
+import { isHttpUrl } from '@/utils/isHttpUrl'
 import type { KakaoBookDocument } from './kakaoTypes'
 import type { Book } from './types'
 
@@ -22,7 +24,7 @@ export function toBook(kakaoBook: KakaoBookDocument): Book {
   return {
     id: pickIsbn(kakaoBook.isbn) ?? kakaoBook.url,
     title: kakaoBook.title,
-    contents: kakaoBook.contents,
+    contents: decodeHtmlEntities(kakaoBook.contents),
     authors: kakaoBook.authors,
     translators: kakaoBook.translators,
     publisher: kakaoBook.publisher,
@@ -31,7 +33,7 @@ export function toBook(kakaoBook: KakaoBookDocument): Book {
     salePrice: isDiscounted ? salePrice : null,
     thumbnailUrl: kakaoBook.thumbnail || null,
     coverUrl: getCoverUrl(kakaoBook.thumbnail),
-    detailUrl: kakaoBook.url,
+    detailUrl: isHttpUrl(kakaoBook.url) ? kakaoBook.url : null,
     status: kakaoBook.status,
   }
 }

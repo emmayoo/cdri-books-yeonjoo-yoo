@@ -72,14 +72,16 @@ export function BookListItem({
           <BookPrice price={book.price} salePrice={book.salePrice} />
         </div>
         <div className={styles.actions}>
-          <ButtonLink
-            to={book.detailUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={messages.book.purchaseLabel(book.title)}
-          >
-            {messages.book.purchase}
-          </ButtonLink>
+          {book.detailUrl && (
+            <ButtonLink
+              to={book.detailUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={messages.book.purchaseLabel(book.title)}
+            >
+              {messages.book.purchase}
+            </ButtonLink>
+          )}
           <Button
             variant="surface"
             aria-label={messages.book.detailLabel(book.title)}

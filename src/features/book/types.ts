@@ -14,7 +14,7 @@ export interface Book {
   salePrice: number | null
   thumbnailUrl: string | null
   coverUrl: string | null
-  detailUrl: string
+  detailUrl: string | null
   status: string
 }
 
