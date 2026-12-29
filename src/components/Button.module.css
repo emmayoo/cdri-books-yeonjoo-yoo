@@ -1,0 +1,48 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: var(--radius-full);
+  font: var(--font-caption);
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.medium {
+  height: 3rem;
+  padding: 0 var(--space-24);
+}
+
+.large {
+  height: 3.5rem;
+  padding: 0 var(--space-32);
+}
+
+.primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.surface {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.control {
+  background: var(--color-control);
+  color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    filter: brightness(0.95);
+  }
+}

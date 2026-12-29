@@ -1,0 +1,62 @@
+import { useEffect, useEffectEvent, useState } from 'react'
+import { Button } from './Button'
+import styles from './Toast.module.css'
+
+const TOAST_DURATION = 7000
+
+interface ToastProps {
+  title: string
+  message: string
+  imageUrl?: string | null
+  actionLabel: string
+  onAction: () => void
+  onClose: () => void
+}
+
+export function Toast({
+  title,
+  message,
+  imageUrl,
+  actionLabel,
+  onAction,
+  onClose,
+}: ToastProps) {
+  const [isHovered, setIsHovered] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+  const isPaused = isHovered || isFocused
+  const handleTimeout = useEffectEvent(onClose)
+
+  useEffect(() => {
+    if (isPaused) return
+
+    const timer = setTimeout(() => handleTimeout(), TOAST_DURATION)
+
+    return () => clearTimeout(timer)
+  }, [isPaused])
+
+  return (
+    <div
+      className={styles.toast}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocused(true)}
+      onBlur={() => setIsFocused(false)}
+    >
+      {imageUrl && <img className={styles.image} src={imageUrl} alt="" />}
+      <p className={styles.text}>
+        <strong className={styles.title}>{title}</strong>
+        {message}
+      </p>
+      <Button variant="surface" onClick={onAction}>
+        {actionLabel}
+      </Button>
+      {!isPaused && (
+        <span
+          aria-hidden="true"
+          className={styles.timer}
+          style={{ animationDuration: `${TOAST_DURATION}ms` }}
+        />
+      )}
+    </div>
+  )
+}
