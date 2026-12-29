@@ -1,14 +1,4 @@
 .summary {
   padding: var(--space-8) var(--page-gutter);
-  color: var(--color-text);
   font: var(--font-caption);
-}
-
-.count {
-  display: inline-block;
-  margin-left: var(--space-8);
-}
-
-.number {
-  color: var(--color-link);
 }

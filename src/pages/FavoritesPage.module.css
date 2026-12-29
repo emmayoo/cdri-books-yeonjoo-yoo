@@ -1,5 +1,9 @@
-.title {
-  padding: var(--space-16) var(--page-gutter);
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-16);
+  padding: var(--space-16) var(--page-gutter) 0;
 }
 
 .empty {

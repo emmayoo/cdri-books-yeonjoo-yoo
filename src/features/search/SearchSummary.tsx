@@ -1,4 +1,4 @@
-import { formatCount } from '@/utils/formatCount'
+import { TotalCount } from '@/components/TotalCount'
 import styles from './SearchSummary.module.css'
 
 interface SearchSummaryProps {
@@ -8,10 +8,7 @@ interface SearchSummaryProps {
 export function SearchSummary({ totalCount }: SearchSummaryProps) {
   return (
     <h2 className={styles.summary}>
-      도서 검색 결과
-      <span className={styles.count}>
-        총 <span className={styles.number}>{formatCount(totalCount)}</span>건
-      </span>
+      <TotalCount label="도서 검색 결과" count={totalCount} />
     </h2>
   )
 }

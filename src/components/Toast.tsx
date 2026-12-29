@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { Button } from './Button'
+import { CloseIcon } from './icons'
 import styles from './Toast.module.css'
 
-const TOAST_DURATION = 7000
+const TOAST_DURATION = 3500
 
 interface ToastProps {
   title: string
@@ -47,9 +48,17 @@ export function Toast({
         <strong className={styles.title}>{title}</strong>
         {message}
       </p>
-      <Button variant="surface" onClick={onAction}>
+      <Button variant="surface" className={styles.action} onClick={onAction}>
         {actionLabel}
       </Button>
+      <button
+        type="button"
+        className={styles.close}
+        aria-label="알림 닫기"
+        onClick={onClose}
+      >
+        <CloseIcon size={18} />
+      </button>
       {!isPaused && (
         <span
           aria-hidden="true"
