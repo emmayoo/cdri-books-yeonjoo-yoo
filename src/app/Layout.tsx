@@ -5,11 +5,13 @@ import { Footer } from './Footer'
 import { getScrollKey } from './getScrollKey'
 import { Header } from './Header'
 import styles from './Layout.module.css'
+import { useHeadingFocus } from './useHeadingFocus'
 
 const MAIN_ID = 'main'
 
 export function Layout() {
   const { messages } = useLanguage()
+  const mainRef = useHeadingFocus()
 
   return (
     <div className={styles.layout}>
@@ -17,7 +19,7 @@ export function Layout() {
         {messages.common.skipToContent}
       </a>
       <Header />
-      <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
+      <main ref={mainRef} id={MAIN_ID} tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
       <Footer />

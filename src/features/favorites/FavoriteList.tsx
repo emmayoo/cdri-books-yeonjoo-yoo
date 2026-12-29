@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { InfiniteScrollTrigger } from '@/components/InfiniteScrollTrigger'
 import { BookListItem } from '@/features/book/BookListItem'
 import type { Book } from '@/features/book/types'
@@ -21,6 +21,7 @@ function focusNextFavorite(item: HTMLLIElement) {
 
 export function FavoriteList({ books }: FavoriteListProps) {
   const { messages } = useLanguage()
+  const headingId = useId()
   const [displayedBooks, setDisplayedBooks] = useState(books)
   const displayedCount = useFavoriteStore((state) => state.displayedCount)
   const showMore = useFavoriteStore((state) => state.showMore)
@@ -37,7 +38,10 @@ export function FavoriteList({ books }: FavoriteListProps) {
   if (displayedBooks.length === 0) return null
 
   return (
-    <section className={styles.list} aria-label={messages.favorites.list}>
+    <section className={styles.list} aria-labelledby={headingId}>
+      <h2 id={headingId} className="visually-hidden">
+        {messages.favorites.list}
+      </h2>
       <ul>
         {displayedBooks.slice(0, displayedCount).map((book) => (
           <BookListItem

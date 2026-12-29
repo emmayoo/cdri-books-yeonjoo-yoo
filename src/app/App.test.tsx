@@ -79,6 +79,7 @@ test('없는 주소로 들어오면 안내하고 도서 검색으로 보낸다',
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
     '도서 검색',
   )
+  expect(screen.getByRole('heading', { level: 1 })).toHaveFocus()
 })
 
 test('언어와 테마를 바꾸면 화면과 문서 설정에 반영하고 저장한다', async () => {

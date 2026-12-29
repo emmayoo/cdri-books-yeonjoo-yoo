@@ -66,6 +66,10 @@ a {
   outline-offset: 2px;
 }
 
+h1:focus {
+  outline: 0;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
