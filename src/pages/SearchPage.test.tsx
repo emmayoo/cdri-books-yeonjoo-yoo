@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { useExpandedBookStore } from '@/features/book/useExpandedBookStore'
 import { useRecentSearchStore } from '@/features/search/useRecentSearchStore'
 import { createKakaoBook } from '@/test/createKakaoBook'
 import { server } from '@/test/server'
@@ -43,6 +44,7 @@ function renderSearchPage(path = '/') {
 describe('SearchPage', () => {
   beforeEach(() => {
     useRecentSearchStore.setState(useRecentSearchStore.getInitialState())
+    useExpandedBookStore.setState(useExpandedBookStore.getInitialState())
   })
 
   test('검색어를 입력하고 Enter를 누르면 결과를 보여준다', async () => {

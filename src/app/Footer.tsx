@@ -1,10 +1,13 @@
 import { Link } from 'react-router'
 import styles from './Footer.module.css'
 import { NAV_ITEMS } from './navigation'
+import { useLastSearch } from './useLastSearch'
 
 const REPOSITORY_URL = 'https://github.com/emmayoo/cdri-books-yeonjoo-yoo'
 
 export function Footer() {
+  const lastSearch = useLastSearch()
+
   return (
     <footer className={styles.footer}>
       <div>
@@ -15,7 +18,11 @@ export function Footer() {
       </div>
       <nav aria-label="하단 메뉴" className={styles.nav}>
         {NAV_ITEMS.map(({ to, label }) => (
-          <Link key={to} to={to} className={styles.link}>
+          <Link
+            key={to}
+            {...(to === '/' ? lastSearch : { to })}
+            className={styles.link}
+          >
             {label}
           </Link>
         ))}

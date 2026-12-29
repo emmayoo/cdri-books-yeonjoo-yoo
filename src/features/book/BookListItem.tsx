@@ -1,4 +1,4 @@
-import { useId, useState, type AnimationEvent, type ReactNode } from 'react'
+import { useId, type AnimationEvent, type ReactNode } from 'react'
 import { Button } from '@/components/Button'
 import { ButtonLink } from '@/components/ButtonLink'
 import { ChevronDownIcon } from '@/components/icons'
@@ -7,6 +7,7 @@ import { BookCover } from './BookCover'
 import styles from './BookListItem.module.css'
 import { BookPrice } from './BookPrice'
 import type { Book } from './types'
+import { useExpandedBookStore } from './useExpandedBookStore'
 
 interface BookListItemProps {
   book: Book
@@ -21,7 +22,10 @@ export function BookListItem({
   isLeaving = false,
   onLeave,
 }: BookListItemProps) {
-  const [isExpanded, setIsExpanded] = useState(false)
+  const isExpanded = useExpandedBookStore(({ bookIds }) =>
+    bookIds.includes(book.id),
+  )
+  const toggleBook = useExpandedBookStore((state) => state.toggleBook)
   const detailId = useId()
   const metaItems = [
     book.authors.join(', '),
@@ -80,7 +84,7 @@ export function BookListItem({
             aria-expanded={isExpanded}
             aria-controls={detailId}
             className={styles.toggle}
-            onClick={() => setIsExpanded(!isExpanded)}
+            onClick={() => toggleBook(book.id)}
           >
             상세보기
             <ChevronDownIcon size={16} />

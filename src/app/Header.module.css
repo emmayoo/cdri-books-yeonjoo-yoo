@@ -68,6 +68,10 @@
     transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
   }
 
+  .nav:not(:has([aria-current='page']))::before {
+    opacity: 0;
+  }
+
   .nav:has(.link:nth-child(2)[aria-current='page'])::before {
     transform: translateX(100%);
   }

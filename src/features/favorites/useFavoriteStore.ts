@@ -2,6 +2,8 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Book } from '@/features/book/types'
 
+const PAGE_SIZE = 10
+
 interface FavoriteChange {
   type: 'added' | 'removed'
   book: Book
@@ -11,8 +13,10 @@ interface FavoriteChange {
 
 interface FavoriteState {
   books: Book[]
+  displayedCount: number
   lastChange: FavoriteChange | null
   toggleFavorite: (book: Book) => void
+  showMore: () => void
   undoLastChange: () => void
   clearLastChange: () => void
 }
@@ -52,6 +56,7 @@ export const useFavoriteStore = create<FavoriteState>()(
   persist(
     (set) => ({
       books: [],
+      displayedCount: PAGE_SIZE,
       lastChange: null,
       toggleFavorite: (book) =>
         set(({ books, lastChange }) =>
@@ -59,6 +64,10 @@ export const useFavoriteStore = create<FavoriteState>()(
             ? removeBook(books, book, lastChange)
             : addBook(books, book),
         ),
+      showMore: () =>
+        set(({ displayedCount }) => ({
+          displayedCount: displayedCount + PAGE_SIZE,
+        })),
       undoLastChange: () =>
         set(({ books, lastChange }) => ({
           books: lastChange?.previousBooks ?? books,

@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration } from 'react-router'
 import { FavoriteToast } from '@/features/favorites/FavoriteToast'
 import { Footer } from './Footer'
+import { getScrollKey } from './getScrollKey'
 import { Header } from './Header'
 import styles from './Layout.module.css'
 
@@ -18,7 +19,7 @@ export function Layout() {
       </main>
       <Footer />
       <FavoriteToast />
-      <ScrollRestoration />
+      <ScrollRestoration getKey={getScrollKey} />
     </div>
   )
 }

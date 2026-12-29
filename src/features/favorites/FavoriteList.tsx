@@ -4,9 +4,7 @@ import { BookListItem } from '@/features/book/BookListItem'
 import type { Book } from '@/features/book/types'
 import { FavoriteButton } from './FavoriteButton'
 import styles from './FavoriteList.module.css'
-import { hasBook } from './useFavoriteStore'
-
-const PAGE_SIZE = 10
+import { hasBook, useFavoriteStore } from './useFavoriteStore'
 
 interface FavoriteListProps {
   books: Book[]
@@ -22,7 +20,8 @@ function focusNextFavorite(item: HTMLLIElement) {
 
 export function FavoriteList({ books }: FavoriteListProps) {
   const [displayedBooks, setDisplayedBooks] = useState(books)
-  const [displayedCount, setDisplayedCount] = useState(PAGE_SIZE)
+  const displayedCount = useFavoriteStore((state) => state.displayedCount)
+  const showMore = useFavoriteStore((state) => state.showMore)
 
   if (books.some(({ id }) => !hasBook(displayedBooks, id))) {
     setDisplayedBooks(books)
@@ -49,10 +48,7 @@ export function FavoriteList({ books }: FavoriteListProps) {
         ))}
       </ul>
       {displayedCount < displayedBooks.length && (
-        <InfiniteScrollTrigger
-          key={displayedCount}
-          onReach={() => setDisplayedCount(displayedCount + PAGE_SIZE)}
-        />
+        <InfiniteScrollTrigger key={displayedCount} onReach={showMore} />
       )}
     </section>
   )
