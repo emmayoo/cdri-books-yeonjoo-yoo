@@ -42,4 +42,14 @@ describe('useFavoriteStore', () => {
     undoLastChange()
     expect(getBookIds()).toEqual(['3', '2', '1'])
   })
+
+  test('저장된 값이 깨져 있으면 읽을 수 있는 책만 불러온다', async () => {
+    localStorage.setItem(
+      'cdri-books-favorites',
+      JSON.stringify({ state: { books: [firstBook, { id: '2' }, null] } }),
+    )
+    await useFavoriteStore.persist.rehydrate()
+
+    expect(getBookIds()).toEqual(['1'])
+  })
 })

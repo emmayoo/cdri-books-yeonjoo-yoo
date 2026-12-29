@@ -1,6 +1,8 @@
 import { createContext } from 'react'
 
-export type Language = 'ko' | 'en'
+export const LANGUAGES = ['ko', 'en'] as const
+
+export type Language = (typeof LANGUAGES)[number]
 
 export const DEFAULT_LANGUAGE: Language = 'ko'
 

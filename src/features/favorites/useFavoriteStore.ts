@@ -1,6 +1,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { isBook } from '@/features/book/isBook'
 import type { Book } from '@/features/book/types'
+import { getValidItems } from '@/utils/getValidItems'
 
 const PAGE_SIZE = 10
 
@@ -78,6 +80,10 @@ export const useFavoriteStore = create<FavoriteState>()(
     {
       name: 'cdri-books-favorites',
       partialize: ({ books }) => ({ books }),
+      merge: (savedState, state) => ({
+        ...state,
+        books: getValidItems(savedState, 'books', isBook),
+      }),
     },
   ),
 )

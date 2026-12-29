@@ -1,6 +1,12 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { DetailSearchTerm, SearchTerm } from './searchTargets'
+import { getValidItems } from '@/utils/getValidItems'
+import { isString } from '@/utils/isString'
+import {
+  isDetailSearchTerm,
+  type DetailSearchTerm,
+  type SearchTerm,
+} from './searchTargets'
 
 const MAX_RECENT_COUNT = 8
 
@@ -62,6 +68,11 @@ export const useRecentSearchStore = create<RecentSearchState>()(
     {
       name: 'cdri-books-recent-searches',
       partialize: ({ queries, details }) => ({ queries, details }),
+      merge: (savedState, state) => ({
+        ...state,
+        queries: getValidItems(savedState, 'queries', isString),
+        details: getValidItems(savedState, 'details', isDetailSearchTerm),
+      }),
     },
   ),
 )

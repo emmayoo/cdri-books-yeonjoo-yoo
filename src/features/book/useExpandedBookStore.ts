@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
+import { getValidItems } from '@/utils/getValidItems'
+import { isString } from '@/utils/isString'
 
 interface ExpandedBookState {
   bookIds: string[]
@@ -20,6 +22,10 @@ export const useExpandedBookStore = create<ExpandedBookState>()(
     {
       name: 'cdri-books-expanded-books',
       storage: createJSONStorage(() => sessionStorage),
+      merge: (savedState, state) => ({
+        ...state,
+        bookIds: getValidItems(savedState, 'bookIds', isString),
+      }),
     },
   ),
 )
