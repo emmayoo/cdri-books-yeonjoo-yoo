@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from 'react'
+import { ChevronDownIcon } from './icons'
 import styles from './Select.module.css'
 
 interface SelectOption<T extends string> {
@@ -31,18 +32,23 @@ export function Select<T extends string>({
   }
 
   return (
-    <select
-      className={styles.select}
-      aria-label={label}
-      value={value}
-      onChange={(event) => handleChange(event.target.value)}
-      onKeyDown={handleKeyDown}
-    >
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </select>
+    <span className={styles.field}>
+      <select
+        className={styles.select}
+        aria-label={label}
+        value={value}
+        onChange={(event) => handleChange(event.target.value)}
+        onKeyDown={handleKeyDown}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+      <span className={styles.icon}>
+        <ChevronDownIcon size={16} />
+      </span>
+    </span>
   )
 }
