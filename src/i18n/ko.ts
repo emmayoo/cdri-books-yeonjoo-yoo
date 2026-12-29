@@ -63,7 +63,6 @@ export const ko = {
     required: '검색어를 입력해 주세요.',
     reset: '초기화',
     submit: '검색하기',
-    removeCondition: (condition: string) => `${condition} 조건 해제`,
   },
   recentSearch: {
     queries: '최근 검색어',

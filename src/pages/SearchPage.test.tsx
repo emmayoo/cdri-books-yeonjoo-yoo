@@ -33,6 +33,27 @@ function mockBooks(titles: string[]) {
   )
 }
 
+function recordSearches() {
+  const requests: string[] = []
+
+  server.use(
+    http.get('/api/books', ({ request }) => {
+      const { searchParams } = new URL(request.url)
+
+      requests.push(
+        `${searchParams.get('target')} ${searchParams.get('query')}`,
+      )
+
+      return HttpResponse.json({
+        meta: { total_count: 1, pageable_count: 1, is_end: true },
+        documents: [createKakaoBook({ title: '조용한 등대지기' })],
+      })
+    }),
+  )
+
+  return requests
+}
+
 function renderSearchPage(path = '/') {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -263,24 +284,9 @@ describe('SearchPage', () => {
     )
   })
 
-  test('상세검색은 조건을 배지로 보여주고 배지를 지우면 검색 전으로 돌아간다', async () => {
+  test('상세검색은 조건을 배지로 보여준다', async () => {
     const user = userEvent.setup()
-    const requests: string[] = []
-
-    server.use(
-      http.get('/api/books', ({ request }) => {
-        const { searchParams } = new URL(request.url)
-
-        requests.push(
-          `${searchParams.get('target')} ${searchParams.get('query')}`,
-        )
-
-        return HttpResponse.json({
-          meta: { total_count: 1, pageable_count: 1, is_end: true },
-          documents: [createKakaoBook({ title: '조용한 등대지기' })],
-        })
-      }),
-    )
+    const requests = recordSearches()
     renderSearchPage()
 
     await user.click(screen.getByRole('button', { name: '상세검색' }))
@@ -307,11 +313,124 @@ describe('SearchPage', () => {
       screen.queryByRole('dialog', { name: '상세검색' }),
     ).not.toBeInTheDocument()
 
-    await user.click(
-      screen.getByRole('button', { name: '저자명 문해린 조건 해제' }),
+    expect(screen.getByText('저자명: 문해린')).toBeInTheDocument()
+  })
+
+  test('상세검색 중 검색어를 입력하면 배지를 숨기고, x로 글자를 지우면 다시 보여준다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['조용한 등대지기'])
+    renderSearchPage('/?query=문해린&target=person')
+    await screen.findByRole('heading', { name: '조용한 등대지기' })
+
+    await user.type(
+      screen.getByRole('combobox', { name: '도서 검색어' }),
+      '바다',
     )
 
+    expect(screen.queryByText('저자명: 문해린')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '도서 검색어 지우기' }))
+
+    expect(screen.getByText('저자명: 문해린')).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: '조용한 등대지기' }),
+    ).toBeInTheDocument()
+  })
+
+  test('x로 배지를 지우면 결과는 유지하고, Enter를 누르면 검색 전으로 돌아간다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['조용한 등대지기'])
+    renderSearchPage('/?query=문해린&target=person')
+    await screen.findByRole('heading', { name: '조용한 등대지기' })
+
+    const input = screen.getByRole('combobox', { name: '도서 검색어' })
+
+    await user.type(input, '{Enter}')
+    expect(screen.getByText('저자명: 문해린')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '도서 검색어 지우기' }))
+    await user.type(input, '바다')
+    await user.clear(input)
+
+    expect(screen.queryByText('저자명: 문해린')).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: '조용한 등대지기' }),
+    ).toBeInTheDocument()
+
+    await user.type(input, '{Enter}')
     expect(screen.getByText('어떤 책을 찾으세요?')).toBeInTheDocument()
+  })
+
+  test('x로 배지를 지운 뒤 같은 조건으로 상세검색하면 배지를 다시 보여준다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['조용한 등대지기'])
+    renderSearchPage('/?query=문해린&target=person')
+
+    await user.click(screen.getByRole('button', { name: '도서 검색어 지우기' }))
+    expect(screen.queryByText('저자명: 문해린')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+    await user.click(screen.getByRole('button', { name: '검색하기' }))
+
+    expect(screen.getByText('저자명: 문해린')).toBeInTheDocument()
+  })
+
+  test('전체 검색을 하면 상세검색 조건을 초기화한다', async () => {
+    const user = userEvent.setup()
+    const requests = recordSearches()
+    renderSearchPage('/?query=문해린&target=person')
+
+    const input = screen.getByRole('combobox', { name: '도서 검색어' })
+
+    await user.type(input, '바다{Enter}')
+    await waitFor(() =>
+      expect(requests).toEqual(['person 문해린', 'null 바다']),
+    )
+
+    await user.clear(input)
+    expect(screen.queryByText('저자명: 문해린')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+    expect(screen.getByRole('combobox', { name: '검색 조건' })).toHaveValue(
+      'title',
+    )
+    expect(screen.getByRole('textbox', { name: '상세검색어' })).toHaveValue('')
+  })
+
+  test('상세검색을 하면 전체 검색어를 초기화한다', async () => {
+    const user = userEvent.setup()
+    const requests = recordSearches()
+    renderSearchPage('/?query=바다')
+
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+    await user.type(
+      screen.getByRole('textbox', { name: '상세검색어' }),
+      '문해린{Enter}',
+    )
+
+    await waitFor(() => expect(requests).toEqual(['null 바다', 'title 문해린']))
+    expect(screen.getByRole('combobox', { name: '도서 검색어' })).toHaveValue(
+      '',
+    )
+    expect(screen.getByText('제목: 문해린')).toBeInTheDocument()
+  })
+
+  test('같은 조건으로 다시 상세검색해도 입력하던 검색어를 비운다', async () => {
+    const user = userEvent.setup()
+    mockBooks(['조용한 등대지기'])
+    renderSearchPage('/?query=문해린&target=person')
+
+    await user.type(
+      screen.getByRole('combobox', { name: '도서 검색어' }),
+      '바다',
+    )
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+    await user.click(screen.getByRole('button', { name: '검색하기' }))
+
+    expect(screen.getByRole('combobox', { name: '도서 검색어' })).toHaveValue(
+      '',
+    )
+    expect(screen.getByText('저자명: 문해린')).toBeInTheDocument()
   })
 
   test('최근 검색어로 다시 검색하고 기록을 지울 수 있다', async () => {

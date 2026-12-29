@@ -65,7 +65,6 @@ export const en: Messages = {
     required: 'Please enter a search term.',
     reset: 'Reset',
     submit: 'Search',
-    removeCondition: (condition) => `Remove condition ${condition}`,
   },
   recentSearch: {
     queries: 'Recent searches',

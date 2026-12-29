@@ -33,6 +33,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
 
   const [value, setValue] = useState(appliedQuery)
   const [previousTermKey, setPreviousTermKey] = useState(termKey)
+  const [isBadgeCleared, setIsBadgeCleared] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(-1)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -44,6 +45,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
   const clearQueries = useRecentSearchStore((state) => state.clearQueries)
 
   const query = value.trim()
+  const hasBadge = Boolean(targetLabel) && !value && !isBadgeCleared
   const suggestions = useSuggestions(query, isOpen && query !== appliedQuery)
   const hasRecentQueries = isOpen && !query && recentQueries.length > 0
   const hasSuggestions = suggestions.length > 0
@@ -53,6 +55,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
   if (termKey !== previousTermKey) {
     setPreviousTermKey(termKey)
     setValue(appliedQuery)
+    setIsBadgeCleared(false)
   }
 
   const open = () => setIsOpen(true)
@@ -90,7 +93,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
 
     if (nextQuery) {
       search(nextQuery)
-    } else if (appliedQuery) {
+    } else if (appliedQuery || isBadgeCleared) {
       finishInput()
       onReset()
     }
@@ -124,26 +127,15 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
     clearQueries()
   }
 
-  const handleReset = () => {
-    inputRef.current?.focus()
-    onReset()
-  }
-
   return (
     <div ref={containerRef} className={styles.container}>
       <form className={styles.form} onSubmit={handleSubmit}>
         <span className={styles.icon}>
           <SearchIcon />
         </span>
-        {targetLabel && (
+        {hasBadge && (
           <span className={styles.badge}>
-            <Chip
-              variant="tint"
-              removeLabel={messages.detailSearch.removeCondition(
-                `${targetLabel} ${term.query}`,
-              )}
-              onRemove={handleReset}
-            >
+            <Chip variant="tint">
               {targetLabel}: {term.query}
             </Chip>
           </span>
@@ -152,7 +144,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
           ref={inputRef}
           role="combobox"
           label={messages.search.inputLabel}
-          placeholder={targetLabel ? '' : messages.search.placeholder}
+          placeholder={hasBadge ? '' : messages.search.placeholder}
           value={value}
           maxLength={MAX_QUERY_LENGTH}
           enterKeyHint="search"
@@ -162,6 +154,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
           aria-controls={hasSuggestions ? listboxId : undefined}
           aria-activedescendant={activeId}
           onValueChange={handleValueChange}
+          onEmptyClear={hasBadge ? () => setIsBadgeCleared(true) : undefined}
           onFocus={open}
           onClick={open}
           onKeyDown={handleKeyDown}

@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import { DetailSearch } from './DetailSearch'
 import styles from './SearchBar.module.css'
 import { SearchInput } from './SearchInput'
-import type { SearchTerm } from './searchTargets'
+import type { DetailSearchTerm, SearchTerm } from './searchTargets'
 
 interface SearchBarProps {
   term: SearchTerm
@@ -18,14 +19,27 @@ export function SearchBar({
   onSearch,
   onReset,
 }: SearchBarProps) {
+  const [detailSearchCount, setDetailSearchCount] = useState(0)
+
+  const handleDetailSearch = (nextTerm: DetailSearchTerm) => {
+    setDetailSearchCount((count) => count + 1)
+    onSearch(nextTerm)
+  }
+
   return (
     <search className={styles.bar}>
-      <SearchInput term={term} onSearch={onSearch} onReset={onReset} />
+      {/* 같은 조건으로 다시 상세검색해도 입력하던 검색어를 비움 */}
+      <SearchInput
+        key={detailSearchCount}
+        term={term}
+        onSearch={onSearch}
+        onReset={onReset}
+      />
       <DetailSearch
         term={term}
         isOpen={isDetailOpen}
         onOpenChange={onDetailOpenChange}
-        onSearch={onSearch}
+        onSearch={handleDetailSearch}
       />
     </search>
   )

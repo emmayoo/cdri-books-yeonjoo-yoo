@@ -11,6 +11,7 @@ interface TextFieldProps extends Omit<
   value: string
   ref?: RefObject<HTMLInputElement | null>
   onValueChange: (value: string) => void
+  onEmptyClear?: () => void
 }
 
 export function TextField({
@@ -18,6 +19,7 @@ export function TextField({
   value,
   ref,
   onValueChange,
+  onEmptyClear,
   ...props
 }: TextFieldProps) {
   const { messages } = useLanguage()
@@ -25,7 +27,9 @@ export function TextField({
   const inputRef = ref ?? fallbackRef
 
   const handleClear = () => {
-    onValueChange('')
+    if (value) onValueChange('')
+    else onEmptyClear?.()
+
     inputRef.current?.focus()
   }
 
@@ -40,7 +44,7 @@ export function TextField({
         onChange={(event) => onValueChange(event.target.value)}
         {...props}
       />
-      {value && (
+      {(value || onEmptyClear) && (
         <button
           type="button"
           className={styles.clear}
