@@ -10,7 +10,8 @@ import type { Book, BookSearchCondition, BookSearchPage } from './types'
 const FIRST_PAGE = 1
 const LAST_PAGE = 50
 const SUGGESTION_SIZE = 5
-const STALE_TIME = 5 * 60 * 1000
+const SUGGESTION_STALE_TIME = 5 * 60 * 1000
+const SEARCH_CACHE_TIME = 30 * 60 * 1000
 
 function mergePages({ pages }: InfiniteData<BookSearchPage, number>) {
   const booksById = new Map<string, Book>()
@@ -46,7 +47,8 @@ export const bookQueries = {
       getNextPageParam: ({ isLastPage }, _pages, page) =>
         isLastPage || page >= LAST_PAGE ? null : page + 1,
       select: mergePages,
-      staleTime: STALE_TIME,
+      staleTime: Infinity,
+      gcTime: SEARCH_CACHE_TIME,
       placeholderData: (previousData, previousQuery) =>
         previousQuery?.queryKey[2].query === condition.query &&
         previousQuery.queryKey[2].target === condition.target
@@ -62,7 +64,7 @@ export const bookQueries = {
           signal,
         ),
       select: pickUniqueTitles,
-      staleTime: STALE_TIME,
+      staleTime: SUGGESTION_STALE_TIME,
       placeholderData: keepPreviousData,
       retry: false,
     }),
