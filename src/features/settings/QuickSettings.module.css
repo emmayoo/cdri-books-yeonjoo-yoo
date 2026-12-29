@@ -1,0 +1,20 @@
+.settings {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font: var(--font-body-2-bold);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--color-link);
+  }
+}

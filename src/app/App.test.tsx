@@ -80,3 +80,22 @@ test('없는 주소로 들어오면 안내하고 도서 검색으로 보낸다',
     '도서 검색',
   )
 })
+
+test('언어와 테마를 바꾸면 화면과 문서 설정에 반영하고 저장한다', async () => {
+  const user = userEvent.setup()
+
+  await router.navigate('/')
+  render(<App />)
+
+  await user.click(screen.getByRole('button', { name: '어두운 테마로 변경' }))
+  await user.click(screen.getByRole('button', { name: 'EN, 영어로 변경' }))
+
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+    'Book search',
+  )
+  expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+  expect(document.documentElement).toHaveAttribute('lang', 'en')
+  expect(localStorage.getItem('cdri-books-settings')).toContain(
+    '"theme":"dark","language":"en"',
+  )
+})

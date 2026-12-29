@@ -10,6 +10,7 @@ interface SegmentedControlProps<T extends string> {
   label: string
   value: T
   options: readonly SegmentedControlOption<T>[]
+  variant?: 'track' | 'block'
   onValueChange: (value: T) => void
 }
 
@@ -17,6 +18,7 @@ export function SegmentedControl<T extends string>({
   label,
   value,
   options,
+  variant = 'track',
   onValueChange,
 }: SegmentedControlProps<T>) {
   const name = useId()
@@ -26,8 +28,12 @@ export function SegmentedControl<T extends string>({
   } as CSSProperties
 
   return (
-    <fieldset className={styles.control} style={style}>
-      <legend className="visually-hidden">{label}</legend>
+    <fieldset className={`${styles.control} ${styles[variant]}`} style={style}>
+      <legend
+        className={variant === 'track' ? 'visually-hidden' : styles.legend}
+      >
+        {label}
+      </legend>
       {options.map((option) => (
         <label key={option.value} className={styles.option}>
           <input

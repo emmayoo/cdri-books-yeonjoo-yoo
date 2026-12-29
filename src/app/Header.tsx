@@ -1,31 +1,18 @@
-import { Link, NavLink } from 'react-router'
+import { Link } from 'react-router'
+import { QuickSettings } from '@/features/settings/QuickSettings'
 import styles from './Header.module.css'
-import { NAV_ITEMS } from './navigation'
-import { useLastSearch } from './useLastSearch'
+import { Navigation } from './Navigation'
 
 export function Header() {
-  const lastSearch = useLastSearch()
-
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.logo}>
         CERTICOS BOOKS
       </Link>
-      <nav aria-label="주 메뉴" className={styles.nav}>
-        {NAV_ITEMS.map(({ to, label, shortLabel, Icon }) => (
-          <NavLink
-            key={to}
-            {...(to === '/' ? lastSearch : { to })}
-            className={styles.link}
-          >
-            <span className={styles.icon}>
-              <Icon size={19} />
-            </span>
-            <span className={styles.label}>{label}</span>
-            <span className={styles.shortLabel}>{shortLabel}</span>
-          </NavLink>
-        ))}
-      </nav>
+      <Navigation />
+      <div className={styles.settings}>
+        <QuickSettings />
+      </div>
     </header>
   )
 }

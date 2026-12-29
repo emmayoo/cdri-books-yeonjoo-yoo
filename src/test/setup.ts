@@ -6,7 +6,11 @@ import { server } from './server'
 vi.stubGlobal('scrollTo', vi.fn())
 vi.stubGlobal(
   'matchMedia',
-  vi.fn(() => ({ matches: true })),
+  vi.fn((query: string) => ({
+    matches: !query.includes('dark'),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  })),
 )
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
