@@ -1,10 +1,10 @@
 import {
   infiniteQueryOptions,
-  keepPreviousData,
   queryOptions,
   type InfiniteData,
 } from '@tanstack/react-query'
 import { fetchBooks } from './fetchBooks'
+import { isContinuedQuery } from './isContinuedQuery'
 import type { Book, BookSearchCondition, BookSearchPage } from './types'
 
 const FIRST_PAGE = 1
@@ -65,7 +65,10 @@ export const bookQueries = {
         ),
       select: pickUniqueTitles,
       staleTime: SUGGESTION_STALE_TIME,
-      placeholderData: keepPreviousData,
+      placeholderData: (previousData, previousQuery) =>
+        previousQuery && isContinuedQuery(query, previousQuery.queryKey[2])
+          ? previousData
+          : undefined,
       retry: false,
     }),
 }

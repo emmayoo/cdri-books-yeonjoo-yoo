@@ -34,7 +34,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
   const [previousTermKey, setPreviousTermKey] = useState(termKey)
   const [isBadgeCleared, setIsBadgeCleared] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
-  const [activeIndex, setActiveIndex] = useState(-1)
+  const [activeBookId, setActiveBookId] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const listboxId = useId()
@@ -48,6 +48,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
   const suggestions = useSuggestions({ query, appliedQuery, isOpen })
   const hasRecentQueries = isOpen && !query && recentQueries.length > 0
   const hasSuggestions = suggestions.length > 0
+  const activeIndex = suggestions.findIndex(({ id }) => id === activeBookId)
   const activeBook = suggestions[activeIndex]
   const activeId = activeBook && `${listboxId}-${activeBook.id}`
 
@@ -61,7 +62,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
 
   const close = () => {
     setIsOpen(false)
-    setActiveIndex(-1)
+    setActiveBookId(null)
   }
 
   useDismiss(containerRef, isOpen, close)
@@ -81,7 +82,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
 
   const handleValueChange = (nextValue: string) => {
     setValue(nextValue)
-    setActiveIndex(-1)
+    setActiveBookId(null)
     open()
   }
 
@@ -107,13 +108,13 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
     if (!hasSuggestions) return
 
     const step = event.key === 'ArrowDown' ? 1 : -1
-    const lastIndex = suggestions.length - 1
     const nextIndex = activeIndex + step
+    const nextBook =
+      nextIndex < -1 ? suggestions.at(-1) : suggestions[nextIndex]
 
     event.preventDefault()
 
-    if (nextIndex > lastIndex) setActiveIndex(-1)
-    else setActiveIndex(nextIndex < -1 ? lastIndex : nextIndex)
+    setActiveBookId(nextBook?.id ?? null)
   }
 
   const handleRemove = (recentQuery: string) => {

@@ -347,15 +347,18 @@ describe('SearchPage', () => {
     const user = userEvent.setup()
     const requests: string[] = []
 
-    vi.stubGlobal(
-      'IntersectionObserver',
+    vi.spyOn(globalThis, 'IntersectionObserver').mockImplementation(
       class {
-        constructor(callback: (entries: object[]) => void) {
-          this.observe = () => callback([{ isIntersecting: true }])
+        constructor(callback: IntersectionObserverCallback) {
+          this.observe = () =>
+            callback(
+              [{ isIntersecting: true } as IntersectionObserverEntry],
+              this as unknown as IntersectionObserver,
+            )
         }
         observe: () => void
         disconnect() {}
-      },
+      } as unknown as typeof IntersectionObserver,
     )
     server.use(
       http.get('/api/books', ({ request }) => {
@@ -642,5 +645,87 @@ describe('SearchPage', () => {
     await screen.findByRole('option', { name: /바다의 문법/ })
 
     expect(requests).toEqual(['바다의 문'])
+  })
+
+  describe('추천을 받은 뒤 검색어를 바꾸면', () => {
+    const TITLES: Record<string, string[]> = {
+      바다: ['바다의 문법', '바다 우체국'],
+      바다의: ['바다의 달력', '바다의 문법'],
+      하늘: ['하늘 정원'],
+    }
+
+    async function renderSuggestions() {
+      const user = userEvent.setup()
+      let release = () => {}
+      const released = new Promise<void>((resolve) => {
+        release = resolve
+      })
+
+      server.use(
+        http.get('/api/books', async ({ request }) => {
+          const query = new URL(request.url).searchParams.get('query') ?? ''
+          const titles = TITLES[query] ?? []
+
+          if (query !== '바다') await released
+
+          return HttpResponse.json({
+            meta: {
+              total_count: titles.length,
+              pageable_count: titles.length,
+              is_end: true,
+            },
+            documents: titles.map((title) =>
+              createKakaoBook({ title, isbn: title.replaceAll(' ', '') }),
+            ),
+          })
+        }),
+      )
+      renderSearchPage()
+
+      const input = screen.getByRole('combobox', { name: '도서 검색어' })
+
+      await user.type(input, '바다')
+      await screen.findByRole('option', { name: /바다의 문법/ })
+
+      return { user, input, release }
+    }
+
+    test('새 추천이 와도 고른 책을 유지한다', async () => {
+      const { user, input, release } = await renderSuggestions()
+
+      await user.type(input, '의')
+      await user.keyboard('{ArrowDown}')
+      release()
+      await screen.findByRole('option', { name: /바다의 달력/ })
+
+      expect(screen.getByRole('option', { selected: true })).toHaveTextContent(
+        '바다의 문법',
+      )
+    })
+
+    test('고른 책이 새 추천에 없으면 선택을 푼다', async () => {
+      const { user, input, release } = await renderSuggestions()
+
+      await user.type(input, '의')
+      await user.keyboard('{ArrowDown}{ArrowDown}')
+      release()
+      await screen.findByRole('option', { name: /바다의 달력/ })
+
+      expect(
+        screen.queryByRole('option', { selected: true }),
+      ).not.toBeInTheDocument()
+    })
+
+    test('이어지지 않는 검색어에는 이전 추천을 보여주지 않는다', async () => {
+      const { user, input, release } = await renderSuggestions()
+
+      await user.clear(input)
+      await user.type(input, '하늘')
+      expect(screen.queryByRole('option')).not.toBeInTheDocument()
+
+      release()
+      await screen.findByRole('option', { name: /하늘 정원/ })
+      expect(screen.getAllByRole('option')).toHaveLength(1)
+    })
   })
 })

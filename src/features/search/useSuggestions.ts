@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { bookQueries } from '@/features/book/bookQueries'
+import { isContinuedQuery } from '@/features/book/isContinuedQuery'
 import type { Book } from '@/features/book/types'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 
@@ -28,5 +29,5 @@ export function useSuggestions({
       debouncedQuery.length >= MIN_QUERY_LENGTH,
   })
 
-  return isEnabled ? data : []
+  return isEnabled && isContinuedQuery(query, debouncedQuery) ? data : []
 }
