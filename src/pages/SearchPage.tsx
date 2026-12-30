@@ -1,6 +1,8 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { useRef } from 'react'
 import { useSearchParams } from 'react-router'
 import { StateMessage } from '@/components/StateMessage'
+import { bookQueries } from '@/features/book/bookQueries'
 import type { BookSearchCondition, BookSort } from '@/features/book/types'
 import { FavoriteButton } from '@/features/favorites/FavoriteButton'
 import { IdleShelf } from '@/features/search/IdleShelf'
@@ -24,6 +26,7 @@ const MOBILE_QUERY = '(width < 48rem)'
 export function SearchPage() {
   const { messages } = useLanguage()
   const [searchParams, setSearchParams] = useSearchParams()
+  const queryClient = useQueryClient()
   const searchBarRef = useRef<HTMLDivElement>(null)
   const isMobile = useMediaQuery(MOBILE_QUERY)
   const saveSearch = useRecentSearchStore((state) => state.saveSearch)
@@ -38,10 +41,20 @@ export function SearchPage() {
     sort: searchParams.get('sort') === 'latest' ? 'latest' : 'accuracy',
   }
 
+  const retryFailedSearch = () =>
+    queryClient.refetchQueries({
+      queryKey: bookQueries.search(condition).queryKey,
+      exact: true,
+      predicate: ({ state }) => !state.data,
+    })
+
   const handleSearch = (term: SearchTerm) => {
     saveSearch(term)
 
-    if (term.query === query && term.target === target) return
+    if (term.query === query && term.target === target) {
+      void retryFailedSearch()
+      return
+    }
 
     const nextParams = new URLSearchParams(searchParams)
 

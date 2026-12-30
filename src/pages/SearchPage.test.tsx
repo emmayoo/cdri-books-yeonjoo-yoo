@@ -192,6 +192,26 @@ describe('SearchPage', () => {
     ).toBeInTheDocument()
   })
 
+  test('요청이 실패한 뒤 같은 검색어로 Enter를 누르면 다시 검색한다', async () => {
+    const user = userEvent.setup()
+
+    server.use(
+      http.get('/api/books', () => HttpResponse.json({}, { status: 503 })),
+    )
+    renderSearchPage('/?query=바다')
+    await screen.findByRole('alert')
+
+    mockBooks(['바다의 문법'])
+    await user.type(
+      screen.getByRole('combobox', { name: '도서 검색어' }),
+      '{Enter}',
+    )
+
+    expect(
+      await screen.findByRole('heading', { level: 3, name: '바다의 문법' }),
+    ).toBeInTheDocument()
+  })
+
   test('다시 시도해도 풀리지 않는 오류에는 다시 시도 버튼을 보여주지 않는다', async () => {
     server.use(
       http.get('/api/books', () => HttpResponse.json({}, { status: 401 })),
