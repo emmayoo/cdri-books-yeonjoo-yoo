@@ -1,26 +1,30 @@
 .form {
-  padding: calc(var(--touch-size) + var(--space-4)) var(--space-24)
-    var(--space-24);
+  padding: 3.25rem var(--space-24) var(--space-24);
 }
 
 .fields {
   display: flex;
   align-items: center;
-  gap: var(--space-12);
+  gap: var(--space-8);
 }
 
 .query {
   display: flex;
   flex: 1;
   min-width: 0;
-  padding-left: var(--space-4);
+  height: 3rem;
+  padding-left: var(--space-8);
   border-bottom: 2px solid var(--color-primary);
 }
 
+.invalid {
+  border-color: var(--color-error);
+}
+
 .error {
-  margin-top: var(--space-8);
+  margin: var(--space-8) 0 0 7.5rem;
   color: var(--color-error);
-  font: var(--font-body-2);
+  font: var(--font-caption);
 }
 
 .recent {
@@ -46,7 +50,7 @@
 .actions {
   display: flex;
   gap: var(--space-8);
-  margin-top: var(--space-24);
+  margin-top: 1.25rem;
 }
 
 .submit {

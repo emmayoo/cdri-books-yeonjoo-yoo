@@ -91,7 +91,7 @@ export function DetailSearchForm({
           }))}
           onValueChange={setTarget}
         />
-        <div className={styles.query}>
+        <div className={`${styles.query} ${hasError ? styles.invalid : ''}`}>
           <TextField
             ref={inputRef}
             label={messages.detailSearch.inputLabel}
@@ -127,6 +127,7 @@ export function DetailSearchForm({
                   className={styles.chip}
                 >
                   <Chip
+                    variant="surface"
                     removeLabel={messages.recentSearch.remove(
                       `${targetLabel} ${detail.query}`,
                     )}
@@ -143,7 +144,7 @@ export function DetailSearchForm({
         </div>
       )}
       <div className={styles.actions}>
-        <Button variant="control" onClick={handleReset}>
+        <Button variant="outline" onClick={handleReset}>
           {messages.detailSearch.reset}
         </Button>
         <Button type="submit" className={styles.submit}>

@@ -1,0 +1,29 @@
+.logo {
+  display: block;
+  flex-shrink: 0;
+  font: 800 1.375rem / var(--touch-size) var(--font-family);
+  white-space: nowrap;
+}
+
+.point {
+  background: linear-gradient(
+    to top,
+    var(--color-text) 0.87em,
+    var(--color-point) 0.87em
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+@media (width < 60rem) {
+  .logo {
+    font-size: 1.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .point {
+    background: none;
+    color: inherit;
+  }
+}

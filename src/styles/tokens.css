@@ -2,48 +2,50 @@
   color-scheme: light dark;
 
   --color-primary: #4880ee;
+  --color-primary-hover: #3a6fd9;
   --color-on-primary: #ffffff;
-  --color-danger: #e84118;
+  --color-point: #d41217;
+  --color-danger: light-dark(#e84118, #ff6b47);
   --color-error: light-dark(#c4320f, #ffa38f);
-  --color-heart: #dadada;
 
-  --color-title: light-dark(#1a1e27, #f2f4f6);
-  --color-text: light-dark(#353c49, #e3e7ed);
-  --color-text-secondary: light-dark(#6d7582, #b6bdc9);
-  --color-placeholder: light-dark(#5b6370, #b6bdc9);
+  --color-text: light-dark(#1a1e27, #f2f4f6);
+  --color-text-secondary: light-dark(#5b6370, #b6bdc9);
   --color-link: light-dark(#4880ee, #9dbdff);
 
   --color-page: light-dark(#ffffff, #20242c);
-  --color-subtle: light-dark(#f2f4f6, #2e343f);
-  --color-footer: light-dark(#dadada, #181b21);
+  --color-field: light-dark(#f2f4f6, #2e343f);
   --color-surface: light-dark(#ffffff, #2e343f);
-  --color-control: light-dark(#f2f4f6, #414957);
-  --color-tint: light-dark(#eaf3fe, #33466f);
-  --color-inverse: light-dark(#222222, #566072);
-  --color-on-inverse: #ffffff;
-  --color-border: light-dark(#dadada, #434b59);
-  --color-shelf: light-dark(#dadada, #363c48);
-  --color-skeleton: light-dark(#dadada, #3a414e);
-  --color-toggle-track: light-dark(#dadada, #14171c);
-  --color-toggle-thumb: light-dark(#ffffff, #566072);
+  --color-surface-field: light-dark(#f2f4f6, #404a5a);
+  --color-expanded: light-dark(#eef4ff, #2a3444);
+  --color-footer: light-dark(#e9edf3, #1a2130);
+  --color-inverse: light-dark(#222222, #f2f4f6);
+  --color-on-inverse: light-dark(#ffffff, #20242c);
 
-  --color-header: var(--color-page);
-  --color-header-scrolled: var(--color-subtle);
-  --color-field: var(--color-subtle);
-  --color-field-scrolled: light-dark(#ffffff, #414957);
+  --color-border: light-dark(#e3e6ea, #39404c);
+  --color-control-border: light-dark(#c9ced6, #566072);
+
+  --color-shelf-wall: light-dark(#eaf3fe, #272f3d);
+  --color-shelf-floor: light-dark(#d3e3fb, #323d50);
+  --color-skeleton: light-dark(#e5e8ec, #3a4350);
+  --color-skeleton-book: light-dark(#cddcf5, #3f4b60);
 
   --font-family: 'Noto Sans KR Variable', 'Noto Sans KR', sans-serif;
-  --font-title-1: 700 1.5rem / 1.5 var(--font-family);
+  --font-display-1: 900 4rem / 1.2 var(--font-family);
+  --font-display-2: 900 3.5rem / 1.2 var(--font-family);
+  --font-display-3: 900 2.75rem / 1.2 var(--font-family);
+  --font-title-1: 700 1.625rem / 1.5 var(--font-family);
   --font-title-2: 700 1.375rem / 1.5 var(--font-family);
-  --font-title-3: 700 1.125rem / 1.5 var(--font-family);
-  --font-body-1: 500 1.25rem / 1.5 var(--font-family);
-  --font-caption: 500 1rem / 1.5 var(--font-family);
-  --font-body-2: 500 max(0.875rem, 13px) / 1.5 var(--font-family);
-  --font-body-2-bold: 700 max(0.875rem, 13px) / 1.5 var(--font-family);
+  --font-title-3: 700 1.25rem / 1.5 var(--font-family);
+  --font-body-1: 500 1rem / 1.5 var(--font-family);
+  --font-body-1-bold: 700 1rem / 1.5 var(--font-family);
+  --font-body-2: 500 0.9375rem / 1.5 var(--font-family);
+  --font-caption: 500 0.875rem / 1.5 var(--font-family);
+  --font-caption-bold: 700 0.875rem / 1.5 var(--font-family);
+  --letter-spacing-display: -0.045em;
 
-  --header-height: 4.25rem;
+  --header-height: 4rem;
   --touch-size: 2.75rem;
-  --page-gutter: max(4rem, calc((100% - 82rem) / 2));
+  --page-gutter: max(2.5rem, calc((100% - 75rem) / 2));
   --space-4: 0.25rem;
   --space-8: 0.5rem;
   --space-12: 0.75rem;
@@ -53,8 +55,8 @@
   --space-48: 3rem;
 
   --radius-small: 6px;
-  --radius-medium: 12px;
-  --radius-large: 24px;
+  --radius-medium: 8px;
+  --radius-large: 16px;
   --radius-full: 999px;
 
   --shadow-popup:
@@ -75,14 +77,21 @@
   }
 }
 
-@media (width < 75rem) {
+@media (width < 60rem) {
   :root {
-    --page-gutter: var(--space-32);
+    --page-gutter: 2rem;
   }
 }
 
 @media (width < 48rem) {
   :root {
+    --font-display-1: 900 2.375rem / 1.2 var(--font-family);
+    --font-display-2: 900 2rem / 1.2 var(--font-family);
+    --font-display-3: 900 1.875rem / 1.2 var(--font-family);
+    --font-title-1: 700 1.375rem / 1.5 var(--font-family);
+    --font-title-2: 700 1.0625rem / 1.5 var(--font-family);
+    --font-title-3: 700 1.125rem / 1.5 var(--font-family);
+
     --page-gutter: 1.25rem;
   }
 }

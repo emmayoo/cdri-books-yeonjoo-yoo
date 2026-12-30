@@ -28,7 +28,7 @@ test('주 메뉴로 도서 검색과 내가 찜한 책 화면을 오간다', asy
   expect(favoritesLink).toHaveAttribute('aria-current', 'page')
   expect(searchLink).not.toHaveAttribute('aria-current')
 
-  await user.click(screen.getByRole('link', { name: '책 찾으러 가기' }))
+  await user.click(searchLink)
 
   expect(searchLink).toHaveAttribute('aria-current', 'page')
 })

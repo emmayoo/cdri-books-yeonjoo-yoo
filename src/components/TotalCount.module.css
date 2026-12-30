@@ -1,11 +1,7 @@
-.total {
-  color: var(--color-text);
-  font: var(--font-caption);
-}
-
 .count {
   display: inline-block;
-  margin-left: var(--space-8);
+  margin-left: 0.375rem;
+  font-weight: 500;
 }
 
 .number {

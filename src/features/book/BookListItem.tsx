@@ -1,4 +1,4 @@
-import { useId, type AnimationEvent, type ReactNode } from 'react'
+import { useId, useState, type AnimationEvent, type ReactNode } from 'react'
 import { Button } from '@/components/Button'
 import { ButtonLink } from '@/components/ButtonLink'
 import { ChevronDownIcon } from '@/components/icons'
@@ -33,19 +33,38 @@ export function BookListItem({
   )
   const toggleBook = useExpandedBookStore((state) => state.toggleBook)
   const detailId = useId()
+  const [hasToggled, setHasToggled] = useState(false)
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLLIElement>) => {
-    if (event.target === event.currentTarget) onLeave?.(event.currentTarget)
+    if (event.target !== event.currentTarget) return
+
+    setHasToggled(false)
+    if (isLeaving) onLeave?.(event.currentTarget)
+  }
+
+  const handleToggle = () => {
+    setHasToggled(true)
+    toggleBook(expandedId)
+  }
+
+  const getClassName = () => {
+    const classNames = [styles.item]
+
+    if (isExpanded) classNames.push(styles.expanded)
+    if (isLeaving) classNames.push(styles.leaving)
+    else if (hasToggled && isExpanded) classNames.push(styles.expanding)
+
+    return classNames.join(' ')
   }
 
   return (
-    <li
-      className={`${styles.item} ${isLeaving ? styles.leaving : ''}`}
-      onAnimationEnd={handleAnimationEnd}
-    >
+    <li className={getClassName()} onAnimationEnd={handleAnimationEnd}>
       <div className={styles.media}>
         <div className={styles.cover}>
-          <BookCover title={book.title} url={book.thumbnailUrl} />
+          <BookCover
+            title={book.title}
+            url={isExpanded ? book.coverUrl : book.thumbnailUrl}
+          />
         </div>
         <div className={styles.favorite}>{favoriteButton}</div>
       </div>
@@ -56,10 +75,7 @@ export function BookListItem({
           <li>{book.publisher || EMPTY_TEXT}</li>
           <li>{formatYearMonth(book.publishedDate, language)}</li>
         </ul>
-        <div
-          id={detailId}
-          className={`${styles.detail} ${isExpanded ? styles.expanded : ''}`}
-        >
+        <div id={detailId} hidden={!isExpanded} className={styles.detail}>
           <h4 className={styles.detailTitle}>{messages.book.introduction}</h4>
           <p>{book.contents || messages.book.noIntroduction}</p>
         </div>
@@ -78,21 +94,25 @@ export function BookListItem({
               to={book.detailUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={messages.book.purchaseLabel(book.title)}
+              aria-label={messages.book.purchaseLabel(
+                book.title,
+                messages.book.purchase,
+              )}
+              className={styles.purchase}
             >
               {messages.book.purchase}
             </ButtonLink>
           )}
           <Button
-            variant="surface"
+            variant="outline"
             aria-label={messages.book.detailLabel(book.title)}
             aria-expanded={isExpanded}
             aria-controls={detailId}
             className={styles.toggle}
-            onClick={() => toggleBook(expandedId)}
+            onClick={handleToggle}
           >
             {messages.book.detail}
-            <ChevronDownIcon size={16} />
+            <ChevronDownIcon size={18} />
           </Button>
         </div>
       </div>

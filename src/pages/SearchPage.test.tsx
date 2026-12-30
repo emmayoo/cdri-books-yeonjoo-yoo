@@ -102,8 +102,7 @@ describe('SearchPage', () => {
     ).toHaveAttribute('target', '_blank')
   })
 
-  test('결과가 없으면 0건과 안내를 보여주고 검색어를 지울 수 있다', async () => {
-    const user = userEvent.setup()
+  test('결과가 없으면 0건과 안내를 보여주고 정렬은 숨긴다', async () => {
     mockBooks([])
     renderSearchPage('/?query=없는책')
 
@@ -111,13 +110,9 @@ describe('SearchPage', () => {
       await screen.findByText('검색된 결과가 없습니다.'),
     ).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('총 0건')
-
-    await user.click(screen.getByRole('button', { name: '검색어 지우기' }))
-
-    expect(screen.getByText('어떤 책을 찾으세요?')).toBeInTheDocument()
-    expect(screen.getByRole('combobox', { name: '도서 검색어' })).toHaveValue(
-      '',
-    )
+    expect(
+      screen.queryByRole('radio', { name: '최신순' }),
+    ).not.toBeInTheDocument()
   })
 
   test('한글을 조합하는 중에 누른 Enter로는 검색하지 않는다', async () => {
@@ -252,7 +247,7 @@ describe('SearchPage', () => {
     expect(results.getByText('13,410원')).toBeInTheDocument()
   })
 
-  test('책장에서 다음 책을 고르면 그 책을 구매할 수 있다', async () => {
+  test('책장에서 다음 책을 고르면 그 책의 가격과 구매 링크를 보여준다', async () => {
     const user = userEvent.setup()
     mockBooks(['조용한 등대지기', '해녀의 달력'])
     renderSearchPage('/?query=바다')
@@ -264,7 +259,7 @@ describe('SearchPage', () => {
     await user.click(bookshelf.getByRole('button', { name: '다음 책' }))
 
     expect(
-      bookshelf.getByRole('link', { name: /해녀의 달력 구매하기/ }),
+      bookshelf.getByRole('link', { name: /해녀의 달력 13,410원 구매하기/ }),
     ).toBeInTheDocument()
   })
 

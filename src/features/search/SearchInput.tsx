@@ -5,7 +5,6 @@ import {
   type KeyboardEvent,
   type SubmitEvent,
 } from 'react'
-import { Chip } from '@/components/Chip'
 import { SearchIcon } from '@/components/icons'
 import { TextField } from '@/components/TextField'
 import { useDismiss } from '@/hooks/useDismiss'
@@ -131,13 +130,11 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
     <div ref={containerRef} className={styles.container}>
       <form className={styles.form} onSubmit={handleSubmit}>
         <span className={styles.icon}>
-          <SearchIcon />
+          <SearchIcon size={20} />
         </span>
         {hasBadge && (
           <span className={styles.badge}>
-            <Chip variant="tint">
-              {targetLabel}: {term.query}
-            </Chip>
+            {targetLabel}: {term.query}
           </span>
         )}
         <TextField

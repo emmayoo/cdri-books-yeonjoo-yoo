@@ -13,7 +13,10 @@ interface SearchSortProps {
 
 export function SearchSort({ condition, onSortChange }: SearchSortProps) {
   const { messages } = useLanguage()
-  const { data } = useInfiniteQuery(bookQueries.search(condition))
+  const { data } = useInfiniteQuery({
+    ...bookQueries.search(condition),
+    enabled: false,
+  })
 
   if (data?.books.length === 0) return null
 

@@ -6,11 +6,17 @@
 
 .title {
   color: var(--color-text-secondary);
-  font: var(--font-body-2-bold);
+  font: var(--font-caption-bold);
 }
 
 .clear {
   height: var(--touch-size);
   color: var(--color-text-secondary);
-  font: var(--font-body-2);
+  font: var(--font-caption);
+}
+
+@media (hover: hover) {
+  .clear:hover {
+    color: var(--color-link);
+  }
 }

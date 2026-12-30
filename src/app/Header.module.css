@@ -1,38 +1,43 @@
 .header {
   position: sticky;
-  z-index: 25;
+  z-index: 10;
   top: 0;
   display: flex;
   align-items: center;
-  gap: var(--space-32);
+  gap: 2.5rem;
   height: var(--header-height);
-  padding: var(--space-8) var(--page-gutter) 0;
-  background: var(--color-header);
-  transition: background 0.25s;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  min-height: var(--touch-size);
-  color: var(--color-text);
-  font: var(--font-title-1);
-  white-space: nowrap;
+  padding: 0 var(--page-gutter);
+  background: var(--color-page);
+  box-shadow: 0 1px 0 var(--header-line, transparent);
+  transition: box-shadow 0.25s;
 }
 
 .settings {
   margin-left: auto;
 }
 
+@media (width < 60rem) {
+  .header {
+    gap: var(--space-32);
+  }
+}
+
 @media (width < 48rem) {
   .header {
     position: static;
+    z-index: auto;
     gap: 0;
     justify-content: center;
     height: auto;
-    padding: 1.75rem var(--page-gutter) var(--space-12);
+    padding: var(--space-12) var(--page-gutter) 0;
+    box-shadow: none;
   }
 
+  .favorites {
+    padding: 0;
+  }
+
+  .favorites > a,
   .settings {
     display: none;
   }

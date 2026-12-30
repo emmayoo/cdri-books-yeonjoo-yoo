@@ -51,9 +51,7 @@ export function TextField({
           aria-label={messages.common.clearInput(label)}
           onClick={handleClear}
         >
-          <span className={styles.clearIcon}>
-            <CloseIcon size={14} />
-          </span>
+          <CloseIcon size={20} />
         </button>
       )}
     </div>

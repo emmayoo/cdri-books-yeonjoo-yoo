@@ -45,6 +45,11 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
     onSwipe: selectBook,
   })
   const currentBook = books[currentIndex]
+  const currentPrice = currentBook?.salePrice ?? currentBook?.price ?? null
+  const purchaseText =
+    currentPrice === null
+      ? messages.book.purchase
+      : messages.book.purchaseWithPrice(formatPrice(currentPrice, language))
 
   const handleSelect = (index: number) => {
     settleBooks()
@@ -158,12 +163,11 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
                 >
                   <strong className={styles.title}>{book.title}</strong>
                   <p className={styles.authors}>
-                    {book.authors.join(', ') || book.publisher || EMPTY_TEXT}
+                    {[...book.authors, book.publisher]
+                      .filter(Boolean)
+                      .join(', ') || EMPTY_TEXT}
                   </p>
                   <p className={styles.contents}>{book.contents}</p>
-                  <p className={styles.price}>
-                    {formatPrice(book.salePrice ?? book.price, language)}
-                  </p>
                 </div>
               )
             })}
@@ -175,10 +179,14 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
               to={currentBook.detailUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={messages.book.purchaseLabel(currentBook.title)}
+              size="large"
+              aria-label={messages.book.purchaseLabel(
+                currentBook.title,
+                purchaseText,
+              )}
               className={styles.purchase}
             >
-              {messages.book.purchase}
+              {purchaseText}
             </ButtonLink>
           )}
           {renderFavoriteButton(currentBook)}

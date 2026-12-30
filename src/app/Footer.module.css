@@ -1,33 +1,32 @@
 .footer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding: var(--space-24) var(--page-gutter);
+  align-items: center;
+  gap: 0.875rem;
+  height: 4rem;
+  padding: 0 var(--page-gutter);
   background: var(--color-footer);
 }
 
 .logo {
-  color: var(--color-title);
-  font: var(--font-title-3);
+  font: 800 0.875rem / 1.5 var(--font-family);
 }
 
 .description {
-  margin-top: var(--space-8);
-  font: var(--font-body-2);
-}
-
-.nav {
-  display: flex;
-  gap: var(--space-32);
+  color: var(--color-text-secondary);
+  font: var(--font-caption);
+  font-size: 0.75rem;
 }
 
 .link {
-  display: flex;
-  align-items: center;
-  height: var(--touch-size);
-  font: var(--font-body-2-bold);
+  margin-left: auto;
+  font: var(--font-caption-bold);
+  line-height: var(--touch-size);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-link);
+  }
 }
 
 @media (width < 48rem) {

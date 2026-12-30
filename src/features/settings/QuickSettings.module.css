@@ -1,6 +1,6 @@
 .settings {
   display: flex;
-  gap: var(--space-8);
+  margin-right: calc(var(--space-12) * -1);
 }
 
 .button {
@@ -8,10 +8,9 @@
   place-items: center;
   width: var(--touch-size);
   height: var(--touch-size);
-  border-radius: var(--radius-full);
-  background: var(--color-field);
-  font: var(--font-body-2-bold);
-  transition: background 0.25s;
+  border-radius: var(--radius-small);
+  font: var(--font-body-2);
+  font-weight: 700;
 }
 
 @media (hover: hover) {

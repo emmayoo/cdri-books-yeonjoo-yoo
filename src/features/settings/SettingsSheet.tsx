@@ -40,7 +40,7 @@ export function SettingsSheet({ onClose }: SettingsSheetProps) {
         className={styles.sheet}
         aria-label={messages.settings.title}
       >
-        <h2>{messages.settings.title}</h2>
+        <h2 className={styles.title}>{messages.settings.title}</h2>
         <SegmentedControl
           variant="block"
           label={messages.settings.theme}

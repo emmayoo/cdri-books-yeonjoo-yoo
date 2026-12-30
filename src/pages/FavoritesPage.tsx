@@ -1,4 +1,4 @@
-import { ButtonLink } from '@/components/ButtonLink'
+import { EmptyMessage } from '@/components/EmptyMessage'
 import { TotalCount } from '@/components/TotalCount'
 import { FavoriteList } from '@/features/favorites/FavoriteList'
 import { useFavoriteStore } from '@/features/favorites/useFavoriteStore'
@@ -13,20 +13,14 @@ export function FavoritesPage() {
     <>
       <title>{`${messages.favorites.title} | CERTICOS BOOKS`}</title>
       <div className={styles.heading}>
-        <h1>{messages.favorites.title}</h1>
-        <p>
+        <h1 className={styles.title}>{messages.favorites.title}</h1>
+        <p className={styles.summary}>
           <TotalCount label={messages.favorites.summary} count={books.length} />
         </p>
       </div>
       <FavoriteList books={books} />
       {books.length === 0 && (
-        <div className={styles.empty}>
-          <p>{messages.favorites.emptyTitle}</p>
-          <p>{messages.favorites.emptyDescription}</p>
-          <ButtonLink to="/" size="large" className={styles.searchLink}>
-            {messages.favorites.findBooks}
-          </ButtonLink>
-        </div>
+        <EmptyMessage title={messages.favorites.emptyTitle} />
       )}
     </>
   )

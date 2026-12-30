@@ -23,12 +23,12 @@ export function SearchMore({ status, error, onLoadMore }: SearchMoreProps) {
     case 'error':
       return (
         <div role="alert" className={styles.error}>
-          <p>
-            <strong className={styles.title}>
-              {messages.search.moreErrorTitle}
-            </strong>{' '}
-            {reason && messages.error.reasons[reason]}
-          </p>
+          <div>
+            <p className={styles.title}>{messages.search.moreErrorTitle}</p>
+            <p className={styles.reason}>
+              {reason && messages.error.reasons[reason]}
+            </p>
+          </div>
           {reason && isRetryable(reason) && (
             <Button onClick={onLoadMore}>{messages.search.retry}</Button>
           )}

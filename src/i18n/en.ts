@@ -12,7 +12,6 @@ export const en: Messages = {
   },
   navigation: {
     main: 'Main menu',
-    footer: 'Footer menu',
     search: { label: 'Search', shortLabel: 'Search' },
     favorites: { label: 'Favorites', shortLabel: 'Saved' },
     dataSource: 'Book data is provided by the Kakao Book Search API.',
@@ -20,7 +19,9 @@ export const en: Messages = {
   book: {
     cover: (title) => `Cover of ${title}`,
     purchase: 'Buy',
-    purchaseLabel: (title) => `Buy ${title} (opens in a new window)`,
+    purchaseWithPrice: (price) => `Buy for ${price}`,
+    purchaseLabel: (title, action) =>
+      `${action}: ${title} (opens in a new window)`,
     detail: 'Details',
     detailLabel: (title) => `Details of ${title}`,
     introduction: 'About this book',
@@ -45,8 +46,6 @@ export const en: Messages = {
     idleDescription: 'Search by title, author, or publisher.',
     emptyTitle: 'No results found.',
     emptyDescription: 'Try fewer words or different spacing.',
-    tryDetail: 'Use advanced search',
-    clearQuery: 'Clear search',
     errorTitle: 'We could not load the books',
     moreErrorTitle: 'We could not load more books.',
     retry: 'Try again',
@@ -90,8 +89,6 @@ export const en: Messages = {
     removed: 'Removed from favorites',
     bookCount: (count) => `${count} books`,
     emptyTitle: 'No favorites yet.',
-    emptyDescription: 'Tap the heart on a book you like to keep it here.',
-    findBooks: 'Find books',
   },
   settings: {
     title: 'Settings',

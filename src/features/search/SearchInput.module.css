@@ -1,6 +1,6 @@
 .container {
   position: relative;
-  width: 38.75rem;
+  flex: 1;
   min-width: 0;
 }
 
@@ -8,17 +8,15 @@
   display: flex;
   align-items: center;
   gap: var(--space-12);
-  height: 3.75rem;
-  padding: 0 var(--space-8) 0 var(--space-24);
-  border-radius: var(--radius-full);
+  height: 3rem;
+  padding: 0 2px 0 var(--space-16);
+  border-radius: var(--radius-small);
   background: var(--color-field);
-  transition:
-    background 0.25s,
-    box-shadow 0.3s;
 }
 
 .form:has(input:focus) {
-  box-shadow: 0 0 0 2px var(--color-primary);
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
 }
 
 .icon {
@@ -26,20 +24,28 @@
 }
 
 .badge {
-  display: flex;
+  flex-shrink: 0;
   max-width: 65%;
+  padding: 0.3125rem 0.625rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  font: var(--font-caption-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .panel {
   position: absolute;
   z-index: 1;
-  top: calc(100% + var(--space-12));
+  top: calc(100% + var(--space-8));
   right: 0;
   left: 0;
   max-height: 60dvh;
-  padding: var(--space-16);
+  padding: var(--space-12);
   overflow-y: auto;
-  border-radius: 1.75rem;
+  border-radius: var(--radius-medium);
   background: var(--color-surface);
   box-shadow: var(--shadow-popup);
   animation: drop 0.2s ease-out;
@@ -53,17 +59,9 @@
 }
 
 @media (width < 48rem) {
-  .container {
-    width: 100%;
-  }
-
   .form {
-    height: 3.5rem;
-    padding-right: 3.5rem;
-    padding-left: 1.25rem;
-  }
-
-  .panel {
-    top: calc(100% + var(--space-8));
+    gap: 0.625rem;
+    height: 3.25rem;
+    padding-right: 3rem;
   }
 }

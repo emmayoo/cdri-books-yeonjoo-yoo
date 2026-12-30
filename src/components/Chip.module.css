@@ -1,64 +1,49 @@
 .chip {
-  --chip-height: 2.5rem;
-
   display: inline-flex;
   align-items: center;
   min-width: 0;
   max-width: 100%;
-  height: var(--chip-height);
-  border-radius: var(--radius-full);
+  height: var(--touch-size);
+  border-radius: var(--radius-small);
   font: var(--font-body-2);
 }
 
 .content {
   min-width: 0;
   height: 100%;
-  padding: 0 var(--space-16);
+  padding: 0 1.125rem;
   overflow: hidden;
   border-radius: inherit;
-  line-height: var(--chip-height);
+  line-height: var(--touch-size);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .content:has(+ .remove) {
-  padding-right: 0;
+  padding: 0 0 0 0.875rem;
 }
 
 .remove {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 2.25rem;
+  width: 2.5rem;
   height: 100%;
   border-radius: inherit;
+  color: var(--color-text-secondary);
+}
+
+.page {
+  background: var(--color-field);
 }
 
 .surface {
-  background: var(--color-subtle);
-}
-
-.control {
-  background: var(--color-control);
-}
-
-.tint {
-  background: var(--color-tint);
-  color: var(--color-link);
-}
-
-@media (pointer: coarse) {
-  .chip {
-    --chip-height: var(--touch-size);
-  }
-
-  .remove {
-    width: var(--touch-size);
-  }
+  background: var(--color-surface-field);
 }
 
 @media (hover: hover) {
-  .chip:has(button.content:hover) {
-    filter: brightness(0.95);
+  .content:hover,
+  .remove:hover {
+    color: var(--color-link);
   }
 }

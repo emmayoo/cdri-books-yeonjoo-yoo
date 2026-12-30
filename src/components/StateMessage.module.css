@@ -2,39 +2,50 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-32) var(--page-gutter);
+  padding: clamp(var(--space-32), 7dvh, 4.5rem) var(--page-gutter)
+    var(--space-48);
   text-align: center;
-  animation: rise 0.5s cubic-bezier(0.2, 0.85, 0.2, 1);
 }
 
 .title {
-  color: var(--color-title);
-  font: var(--font-title-1);
+  font: var(--font-display-2);
+  letter-spacing: var(--letter-spacing-display);
+  text-wrap: balance;
+}
+
+.idle .title {
+  font: var(--font-display-1);
 }
 
 .description {
   max-width: 32.5rem;
   margin-top: var(--space-12);
-  line-height: 1.75;
+  color: var(--color-text-secondary);
+  font-size: 1.0625rem;
   text-wrap: balance;
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.625rem;
   margin-top: var(--space-24);
 }
 
-@keyframes rise {
-  from {
-    transform: translateY(1.75rem);
-  }
+.art {
+  margin-top: auto;
 }
 
 @media (width < 48rem) {
-  .message {
-    padding-top: var(--space-32);
+  .description {
+    font: var(--font-body-2);
+  }
+
+  .art {
+    margin-bottom: calc((7rem + env(safe-area-inset-bottom)) * -1);
+    background: var(--color-shelf-floor);
+  }
+
+  .idle + .art {
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom));
   }
 }

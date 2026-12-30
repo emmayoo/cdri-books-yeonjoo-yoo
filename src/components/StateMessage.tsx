@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
-import { ShelfArt } from './ShelfArt'
+import { FallingBooks } from './FallingBooks'
 import styles from './StateMessage.module.css'
 
 interface StateMessageProps {
-  kind: 'idle' | 'empty' | 'error' | 'notFound'
+  kind: 'idle' | 'error' | 'notFound'
   title: string
   headingLevel?: 1 | 2
-  description: ReactNode
+  description: string
+  art?: ReactNode
   children?: ReactNode
 }
 
@@ -15,21 +16,22 @@ export function StateMessage({
   title,
   headingLevel = 2,
   description,
+  art = <FallingBooks />,
   children,
 }: StateMessageProps) {
   const Heading = headingLevel === 1 ? 'h1' : 'h2'
 
   return (
     <>
-      <ShelfArt kind={kind} />
       <section
-        className={styles.message}
+        className={`${styles.message} ${kind === 'idle' ? styles.idle : ''}`}
         role={kind === 'error' ? 'alert' : undefined}
       >
         <Heading className={styles.title}>{title}</Heading>
         <p className={styles.description}>{description}</p>
         {children && <div className={styles.actions}>{children}</div>}
       </section>
+      <div className={styles.art}>{art}</div>
     </>
   )
 }

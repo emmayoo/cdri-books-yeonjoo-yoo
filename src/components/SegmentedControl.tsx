@@ -1,4 +1,4 @@
-import { useId, type CSSProperties } from 'react'
+import { useId } from 'react'
 import styles from './SegmentedControl.module.css'
 
 interface SegmentedControlOption<T extends string> {
@@ -10,7 +10,7 @@ interface SegmentedControlProps<T extends string> {
   label: string
   value: T
   options: readonly SegmentedControlOption<T>[]
-  variant?: 'track' | 'block'
+  variant?: 'text' | 'block'
   onValueChange: (value: T) => void
 }
 
@@ -18,19 +18,15 @@ export function SegmentedControl<T extends string>({
   label,
   value,
   options,
-  variant = 'track',
+  variant = 'text',
   onValueChange,
 }: SegmentedControlProps<T>) {
   const name = useId()
-  const style = {
-    '--count': options.length,
-    '--index': options.findIndex((option) => option.value === value),
-  } as CSSProperties
 
   return (
-    <fieldset className={`${styles.control} ${styles[variant]}`} style={style}>
+    <fieldset className={`${styles.control} ${styles[variant]}`}>
       <legend
-        className={variant === 'track' ? 'visually-hidden' : styles.legend}
+        className={variant === 'text' ? 'visually-hidden' : styles.legend}
       >
         {label}
       </legend>

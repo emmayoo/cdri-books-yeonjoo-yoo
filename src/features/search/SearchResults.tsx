@@ -1,6 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/Button'
+import { EmptyMessage } from '@/components/EmptyMessage'
 import { StateMessage } from '@/components/StateMessage'
 import { BookListItem } from '@/features/book/BookListItem'
 import { BookListSkeleton } from '@/features/book/BookListSkeleton'
@@ -20,15 +21,13 @@ const PAGE_SIZE = 10
 interface SearchResultsProps {
   condition: BookSearchCondition
   renderFavoriteButton: (book: Book, size: 'small' | 'large') => ReactNode
-  onDetailOpen: () => void
-  onReset: () => void
+  sort: ReactNode
 }
 
 export function SearchResults({
   condition,
   renderFavoriteButton,
-  onDetailOpen,
-  onReset,
+  sort,
 }: SearchResultsProps) {
   const { messages } = useLanguage()
   const {
@@ -56,24 +55,11 @@ export function SearchResults({
   if (data?.books.length === 0) {
     return (
       <>
-        <SearchSummary totalCount={0} />
-        <StateMessage
-          kind="empty"
+        <SearchSummary totalCount={0} sort={null} />
+        <EmptyMessage
           title={messages.search.emptyTitle}
-          description={
-            <>
-              <strong className={styles.query}>{condition.query}</strong>
-              {messages.search.emptyDescription}
-            </>
-          }
-        >
-          <Button size="large" onClick={onDetailOpen}>
-            {messages.search.tryDetail}
-          </Button>
-          <Button size="large" variant="surface" onClick={onReset}>
-            {messages.search.clearQuery}
-          </Button>
-        </StateMessage>
+          description={messages.search.emptyDescription}
+        />
       </>
     )
   }
@@ -87,7 +73,7 @@ export function SearchResults({
           renderFavoriteButton={(book) => renderFavoriteButton(book, 'large')}
         />
         <section aria-label={messages.search.results}>
-          <SearchSummary totalCount={data.totalCount} />
+          <SearchSummary totalCount={data.totalCount} sort={sort} />
           <div className={styles.list}>
             <ul>
               {data.books.map((book) => (
@@ -114,24 +100,31 @@ export function SearchResults({
     const reason = getSearchErrorReason(error)
 
     return (
-      <StateMessage
-        kind="error"
-        title={messages.search.errorTitle}
-        description={messages.error.reasons[reason]}
-      >
-        {isRetryable(reason) && (
-          <Button size="large" onClick={() => refetch()}>
-            {messages.search.retry}
-          </Button>
-        )}
-      </StateMessage>
+      <>
+        {sort && <div className={styles.sort}>{sort}</div>}
+        <StateMessage
+          kind="error"
+          title={messages.search.errorTitle}
+          description={messages.error.reasons[reason]}
+        >
+          {isRetryable(reason) && (
+            <Button size="large" onClick={() => refetch()}>
+              {messages.search.retry}
+            </Button>
+          )}
+        </StateMessage>
+      </>
     )
   }
 
   return (
     <>
       <BookshelfSkeleton />
-      <p className={styles.loading}>{messages.search.loading}</p>
+      <div className={styles.loading}>
+        <p className={styles.loadingTitle}>{messages.search.loading}</p>
+        <span className={styles.line} />
+        <span className={styles.button} />
+      </div>
       <div className={styles.list}>
         <BookListSkeleton />
       </div>

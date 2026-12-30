@@ -1,7 +1,7 @@
 import styles from './Button.module.css'
 
 export interface ButtonStyleProps {
-  variant?: 'primary' | 'surface' | 'control'
+  variant?: 'primary' | 'outline'
   size?: 'medium' | 'large'
   className?: string
 }

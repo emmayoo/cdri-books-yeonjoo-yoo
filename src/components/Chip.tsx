@@ -3,15 +3,15 @@ import { CloseIcon } from './icons'
 import styles from './Chip.module.css'
 
 interface ChipProps {
-  variant?: 'surface' | 'control' | 'tint'
+  variant?: 'page' | 'surface'
   children: ReactNode
   removeLabel?: string
-  onClick?: () => void
+  onClick: () => void
   onRemove?: () => void
 }
 
 export function Chip({
-  variant = 'control',
+  variant = 'page',
   children,
   removeLabel,
   onClick,
@@ -19,13 +19,9 @@ export function Chip({
 }: ChipProps) {
   return (
     <span className={`${styles.chip} ${styles[variant]}`}>
-      {onClick ? (
-        <button type="button" className={styles.content} onClick={onClick}>
-          {children}
-        </button>
-      ) : (
-        <span className={styles.content}>{children}</span>
-      )}
+      <button type="button" className={styles.content} onClick={onClick}>
+        {children}
+      </button>
       {onRemove && (
         <button
           type="button"

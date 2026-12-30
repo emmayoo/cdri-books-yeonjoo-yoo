@@ -5,18 +5,19 @@
 }
 
 .layout[data-scrolled] {
-  --color-header: var(--color-header-scrolled);
-  --color-field: var(--color-field-scrolled);
+  --header-line: var(--color-border);
 }
 
 .main {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   outline: 0;
 }
 
 @media (width < 48rem) {
   .main {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -26,7 +27,7 @@
   top: var(--space-16);
   left: var(--space-16);
   padding: var(--space-12) var(--space-24);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-small);
   background: var(--color-inverse);
   color: var(--color-on-inverse);
 }

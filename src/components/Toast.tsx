@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { useLanguage } from '@/i18n/useLanguage'
-import { Button } from './Button'
 import { CloseIcon } from './icons'
 import styles from './Toast.module.css'
 
@@ -50,9 +49,9 @@ export function Toast({
         <strong className={styles.title}>{title}</strong>
         {message}
       </p>
-      <Button variant="surface" className={styles.action} onClick={onAction}>
+      <button type="button" className={styles.action} onClick={onAction}>
         {actionLabel}
-      </Button>
+      </button>
       <button
         type="button"
         className={styles.close}

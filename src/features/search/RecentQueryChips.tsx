@@ -17,9 +17,7 @@ export function RecentQueryChips({ onSelect }: RecentQueryChipsProps) {
     <ul className={styles.chips} aria-label={messages.recentSearch.queries}>
       {queries.map((query) => (
         <li key={query} className={styles.item}>
-          <Chip variant="surface" onClick={() => onSelect(query)}>
-            {query}
-          </Chip>
+          <Chip onClick={() => onSelect(query)}>{query}</Chip>
         </li>
       ))}
     </ul>

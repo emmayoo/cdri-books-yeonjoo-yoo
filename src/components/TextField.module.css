@@ -17,7 +17,7 @@
 }
 
 .input::placeholder {
-  color: var(--color-placeholder);
+  color: var(--color-text-secondary);
   opacity: 1;
 }
 
@@ -27,15 +27,6 @@
   place-items: center;
   width: var(--touch-size);
   height: var(--touch-size);
-}
-
-.clearIcon {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: var(--radius-full);
-  background: var(--color-border);
 }
 
 /* iOS는 키보드가 올라올 때 커서 위치를 갱신하지 않아, 잠시 숨겼다가 다시 계산하게 함 */

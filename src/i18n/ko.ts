@@ -10,7 +10,6 @@ export const ko = {
   },
   navigation: {
     main: '주 메뉴',
-    footer: '하단 메뉴',
     search: { label: '도서 검색', shortLabel: '검색' },
     favorites: { label: '내가 찜한 책', shortLabel: '찜' },
     dataSource: '책 정보는 카카오 책 검색 API에서 제공합니다.',
@@ -18,7 +17,9 @@ export const ko = {
   book: {
     cover: (title: string) => `${title} 표지`,
     purchase: '구매하기',
-    purchaseLabel: (title: string) => `${title} 구매하기 (새 창)`,
+    purchaseWithPrice: (price: string) => `${price} 구매하기`,
+    purchaseLabel: (title: string, action: string) =>
+      `${title} ${action} (새 창)`,
     detail: '상세보기',
     detailLabel: (title: string) => `${title} 상세보기`,
     introduction: '책 소개',
@@ -43,8 +44,6 @@ export const ko = {
     idleDescription: '제목, 저자, 출판사로 검색할 수 있어요.',
     emptyTitle: '검색된 결과가 없습니다.',
     emptyDescription: '단어를 줄이거나 띄어쓰기를 바꿔서 다시 찾아 보세요.',
-    tryDetail: '상세검색으로 찾기',
-    clearQuery: '검색어 지우기',
     errorTitle: '책을 불러오지 못했어요',
     moreErrorTitle: '다음 책을 불러오지 못했어요.',
     retry: '다시 시도',
@@ -88,8 +87,6 @@ export const ko = {
     removed: '찜에서 뺐어요',
     bookCount: (count: number) => `책 ${count}권`,
     emptyTitle: '찜한 책이 없습니다.',
-    emptyDescription: '마음에 드는 책의 하트를 누르면 여기에 모입니다.',
-    findBooks: '책 찾으러 가기',
   },
   settings: {
     title: '설정',

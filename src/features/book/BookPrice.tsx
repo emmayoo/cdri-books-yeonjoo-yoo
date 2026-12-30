@@ -20,15 +20,15 @@ export function BookPrice({ price, salePrice, isDetailed }: BookPriceProps) {
   }
 
   return (
-    <dl className={styles.prices}>
-      <div className={`${styles.row} ${styles.originalRow}`}>
-        <dt className={styles.label}>{messages.book.originalPrice}</dt>
-        <dd className={styles.original}>
+    <dl>
+      <div className={styles.row}>
+        <dt>{messages.book.originalPrice}</dt>
+        <dd>
           <s>{formatPrice(price, language)}</s>
         </dd>
       </div>
       <div className={styles.row}>
-        <dt className={styles.label}>{messages.book.salePrice}</dt>
+        <dt>{messages.book.salePrice}</dt>
         <dd className={styles.price}>{formatPrice(salePrice, language)}</dd>
       </div>
     </dl>

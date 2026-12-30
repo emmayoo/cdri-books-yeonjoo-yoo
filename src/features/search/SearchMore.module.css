@@ -5,16 +5,25 @@
   gap: var(--space-16);
   margin-top: var(--space-32);
   padding: var(--space-24) var(--space-32);
-  border-radius: 1.75rem;
-  background: var(--color-subtle);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-medium);
 }
 
 .title {
-  color: var(--color-title);
+  font: var(--font-title-3);
+  font-size: 1.125rem;
+}
+
+.reason {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font: var(--font-body-2);
 }
 
 .end {
-  margin-top: 2.5rem;
+  margin-top: var(--space-48);
+  color: var(--color-text-secondary);
+  font: var(--font-body-2);
   text-align: center;
 }
 
@@ -22,6 +31,11 @@
   .error {
     flex-direction: column;
     align-items: stretch;
-    padding: var(--space-24);
+    margin-top: var(--space-24);
+    padding: 1.25rem;
+  }
+
+  .end {
+    margin-top: var(--space-32);
   }
 }

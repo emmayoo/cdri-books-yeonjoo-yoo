@@ -12,17 +12,11 @@
   word-spacing: 0.055em;
 }
 
-@media (width >= 48rem) {
-  html {
-    font-size: clamp(87.5%, 62.5% + 0.3125vw, 100%);
-  }
-}
-
 body {
   min-height: 100dvh;
   background: var(--color-page);
   color: var(--color-text);
-  font: var(--font-caption);
+  font: var(--font-body-1);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -30,7 +24,6 @@ body {
 h1,
 h2,
 h3 {
-  color: var(--color-title);
   font: var(--font-title-2);
 }
 

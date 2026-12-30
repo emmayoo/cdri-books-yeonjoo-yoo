@@ -39,7 +39,7 @@ export function QuickSettings() {
         }
         onClick={handleThemeToggle}
       >
-        {isDark ? <SunIcon size={20} /> : <MoonIcon size={20} />}
+        {isDark ? <SunIcon /> : <MoonIcon />}
       </button>
     </div>
   )

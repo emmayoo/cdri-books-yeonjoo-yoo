@@ -11,16 +11,20 @@
   z-index: 28;
   inset: auto 0 0;
   display: grid;
-  gap: 1.75rem;
+  gap: var(--space-24);
   width: auto;
   max-width: none;
   margin: 0;
-  padding: 1.75rem var(--space-24) calc(7.75rem + env(safe-area-inset-bottom));
+  padding: 1.75rem var(--space-24) calc(7rem + env(safe-area-inset-bottom));
   border: 0;
-  border-radius: 2rem 2rem 0 0;
+  border-radius: var(--radius-large) var(--radius-large) 0 0;
   background: var(--color-surface);
   color: inherit;
   animation: rise 0.35s cubic-bezier(0.2, 0.85, 0.2, 1);
+}
+
+.title {
+  font-size: 1.375rem;
 }
 
 .about {
@@ -30,7 +34,9 @@
   gap: var(--space-16);
   padding-top: var(--space-12);
   border-top: 1px solid var(--color-border);
-  font: var(--font-body-2);
+  color: var(--color-text-secondary);
+  font: var(--font-caption);
+  font-size: 0.75rem;
 }
 
 .repository {
@@ -38,7 +44,8 @@
   flex-shrink: 0;
   align-items: center;
   height: var(--touch-size);
-  font: var(--font-body-2-bold);
+  color: var(--color-text);
+  font: var(--font-caption-bold);
 }
 
 :global(body):has(.sheet) {

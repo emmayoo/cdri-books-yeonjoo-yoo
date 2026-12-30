@@ -3,31 +3,32 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  border-radius: var(--radius-full);
-  background: var(--color-surface);
-  color: var(--color-heart);
-  box-shadow: 0 4px 12px rgb(26 30 39 / 0.16);
   transition: color 0.2s;
 }
 
-.button[aria-pressed='true'] {
-  color: var(--color-danger);
-}
-
 .small {
-  width: 2.375rem;
-  height: 2.375rem;
+  width: var(--favorite-size, 2.25rem);
+  height: var(--favorite-size, 2.25rem);
+  border-radius: var(--radius-small) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
 }
 
 .small::after {
   position: absolute;
-  inset: min(-0.25rem, calc((100% - var(--touch-size)) / 2));
+  inset: min(0px, calc((100% - var(--touch-size)) / 2));
   content: '';
 }
 
 .large {
-  width: 3.375rem;
-  height: 3.375rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-small);
+}
+
+.button[aria-pressed='true'] {
+  color: var(--color-danger);
 }
 
 .popping {
@@ -37,6 +38,13 @@
 @media (hover: hover) {
   .button:hover {
     color: var(--color-danger);
+  }
+}
+
+@media (width < 48rem) {
+  .large {
+    width: 3.375rem;
+    height: 3.375rem;
   }
 }
 

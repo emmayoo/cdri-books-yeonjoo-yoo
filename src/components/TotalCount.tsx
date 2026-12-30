@@ -11,7 +11,7 @@ export function TotalCount({ label, count }: TotalCountProps) {
   const { messages } = useLanguage()
 
   return (
-    <span className={styles.total}>
+    <span>
       {label}
       <span className={styles.count}>
         {messages.common.totalPrefix}

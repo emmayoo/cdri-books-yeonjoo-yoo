@@ -2,7 +2,7 @@
   position: relative;
   z-index: 20;
   display: flex;
-  gap: var(--space-12);
+  gap: var(--space-8);
 }
 
 @media (width < 48rem) {

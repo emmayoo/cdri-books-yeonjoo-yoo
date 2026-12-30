@@ -47,7 +47,7 @@ export function Select<T extends string>({
         ))}
       </select>
       <span className={styles.icon}>
-        <ChevronDownIcon size={16} />
+        <ChevronDownIcon size={18} />
       </span>
     </span>
   )
