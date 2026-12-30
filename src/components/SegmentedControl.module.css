@@ -22,9 +22,11 @@
 }
 
 .text .option {
+  min-width: var(--touch-size);
   color: var(--color-text-secondary);
   font: var(--font-body-1);
   line-height: var(--touch-size);
+  text-align: end;
   white-space: nowrap;
 }
 

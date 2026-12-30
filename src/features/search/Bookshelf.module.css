@@ -155,6 +155,12 @@
   background: linear-gradient(rgb(0 0 0 / 0.35) 0 0), var(--cover-color);
 }
 
+.control,
+.rotation,
+.actions :is(a, button) {
+  scroll-margin-top: 9.5rem;
+}
+
 .control {
   position: absolute;
   z-index: 30;

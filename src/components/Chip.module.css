@@ -27,7 +27,7 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 2.5rem;
+  width: var(--touch-size);
   height: 100%;
   border-radius: inherit;
   color: var(--color-text-secondary);
