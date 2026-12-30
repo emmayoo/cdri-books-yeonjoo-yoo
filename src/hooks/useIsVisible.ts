@@ -7,7 +7,7 @@ export function useIsVisible(ref: RefObject<HTMLElement | null>): boolean {
     if (!ref.current) return
 
     const observer = new IntersectionObserver((entries) => {
-      setIsVisible(entries.some((entry) => entry.isIntersecting))
+      setIsVisible(entries.at(-1)?.isIntersecting ?? false)
     })
 
     observer.observe(ref.current)

@@ -1,3 +1,4 @@
+import { getProperty } from '@/utils/getProperty'
 import { BookApiError, getErrorReason } from './BookApiError'
 import type { KakaoBookDocument, KakaoSearchResponse } from './kakaoTypes'
 import { toBook } from './toBook'
@@ -14,12 +15,14 @@ interface FetchBooksParams extends BookSearchCondition {
 function isKakaoBookResponse(
   data: unknown,
 ): data is KakaoSearchResponse<KakaoBookDocument> {
+  const meta = getProperty(data, 'meta')
+  const documents = getProperty(data, 'documents')
+
   return (
-    typeof data === 'object' &&
-    data !== null &&
-    'meta' in data &&
-    'documents' in data &&
-    Array.isArray(data.documents)
+    typeof getProperty(meta, 'total_count') === 'number' &&
+    typeof getProperty(meta, 'is_end') === 'boolean' &&
+    Array.isArray(documents) &&
+    documents.every((item) => typeof item === 'object' && item !== null)
   )
 }
 
@@ -44,6 +47,20 @@ async function requestBooks(
   }
 }
 
+async function readBody(
+  response: Response,
+  signal: AbortSignal,
+): Promise<unknown> {
+  try {
+    return await response.json()
+  } catch (error) {
+    if (signal.aborted) throw error
+    if (!response.ok || error instanceof SyntaxError) return null
+
+    throw new BookApiError('network')
+  }
+}
+
 export async function fetchBooks(
   { query, sort, target, page, size = DEFAULT_SIZE }: FetchBooksParams,
   signal: AbortSignal,
@@ -58,7 +75,7 @@ export async function fetchBooks(
   if (target) params.set('target', target)
 
   const response = await requestBooks(params, signal)
-  const data: unknown = await response.json().catch(() => null)
+  const data = await readBody(response, signal)
 
   if (!response.ok) {
     throw new BookApiError(getErrorReason(response.status, getErrorCode(data)))

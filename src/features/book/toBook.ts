@@ -43,9 +43,9 @@ export function toBook(kakaoBook: KakaoBookDocument): Book {
     publishedDate: toDate(kakaoBook.datetime),
     price: typeof price === 'number' ? price : null,
     salePrice: isDiscounted ? salePrice : null,
-    thumbnailUrl: kakaoBook.thumbnail || null,
+    thumbnailUrl: toText(kakaoBook.thumbnail) || null,
     coverUrl: getCoverUrl(toText(kakaoBook.thumbnail)),
     detailUrl: isHttpUrl(kakaoBook.url) ? kakaoBook.url : null,
-    status: kakaoBook.status,
+    status: toText(kakaoBook.status),
   }
 }
