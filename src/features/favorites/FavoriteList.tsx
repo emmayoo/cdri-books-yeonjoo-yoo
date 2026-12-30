@@ -32,7 +32,9 @@ export function FavoriteList({ books }: FavoriteListProps) {
 
   const handleLeave = (bookId: string, item: HTMLLIElement) => {
     focusNextFavorite(item)
-    setDisplayedBooks(displayedBooks.filter(({ id }) => id !== bookId))
+    setDisplayedBooks((currentBooks) =>
+      currentBooks.filter(({ id }) => id !== bookId),
+    )
   }
 
   if (displayedBooks.length === 0) return null

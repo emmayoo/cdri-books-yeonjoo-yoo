@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, expect, test } from 'vitest'
@@ -39,4 +39,37 @@ test('찜을 해제하면 목록이 비고 실행 취소로 되돌린다', async
 
   expect(favoriteButton).toHaveAttribute('aria-pressed', 'true')
   expect(screen.queryByText('찜한 책이 없습니다.')).not.toBeInTheDocument()
+})
+
+// jsdom에는 AnimationEvent가 없어 React가 webkitAnimationEnd를 기다림
+const ANIMATION_END = 'webkitAnimationEnd'
+
+test('여러 권의 해제 애니메이션이 동시에 끝나도 모두 목록에서 뺀다', () => {
+  const books = ['1', '2', '3'].map((isbn) =>
+    toBook(createKakaoBook({ isbn, title: `${isbn}번째 책` })),
+  )
+
+  useFavoriteStore.setState({ books })
+  render(
+    <MemoryRouter>
+      <FavoritesPage />
+    </MemoryRouter>,
+  )
+
+  const leavingItems = ['1번째 책', '2번째 책'].map((name) =>
+    screen.getByRole('heading', { name }).closest('li'),
+  )
+
+  act(() => useFavoriteStore.setState({ books: books.slice(2) }))
+  act(() => {
+    for (const item of leavingItems) {
+      item?.dispatchEvent(new Event(ANIMATION_END, { bubbles: true }))
+    }
+  })
+
+  expect(
+    screen
+      .getAllByRole('heading', { level: 3 })
+      .map((item) => item.textContent),
+  ).toEqual(['3번째 책'])
 })
