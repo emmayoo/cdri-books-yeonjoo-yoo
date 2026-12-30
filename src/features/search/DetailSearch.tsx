@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { SlidersIcon } from '@/components/icons'
 import { useDismiss } from '@/hooks/useDismiss'
 import { useLanguage } from '@/i18n/useLanguage'
@@ -8,29 +8,23 @@ import type { DetailSearchTerm, SearchTerm } from './searchTargets'
 
 interface DetailSearchProps {
   term: SearchTerm
-  isOpen: boolean
-  onOpenChange: (isOpen: boolean) => void
   onSearch: (term: DetailSearchTerm) => void
 }
 
-export function DetailSearch({
-  term,
-  isOpen,
-  onOpenChange,
-  onSearch,
-}: DetailSearchProps) {
+export function DetailSearch({ term, onSearch }: DetailSearchProps) {
   const { messages } = useLanguage()
+  const [isOpen, setIsOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
   const close = () => {
     toggleRef.current?.focus()
-    onOpenChange(false)
+    setIsOpen(false)
   }
 
   useDismiss(containerRef, isOpen, (isEscape) => {
     if (isEscape) close()
-    else onOpenChange(false)
+    else setIsOpen(false)
   })
 
   const handleSearch = (nextTerm: DetailSearchTerm) => {
@@ -46,7 +40,7 @@ export function DetailSearch({
         className={styles.toggle}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        onClick={() => onOpenChange(!isOpen)}
+        onClick={() => setIsOpen(!isOpen)}
       >
         <span className={styles.label}>{messages.detailSearch.title}</span>
         <span className={styles.icon}>

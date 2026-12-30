@@ -6,19 +6,11 @@ import type { DetailSearchTerm, SearchTerm } from './searchTargets'
 
 interface SearchBarProps {
   term: SearchTerm
-  isDetailOpen: boolean
-  onDetailOpenChange: (isOpen: boolean) => void
   onSearch: (term: SearchTerm) => void
   onReset: () => void
 }
 
-export function SearchBar({
-  term,
-  isDetailOpen,
-  onDetailOpenChange,
-  onSearch,
-  onReset,
-}: SearchBarProps) {
+export function SearchBar({ term, onSearch, onReset }: SearchBarProps) {
   const [detailSearchCount, setDetailSearchCount] = useState(0)
 
   const handleDetailSearch = (nextTerm: DetailSearchTerm) => {
@@ -35,12 +27,7 @@ export function SearchBar({
         onSearch={onSearch}
         onReset={onReset}
       />
-      <DetailSearch
-        term={term}
-        isOpen={isDetailOpen}
-        onOpenChange={onDetailOpenChange}
-        onSearch={handleDetailSearch}
-      />
+      <DetailSearch term={term} onSearch={handleDetailSearch} />
     </search>
   )
 }

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useSearchParams } from 'react-router'
 import { StateMessage } from '@/components/StateMessage'
 import type { BookSearchCondition, BookSort } from '@/features/book/types'
@@ -24,7 +24,6 @@ const MOBILE_QUERY = '(width < 48rem)'
 export function SearchPage() {
   const { messages } = useLanguage()
   const [searchParams, setSearchParams] = useSearchParams()
-  const [isDetailOpen, setIsDetailOpen] = useState(false)
   const searchBarRef = useRef<HTMLDivElement>(null)
   const isMobile = useMediaQuery(MOBILE_QUERY)
   const saveSearch = useRecentSearchStore((state) => state.saveSearch)
@@ -75,8 +74,6 @@ export function SearchPage() {
         <div ref={searchBarRef} className={styles.searchBar}>
           <SearchBar
             term={{ query, target }}
-            isDetailOpen={isDetailOpen}
-            onDetailOpenChange={setIsDetailOpen}
             onSearch={handleSearch}
             onReset={handleReset}
           />
