@@ -723,6 +723,37 @@ describe('SearchPage', () => {
     expect(screen.getByRole('region', { name: '책장' })).toBeInTheDocument()
   })
 
+  test('마지막 책을 보다가 정렬을 바꿔 책이 줄어도 책장을 보여준다', async () => {
+    const user = userEvent.setup()
+
+    server.use(
+      http.get('/api/books', ({ request }) => {
+        const sort = new URL(request.url).searchParams.get('sort')
+        const isbns = sort === 'latest' ? ['1', '2', '2'] : ['1', '2', '3']
+
+        return HttpResponse.json({
+          meta: { total_count: 3, pageable_count: 3, is_end: true },
+          documents: isbns.map((isbn) =>
+            createKakaoBook({ title: `${isbn}번째 책`, isbn }),
+          ),
+        })
+      }),
+    )
+    renderSearchPage('/?query=바다')
+
+    await user.click(await screen.findByRole('button', { name: '이전 책' }))
+    await user.click(screen.getByRole('radio', { name: '최신순' }))
+    await waitFor(() =>
+      expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2),
+    )
+
+    expect(
+      within(screen.getByRole('region', { name: '책장' })).getByRole('button', {
+        name: '2번째 책 찜하기',
+      }),
+    ).toBeInTheDocument()
+  })
+
   describe('추천을 받은 뒤 검색어를 바꾸면', () => {
     const TITLES: Record<string, string[]> = {
       바다: ['바다의 문법', '바다 우체국'],

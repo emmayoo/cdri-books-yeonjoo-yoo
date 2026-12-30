@@ -33,7 +33,7 @@
   left: auto;
   width: 27.5rem;
   max-width: none;
-  max-height: calc(100dvh - 8.75rem);
+  max-height: max(12rem, calc(100dvh - 8.75rem));
   margin: 0;
   padding: 0;
   overflow-y: auto;
@@ -90,6 +90,9 @@
   .dialog {
     left: 0;
     width: auto;
-    max-height: calc(100dvh - 13.75rem - env(safe-area-inset-bottom));
+    max-height: max(
+      12rem,
+      calc(100dvh - 13.75rem - env(safe-area-inset-bottom))
+    );
   }
 }
