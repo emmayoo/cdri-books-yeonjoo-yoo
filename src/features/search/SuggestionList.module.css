@@ -6,6 +6,7 @@
   height: 4.75rem;
   padding: 0 var(--space-12);
   border-radius: var(--radius-small);
+  scroll-margin-block: var(--space-12);
   text-align: left;
 }
 

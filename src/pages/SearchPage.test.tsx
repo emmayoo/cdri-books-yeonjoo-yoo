@@ -608,6 +608,25 @@ describe('SearchPage', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 
+  test('방향키로 고른 추천 도서가 보이게 목록을 스크롤한다', async () => {
+    const user = userEvent.setup()
+    const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView')
+
+    mockBooks(['바다의 문법', '바다 우체국'])
+    renderSearchPage()
+
+    await user.type(
+      screen.getByRole('combobox', { name: '도서 검색어' }),
+      '바다',
+    )
+    await screen.findByRole('option', { name: /바다 우체국/ })
+    await user.keyboard('{ArrowDown}{ArrowDown}')
+
+    expect(scrollIntoView.mock.contexts.at(-1)).toBe(
+      screen.getByRole('option', { selected: true }),
+    )
+  })
+
   test('추천은 입력이 멈춘 뒤 한 번만 요청하고, 한글 조합 중 방향키는 무시한다', async () => {
     const user = userEvent.setup()
     const requests: (string | null)[] = []

@@ -113,6 +113,12 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
     event.preventDefault()
 
     setActiveBookId(nextBook?.id ?? null)
+
+    if (nextBook) {
+      document
+        .getElementById(`${listboxId}-${nextBook.id}`)
+        ?.scrollIntoView({ block: 'nearest' })
+    }
   }
 
   const handleRemove = (recentQuery: string) => {

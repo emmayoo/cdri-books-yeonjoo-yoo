@@ -3,6 +3,8 @@ import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { server } from './server'
 
+Element.prototype.scrollIntoView = vi.fn()
+
 vi.stubGlobal('scrollTo', vi.fn())
 vi.stubGlobal(
   'matchMedia',
