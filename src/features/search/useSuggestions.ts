@@ -6,12 +6,26 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 const MIN_QUERY_LENGTH = 2
 const DEBOUNCE_DELAY = 300
 
-export function useSuggestions(query: string, isActive: boolean): Book[] {
+interface UseSuggestionsParams {
+  query: string
+  appliedQuery: string
+  isOpen: boolean
+}
+
+export function useSuggestions({
+  query,
+  appliedQuery,
+  isOpen,
+}: UseSuggestionsParams): Book[] {
   const debouncedQuery = useDebouncedValue(query, DEBOUNCE_DELAY)
-  const isEnabled = isActive && query.length >= MIN_QUERY_LENGTH
+  const isEnabled =
+    isOpen && query !== appliedQuery && query.length >= MIN_QUERY_LENGTH
   const { data = [] } = useQuery({
     ...bookQueries.suggestions(debouncedQuery),
-    enabled: isEnabled && debouncedQuery.length >= MIN_QUERY_LENGTH,
+    enabled:
+      isEnabled &&
+      debouncedQuery !== appliedQuery &&
+      debouncedQuery.length >= MIN_QUERY_LENGTH,
   })
 
   return isEnabled ? data : []

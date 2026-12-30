@@ -614,4 +614,33 @@ describe('SearchPage', () => {
     fireEvent.keyDown(input, { key: 'ArrowDown' })
     expect(option).toHaveAttribute('aria-selected', 'true')
   })
+
+  test('검색 결과에서 이어서 입력하면 이전 검색어의 추천은 요청하지 않는다', async () => {
+    const user = userEvent.setup()
+    const requests: (string | null)[] = []
+
+    server.use(
+      http.get('/api/books', ({ request }) => {
+        const { searchParams } = new URL(request.url)
+
+        if (searchParams.get('size') === '5') {
+          requests.push(searchParams.get('query'))
+        }
+
+        return HttpResponse.json({
+          meta: { total_count: 1, pageable_count: 1, is_end: true },
+          documents: [createKakaoBook({ title: '바다의 문법' })],
+        })
+      }),
+    )
+    renderSearchPage('/?query=바다')
+
+    await user.type(
+      screen.getByRole('combobox', { name: '도서 검색어' }),
+      '의 문',
+    )
+    await screen.findByRole('option', { name: /바다의 문법/ })
+
+    expect(requests).toEqual(['바다의 문'])
+  })
 })

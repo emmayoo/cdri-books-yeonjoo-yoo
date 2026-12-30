@@ -45,7 +45,7 @@ export function SearchInput({ term, onSearch, onReset }: SearchInputProps) {
 
   const query = value.trim()
   const hasBadge = Boolean(targetLabel) && !value && !isBadgeCleared
-  const suggestions = useSuggestions(query, isOpen && query !== appliedQuery)
+  const suggestions = useSuggestions({ query, appliedQuery, isOpen })
   const hasRecentQueries = isOpen && !query && recentQueries.length > 0
   const hasSuggestions = suggestions.length > 0
   const activeBook = suggestions[activeIndex]
