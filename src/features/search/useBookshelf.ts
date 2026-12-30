@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FocusEvent } from 'react'
 import { useIsVisible } from '@/hooks/useIsVisible'
 import { isReducedMotion } from '@/utils/isReducedMotion'
 
@@ -7,10 +7,12 @@ export const ROTATION_INTERVAL = 3000
 export function useBookshelf(count: number) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isPlaying, setIsPlaying] = useState(() => !isReducedMotion())
-  const [isHeld, setIsHeld] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
   const shelfRef = useRef<HTMLDivElement>(null)
   const isVisible = useIsVisible(shelfRef)
-  const isRotating = isPlaying && !isHeld && isVisible && count > 1
+  const isRotating =
+    isPlaying && !isHovered && !isFocused && isVisible && count > 1
 
   useEffect(() => {
     if (!isRotating) return
@@ -30,7 +32,7 @@ export function useBookshelf(count: number) {
 
   const togglePlaying = () => {
     setIsPlaying(!isPlaying)
-    setIsHeld(false)
+    setIsFocused(false)
   }
 
   return {
@@ -40,7 +42,14 @@ export function useBookshelf(count: number) {
     isRotating,
     selectBook,
     togglePlaying,
-    holdRotation: () => setIsHeld(true),
-    releaseRotation: () => setIsHeld(false),
+    hoverHandlers: {
+      onPointerEnter: () => setIsHovered(true),
+      onPointerLeave: () => setIsHovered(false),
+    },
+    focusHandlers: {
+      onFocus: ({ target }: FocusEvent) =>
+        setIsFocused(target.matches(':focus-visible')),
+      onBlur: () => setIsFocused(false),
+    },
   }
 }

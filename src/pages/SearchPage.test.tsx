@@ -291,6 +291,63 @@ describe('SearchPage', () => {
     expect(favoriteButton).toHaveFocus()
   })
 
+  test('책, 구매하기, 하트 위에 마우스가 있을 때만 자동 넘김을 멈춘다', async () => {
+    mockBooks(['조용한 등대지기', '해녀의 달력'])
+    renderSearchPage('/?query=바다')
+
+    const bookshelf = within(
+      await screen.findByRole('region', { name: '책장' }),
+    )
+
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+
+    const user = userEvent.setup()
+    const favoriteButton = bookshelf.getByRole('button', { name: /찜하기/ })
+    const passInterval = () =>
+      act(() => vi.advanceTimersByTime(ROTATION_INTERVAL))
+
+    await user.click(bookshelf.getByRole('button', { name: '자동 넘김 시작' }))
+
+    await user.hover(bookshelf.getByAltText('조용한 등대지기 표지'))
+    passInterval()
+    expect(favoriteButton).toHaveAccessibleName('조용한 등대지기 찜하기')
+
+    await user.hover(bookshelf.getByRole('link', { name: /구매하기/ }))
+    passInterval()
+    expect(favoriteButton).toHaveAccessibleName('조용한 등대지기 찜하기')
+
+    await user.hover(favoriteButton)
+    passInterval()
+    expect(favoriteButton).toHaveAccessibleName('조용한 등대지기 찜하기')
+
+    await user.hover(
+      bookshelf.getByText('조용한 등대지기', { selector: 'strong' }),
+    )
+    passInterval()
+    expect(favoriteButton).toHaveAccessibleName('해녀의 달력 찜하기')
+  })
+
+  test('하트의 포커스가 풀려도 마우스가 올라가 있으면 자동 넘김을 멈춘다', async () => {
+    mockBooks(['조용한 등대지기', '해녀의 달력'])
+    renderSearchPage('/?query=바다')
+
+    const bookshelf = within(
+      await screen.findByRole('region', { name: '책장' }),
+    )
+
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+
+    const user = userEvent.setup()
+    const favoriteButton = bookshelf.getByRole('button', { name: /찜하기/ })
+
+    await user.click(bookshelf.getByRole('button', { name: '자동 넘김 시작' }))
+    await user.click(favoriteButton)
+    act(() => favoriteButton.blur())
+    act(() => vi.advanceTimersByTime(ROTATION_INTERVAL))
+
+    expect(favoriteButton).toHaveAccessibleName('조용한 등대지기 찜하기')
+  })
+
   test('정렬을 바꾸고 목록 끝에 닿으면 같은 정렬로 다음 책을 불러온다', async () => {
     const user = userEvent.setup()
     const requests: string[] = []

@@ -1,4 +1,4 @@
-import type { CSSProperties, PointerEvent, ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { ButtonLink } from '@/components/ButtonLink'
 import {
   ChevronLeftIcon,
@@ -36,8 +36,8 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
     isRotating,
     selectBook,
     togglePlaying,
-    holdRotation,
-    releaseRotation,
+    hoverHandlers,
+    focusHandlers,
   } = useBookshelf(books.length)
   const { booksRef, settleBooks, swipeHandlers } = useShelfSwipe({
     count: books.length,
@@ -51,10 +51,6 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
     selectBook(index)
   }
 
-  const handlePointerLeave = ({ currentTarget }: PointerEvent) => {
-    if (!currentTarget.querySelector(':focus-visible')) releaseRotation()
-  }
-
   if (!currentBook) return null
 
   return (
@@ -62,12 +58,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
       aria-label={messages.bookshelf.title}
       aria-roledescription={messages.bookshelf.role}
     >
-      <div
-        onPointerEnter={holdRotation}
-        onPointerLeave={handlePointerLeave}
-        onFocus={holdRotation}
-        onBlur={releaseRotation}
-      >
+      <div {...focusHandlers}>
         <div ref={shelfRef} className={styles.stage} {...swipeHandlers}>
           {books.length > 1 && (
             <div className={styles.controls}>
@@ -89,7 +80,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
               </button>
             </div>
           )}
-          <div ref={booksRef} className={styles.shelf}>
+          <div ref={booksRef} className={styles.shelf} {...hoverHandlers}>
             {books.map((book, index) => {
               const offset = getShelfOffset(index, currentIndex, books.length)
 
@@ -178,7 +169,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
             })}
           </div>
         </div>
-        <div className={styles.actions}>
+        <div className={styles.actions} {...hoverHandlers}>
           {currentBook.detailUrl && (
             <ButtonLink
               to={currentBook.detailUrl}
