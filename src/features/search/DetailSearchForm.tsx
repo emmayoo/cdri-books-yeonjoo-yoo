@@ -8,6 +8,7 @@ import { useLanguage } from '@/i18n/useLanguage'
 import styles from './DetailSearchForm.module.css'
 import { RecentSearchHeader } from './RecentSearchHeader'
 import {
+  MAX_QUERY_LENGTH,
   SEARCH_TARGETS,
   type DetailSearchTerm,
   type SearchTarget,
@@ -16,7 +17,6 @@ import {
 import { useRecentSearchStore } from './useRecentSearchStore'
 
 const DEFAULT_TARGET: SearchTarget = 'title'
-const MAX_QUERY_LENGTH = 100
 
 interface DetailSearchFormProps {
   term: SearchTerm

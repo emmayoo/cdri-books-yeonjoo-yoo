@@ -3,6 +3,8 @@ import { isString } from '@/utils/isString'
 
 export const SEARCH_TARGETS = ['title', 'person', 'publisher'] as const
 
+export const MAX_QUERY_LENGTH = 100
+
 export type SearchTarget = (typeof SEARCH_TARGETS)[number]
 
 export interface SearchTerm {

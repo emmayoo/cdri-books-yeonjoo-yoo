@@ -11,12 +11,10 @@ import { useDismiss } from '@/hooks/useDismiss'
 import { useLanguage } from '@/i18n/useLanguage'
 import { RecentQueryList } from './RecentQueryList'
 import styles from './SearchInput.module.css'
-import type { SearchTerm } from './searchTargets'
+import { MAX_QUERY_LENGTH, type SearchTerm } from './searchTargets'
 import { SuggestionList } from './SuggestionList'
 import { useRecentSearchStore } from './useRecentSearchStore'
 import { useSuggestions } from './useSuggestions'
-
-const MAX_QUERY_LENGTH = 100
 
 interface SearchInputProps {
   term: SearchTerm
