@@ -41,6 +41,35 @@ test('찜을 해제하면 목록이 비고 실행 취소로 되돌린다', async
   expect(screen.queryByText('찜한 책이 없습니다.')).not.toBeInTheDocument()
 })
 
+test.each(['실행 취소', '알림 닫기'])(
+  '키보드로 %s 버튼을 누르면 찜했던 하트로 포커스를 돌려준다',
+  async (name) => {
+    const user = userEvent.setup()
+
+    useFavoriteStore.setState({
+      books: [toBook(createKakaoBook({ title: '조용한 등대지기' }))],
+    })
+    render(
+      <MemoryRouter>
+        <FavoritesPage />
+        <FavoriteToast />
+      </MemoryRouter>,
+    )
+
+    const favoriteButton = screen.getByRole('button', {
+      name: '조용한 등대지기 찜하기',
+    })
+
+    act(() => favoriteButton.focus())
+    await user.keyboard('{Enter}')
+    act(() => screen.getByRole('button', { name }).focus())
+    await user.keyboard('{Enter}')
+
+    expect(screen.queryByRole('button', { name })).not.toBeInTheDocument()
+    expect(favoriteButton).toHaveFocus()
+  },
+)
+
 // jsdom에는 AnimationEvent가 없어 React가 webkitAnimationEnd를 기다림
 const ANIMATION_END = 'webkitAnimationEnd'
 

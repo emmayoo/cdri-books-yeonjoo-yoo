@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
+import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { useLanguage } from '@/i18n/useLanguage'
 import { CloseIcon } from './icons'
 import styles from './Toast.module.css'
@@ -27,6 +28,7 @@ export function Toast({
   const [isFocused, setIsFocused] = useState(false)
   const isPaused = isHovered || isFocused
   const handleTimeout = useEffectEvent(onClose)
+  const returnFocus = useReturnFocus()
 
   useEffect(() => {
     if (isPaused) return
@@ -35,6 +37,16 @@ export function Toast({
 
     return () => clearTimeout(timer)
   }, [isPaused])
+
+  const handleAction = () => {
+    returnFocus()
+    onAction()
+  }
+
+  const handleClose = () => {
+    returnFocus()
+    onClose()
+  }
 
   return (
     <div
@@ -49,14 +61,14 @@ export function Toast({
         <strong className={styles.title}>{title}</strong>
         {message}
       </p>
-      <button type="button" className={styles.action} onClick={onAction}>
+      <button type="button" className={styles.action} onClick={handleAction}>
         {actionLabel}
       </button>
       <button
         type="button"
         className={styles.close}
         aria-label={messages.common.closeNotification}
-        onClick={onClose}
+        onClick={handleClose}
       >
         <CloseIcon size={18} />
       </button>
