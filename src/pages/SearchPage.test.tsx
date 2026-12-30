@@ -647,6 +647,43 @@ describe('SearchPage', () => {
     expect(requests).toEqual(['바다의 문'])
   })
 
+  test('첫 책이 같은 이전 검색으로 돌아가도 책장을 보여준다', async () => {
+    const user = userEvent.setup()
+
+    server.use(
+      http.get('/api/books', ({ request }) => {
+        const query = new URL(request.url).searchParams.get('query')
+        const titles =
+          query === '바다'
+            ? ['바다의 문법', '바다 우체국', '바다의 달력']
+            : ['바다의 문법']
+
+        return HttpResponse.json({
+          meta: {
+            total_count: titles.length,
+            pageable_count: titles.length,
+            is_end: true,
+          },
+          documents: titles.map((title) =>
+            createKakaoBook({ title, isbn: title.replaceAll(' ', '') }),
+          ),
+        })
+      }),
+    )
+    renderSearchPage('/?query=바다의 문법')
+    await screen.findByRole('region', { name: '책장' })
+
+    const input = screen.getByRole('combobox', { name: '도서 검색어' })
+
+    await user.clear(input)
+    await user.type(input, '바다{Enter}')
+    await user.click(await screen.findByRole('button', { name: '다음 책' }))
+    await user.clear(input)
+    await user.type(input, '바다의 문법{Enter}')
+
+    expect(screen.getByRole('region', { name: '책장' })).toBeInTheDocument()
+  })
+
   describe('추천을 받은 뒤 검색어를 바꾸면', () => {
     const TITLES: Record<string, string[]> = {
       바다: ['바다의 문법', '바다 우체국'],

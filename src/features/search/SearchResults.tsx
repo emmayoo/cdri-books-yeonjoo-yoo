@@ -68,7 +68,7 @@ export function SearchResults({
     return (
       <div className={styles.results} aria-busy={isPlaceholderData}>
         <Bookshelf
-          key={data.books[0]?.id}
+          key={`${condition.target} ${condition.query} ${data.books[0]?.id}`}
           books={data.books.slice(0, SHELF_SIZE)}
           renderFavoriteButton={(book) => renderFavoriteButton(book, 'large')}
         />
