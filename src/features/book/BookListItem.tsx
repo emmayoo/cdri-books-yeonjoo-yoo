@@ -64,6 +64,7 @@ export function BookListItem({
           <BookCover
             title={book.title}
             url={isExpanded ? book.coverUrl : book.thumbnailUrl}
+            fallbackUrl={book.thumbnailUrl}
           />
         </div>
         <div className={styles.favorite}>{favoriteButton}</div>

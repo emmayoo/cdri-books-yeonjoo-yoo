@@ -18,7 +18,7 @@ describe('toBook', () => {
       price: 14900,
       salePrice: 13410,
       thumbnailUrl: THUMBNAIL_URL,
-      coverUrl: 'https://t1.daumcdn.net/lbook/image/1467038',
+      coverUrl: THUMBNAIL_URL.replace('R120x174', 'R0x520'),
       detailUrl: 'https://search.daum.net/search?w=bookpage&bookId=1467038',
       status: '정상판매',
     })
@@ -72,7 +72,7 @@ describe('toBook', () => {
     expect(toBook(createKakaoBook({ url })).detailUrl).toBeNull()
   })
 
-  test('썸네일 주소에 원본 주소가 없으면 썸네일을 표지로 쓴다', () => {
+  test('썸네일 주소에서 크기를 바꿀 수 없으면 썸네일을 표지로 쓴다', () => {
     const thumbnail = 'https://example.com/cover.jpg'
 
     expect(toBook(createKakaoBook({ thumbnail })).coverUrl).toBe(thumbnail)

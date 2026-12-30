@@ -21,10 +21,10 @@ interface BookshelfProps {
   renderFavoriteButton: (book: Book) => ReactNode
 }
 
-function getCoverStyle(coverUrl: string | null) {
-  if (!coverUrl) return {}
+function getSpineStyle(thumbnailUrl: string | null) {
+  if (!thumbnailUrl) return {}
 
-  return { '--cover': `url(${JSON.stringify(coverUrl)})` } as CSSProperties
+  return { '--cover': `url(${JSON.stringify(thumbnailUrl)})` } as CSSProperties
 }
 
 export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
@@ -98,7 +98,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
                   className={styles.book}
                   style={{
                     ...getShelfPosition(offset),
-                    ...getCoverStyle(book.coverUrl),
+                    ...getSpineStyle(book.thumbnailUrl),
                   }}
                   onClick={() => handleSelect(index)}
                 >
@@ -106,6 +106,7 @@ export function Bookshelf({ books, renderFavoriteButton }: BookshelfProps) {
                     <BookCover
                       title={book.title}
                       url={book.coverUrl}
+                      fallbackUrl={book.thumbnailUrl}
                       isPriority={index === 0}
                     />
                   </span>

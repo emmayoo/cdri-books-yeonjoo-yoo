@@ -26,11 +26,7 @@ function pickIsbn(isbn: string): string | null {
 }
 
 function getCoverUrl(thumbnailUrl: string): string | null {
-  if (!URL.canParse(thumbnailUrl)) return null
-
-  const originalUrl = new URL(thumbnailUrl).searchParams.get('fname')
-
-  return originalUrl?.replace(/^http:/, 'https:') || thumbnailUrl
+  return thumbnailUrl.replace('/thumb/R120x174.', '/thumb/R0x520.') || null
 }
 
 export function toBook(kakaoBook: KakaoBookDocument): Book {
@@ -48,7 +44,7 @@ export function toBook(kakaoBook: KakaoBookDocument): Book {
     price: typeof price === 'number' ? price : null,
     salePrice: isDiscounted ? salePrice : null,
     thumbnailUrl: kakaoBook.thumbnail || null,
-    coverUrl: getCoverUrl(kakaoBook.thumbnail),
+    coverUrl: getCoverUrl(toText(kakaoBook.thumbnail)),
     detailUrl: isHttpUrl(kakaoBook.url) ? kakaoBook.url : null,
     status: kakaoBook.status,
   }
