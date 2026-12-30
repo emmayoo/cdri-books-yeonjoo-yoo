@@ -48,10 +48,6 @@
   font: var(--font-caption-bold);
 }
 
-:global(body):has(.sheet) {
-  overflow: hidden;
-}
-
 @keyframes fade {
   from {
     opacity: 0;
@@ -62,6 +58,12 @@
   from {
     translate: 0 40%;
     opacity: 0;
+  }
+}
+
+@media (width < 48rem) {
+  :global(body):has(.sheet) {
+    overflow: hidden;
   }
 }
 
